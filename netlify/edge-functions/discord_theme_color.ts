@@ -12,5 +12,5 @@ export default async (request: Request, context: Context) => {
 export const config: Config = {
     path: "/*",
     // The Discord embed tests serve their own embed tags, which must not be overridden by this theme color
-    excludedPath: ["/*.png", "/*.jpg", "/*.jpeg", "/*.gif", "/*.svg", "/*.ico", "/discord", "/d/*", "/discord-mastodon/*"],
+    excludedPath: ["/*.png", "/*.jpg", "/*.jpeg", "/*.gif", "/*.svg", "/*.ico", "/discord", "/d/*", "/users/a/statuses/*", "/api/v1/statuses/*"],
 };
