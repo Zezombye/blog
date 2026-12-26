@@ -1,16 +1,15 @@
-# .bashrc version ###DATE###
+#!/bin/bash
+# .bashrc version 2026-10-29
 # curl zez.dev -Lo .bashrc
 # wget zez.dev -O .bashrc
 
 # If not running interactively, don't do anything
-case $- in
-    *i*) ;;
-      *) return;;
-esac
+[[ $- == *i* ]] || return 0
 
 
 HISTCONTROL=ignoreboth # don't put duplicate lines or lines starting with space in the history
 shopt -s histappend # append to the history file, don't overwrite it
+[[ $PROMPT_COMMAND == *"history -a"* ]] || PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}" # write each command to the history file once it finishes, instead of on exit, so that it is not lost if the terminal is killed
 
 HISTSIZE=1000
 HISTFILESIZE=2000
@@ -44,9 +43,12 @@ export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quo
 
 alias ll='ls -laF'
 
-if [ -f ~/.bash_aliases ]; then
-    . ~/.bash_aliases
+#Same as gacp in profile.ps1
+if command -v git >/dev/null; then
+    gacp() { git add -A && git commit --allow-empty-message -m "$1" && git push; }
 fi
+
+[[ -f ~/.bash_aliases ]] && . ~/.bash_aliases
 
 
 # set variable identifying the chroot you work in (used in the prompt below)
@@ -58,7 +60,7 @@ prompt_get_git_branch() {
     title=$1
     _PROMPT_CURRENT_GIT_BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
     if [[ $_PROMPT_CURRENT_GIT_BRANCH == "HEAD" ]]; then
-        #If checking out a specific commit, we need to use --short
+    #If checking out a specific commit, we need to use --short
         _PROMPT_CURRENT_GIT_BRANCH=$(git rev-parse --short HEAD 2>/dev/null)
     fi
     if [[ ! -z $_PROMPT_CURRENT_GIT_BRANCH && $_PROMPT_CURRENT_GIT_BRANCH != "main" && $_PROMPT_CURRENT_GIT_BRANCH != "master" ]]; then
@@ -106,13 +108,7 @@ else
 fi
 
 # If this is an xterm set the title to user@host: dir <branch>
-case "$TERM" in
-xterm*|rxvt*)
-    PS1="\[\e]0;${debian_chroot:+($debian_chroot)}\$(prompt_display_user_hostname && echo '\u@$PROMPT_HOSTNAME: ' || echo '')\w\$(prompt_get_git_branch true)\$(prompt_get_mingw64 true)\a\]$PS1"
-    ;;
-*)
-    ;;
-esac
+[[ $TERM == xterm* || $TERM == rxvt* ]] && PS1="\[\e]0;${debian_chroot:+($debian_chroot)}\$(prompt_display_user_hostname && echo '\u@$PROMPT_HOSTNAME: ' || echo '')\w\$(prompt_get_git_branch true)\$(prompt_get_mingw64 true)\a\]$PS1"
 
 
 # enable programmable completion features
@@ -128,13 +124,20 @@ export PYTHONDONTWRITEBYTECODE=1
 
 #Automatically display column names in sqlite cli and add color to prompt
 #Unfortunately max sqlite prompt length is 18 chars (including escape chars) so we can only have 5 chars max displayed
-cat << EOF > ~/.sqliterc
---Note: this is automatically generated and overwritten by .bashrc
+if command -v 'sqlite3' >/dev/null && [[ ! -f "$HOME/.sqliterc" || $(stat -c %Y "$HOME/.sqliterc") -lt 1793083095 ]]; then
+    mkdir -p "$(dirname "$HOME/.sqliterc")"
+    printf '%s' $'--Note: this is automatically generated and overwritten by .bashrc
 .headers ON
 .mode columns
 .nullvalue <NULL>
-.prompt "[92msql[0m> " "[36m...[0m> "
-EOF
+.prompt "\x01\x1b[92m\x02sql\x01\x1b[0m\x02> " "\x01\x1b[36m\x02...\x01\x1b[0m\x02> "
+' > "$HOME/.sqliterc"
+    echo '[.bashrc] Added .sqliterc'
+fi
+
+#Add color to mysql prompt: "mysql user:database> "
+#\001 and \002 delimit non-printing characters, so that readline/editline computes the prompt length correctly
+export MYSQL_PS1=$'\001\e[01;35m\002mysql\001\e[0m\002 \001\e[01;32m\002\\u\001\e[0m\002:\001\e[01;34m\002\\d\001\e[0m\002> '
 
 #Add color to mongodb prompt. Disabled as I don't use mongodb cli
 #cat << EOF > ~/.mongorc.js
@@ -142,12 +145,12 @@ EOF
 #prompt = () => "\u001b[92m"+db.getName()+"\u001b[0m>";
 #EOF
 
-
-cat << EOF > ~/.vimrc
-"Note: this is automatically generated and overwritten by .bashrc
+if [[ ! -f "$HOME/.vimrc" || $(stat -c %Y "$HOME/.vimrc") -lt 1793084032 ]]; then
+    mkdir -p "$(dirname "$HOME/.vimrc")"
+    printf '%s' $'"Note: this is automatically generated and overwritten by .bashrc
 
 " Reopen the last edited position in files
-au BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g'\"" | endif
+au BufReadPost * if line("\'\\"") > 1 && line("\'\\"") <= line("$") | exe "normal! g\'\\"" | endif
 "Syntax coloration
 syntax on
 "Load plugins based on file type
@@ -197,16 +200,16 @@ set suffixes=.bak,~,.swp,.o,.info,.aux,.log,.dvi,.bbl,.blg,.brf,.cb,.ind,.idx,.i
 " We know xterm-debian is a color terminal
 if &term =~ "xterm-debian" || &term =~ "xterm-xfree86"
   set t_Co=16
-  set t_Sf=[3%dm
-  set t_Sb=[4%dm
+  set t_Sf=\x1b[3%dm
+  set t_Sb=\x1b[4%dm
 endif
 
 " Some Debian-specific things
-if has('gui')
+if has(\'gui\')
   " Must define this within the :if so it does not cause problems with
   " vim-tiny (which does not have +eval)
   function! <SID>MapExists(name, modes)
-    for mode in split(a:modes, '\zs')
+    for mode in split(a:modes, \'\\zs\')
       if !empty(maparg(a:name, mode))
         return 1
       endif
@@ -221,9 +224,69 @@ endif
 
 " Set paper size from /etc/papersize if available (Debian-specific)
 if filereadable("/etc/papersize")
-  let s:papersize = matchstr(readfile('/etc/papersize', '', 1), '\p*')
+  let s:papersize = matchstr(readfile(\'/etc/papersize\', \'\', 1), \'\\p*\')
   if strlen(s:papersize)
     exe "set printoptions+=paper:" . s:papersize
   endif
 endif
-EOF
+' > "$HOME/.vimrc"
+    echo '[.bashrc] Added .vimrc'
+fi
+
+#Mitigate supply chain attacks: don't install package versions released less than 52 days ago (most malicious versions are detected and removed by then), and don't run install scripts
+if [[ -z $MSYSTEM ]]; then
+    #If the config file already exists, use the program to edit it, keeping the other settings (eg auth tokens)
+    #The global npm config is usually only writable by root. For pnpm, --location=global is the config of the current user
+    if command -v 'npm' >/dev/null && [[ ! -f "$HOME/.npmrc" || $(stat -c %Y "$HOME/.npmrc") -lt 1793199795 ]]; then
+        if [[ -f "$HOME/.npmrc" ]]; then
+            { npm config set min-release-age=52 ignore-scripts=true allow-git=none --location=user; } && { [[ $EUID -ne 0 ]] || npm config set min-release-age=52 ignore-scripts=true allow-git=none --location=global; } && echo '[.bashrc] Set npm security settings'
+        else
+            mkdir -p "$(dirname "$HOME/.npmrc")"
+            printf '%s' '# Don'\''t install package versions released less than 52 days ago. Needs npm 11.10+, older versions display a warning
+min-release-age=52
+ignore-scripts=true
+# Git dependencies bypass the registry, so min-release-age does not apply to them. Default in npm 12
+allow-git=none
+' > "$HOME/.npmrc"
+            echo '[.bashrc] Set npm security settings'
+        fi
+    fi
+    #pnpm 11+ reads its settings from config.yaml instead of rc. If config.yaml does not exist, pnpm 10 is presumably installed, so set the settings in rc with the commands
+    #config.yaml is still written, so that the commands are not run again and pnpm is configured once upgraded
+    if command -v pnpm >/dev/null; then
+        if [[ ! -f "${XDG_CONFIG_HOME:-$HOME/.config}/pnpm/config.yaml" || $(stat -c %Y "${XDG_CONFIG_HOME:-$HOME/.config}/pnpm/config.yaml") -lt 1793199796 ]]; then
+            if [[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/pnpm/config.yaml" ]]; then
+                { pnpm config set minimumReleaseAge 74880 --location=global; } && { pnpm config set ignoreScripts true --location=global; } && { pnpm config set trustPolicy no-downgrade --location=global; } && echo '[.bashrc] Set pnpm security settings'
+            else
+                if { pnpm config set minimum-release-age 74880 --location=global; } && { pnpm config set trust-policy no-downgrade --location=global; } && { pnpm config set block-exotic-subdeps true --location=global; }; then
+                    mkdir -p "$(dirname "${XDG_CONFIG_HOME:-$HOME/.config}/pnpm/config.yaml")"
+                    printf '%s' '# Don'\''t install package versions released less than 52 days ago (in minutes)
+minimumReleaseAge: 74880
+ignoreScripts: true
+# Fail if a package version is published with less trust evidence (eg without provenance) than the previous versions, which is typical of stolen tokens
+trustPolicy: no-downgrade
+' > "${XDG_CONFIG_HOME:-$HOME/.config}/pnpm/config.yaml"
+                    echo '[.bashrc] Set pnpm security settings'
+                fi
+            fi
+        fi
+    fi
+    if command -v 'uv' >/dev/null && [[ ! -f "${XDG_CONFIG_HOME:-$HOME/.config}/uv/uv.toml" || $(stat -c %Y "${XDG_CONFIG_HOME:-$HOME/.config}/uv/uv.toml") -lt 1793199799 ]]; then
+        mkdir -p "$(dirname "${XDG_CONFIG_HOME:-$HOME/.config}/uv/uv.toml")"
+        printf '%s' '# Don'\''t install package versions released less than 52 days ago. Needs uv 0.9.17+, older versions fail to parse the duration
+exclude-newer = "52 days"
+# Building source distributions runs arbitrary code. Use --no-config to install a package that has no wheels
+no-build = true
+' > "${XDG_CONFIG_HOME:-$HOME/.config}/uv/uv.toml"
+        echo '[.bashrc] Set uv security settings'
+    fi
+    if command -v 'bun' >/dev/null && [[ ! -f "${XDG_CONFIG_HOME:-$HOME}/.bunfig.toml" || $(stat -c %Y "${XDG_CONFIG_HOME:-$HOME}/.bunfig.toml") -lt 1793199804 ]]; then
+        mkdir -p "$(dirname "${XDG_CONFIG_HOME:-$HOME}/.bunfig.toml")"
+        printf '%s' '[install]
+# Don'\''t install package versions released less than 52 days ago (in seconds)
+minimumReleaseAge = 4492800
+ignoreScripts = true
+' > "${XDG_CONFIG_HOME:-$HOME}/.bunfig.toml"
+        echo '[.bashrc] Set bun security settings'
+    fi
+fi

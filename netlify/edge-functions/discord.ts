@@ -1,18 +1,69 @@
 import type { Config } from "@netlify/edge-functions";
 
-// Debug route for Discord link previews: /discord/{"component": ...} or /discord/<meta .../>
-// /discord itself is a page that makes these URLs.
-// - If the embed is JSON, it is served as a component embed (https://docs.discord.com/developers/link-previews/component-embeds),
+// Debug route for Discord link previews: http://zez.dev/d/ followed by the embed, which is either
+// - JSON, starting with "{": served as a component embed (https://docs.discord.com/developers/link-previews/component-embeds),
 //   along with Open Graph fallback tags taken from its content, which Discord shows when it can't use the component embed.
-// - If the embed is <meta .../> tags, they are served as is in the <head>.
+// - HTML, starting with "<": <meta .../> tags, served as is in the <head>.
+// - Anything else: the JSON or HTML, compressed (see DICTIONARY) and encoded in base64url.
+// If the embed is invalid, the page has Open Graph tags describing the error, so that Discord shows it too.
+// https://zez.dev/discord is a page that makes these URLs, compressed when the readable URL would be too long.
 // Every user agent gets the same page, and its body shows what was put in the <head>, so it can be debugged from a browser.
 // In the URL, "#" must be written %23 (the browser doesn't send what follows it) and "\" must be written %5C (browsers turn it into "/").
 
 const COMPONENT_EMBED_MAX_BYTES = 3000;
 const MAX_COMPONENTS = 40;
 const MAX_GALLERY_ITEMS = 10;
-const MAX_URL_LENGTH = 2048;
+// Longest URL that Discord previews, once everything in it is percent-encoded: it gives no preview at all from 2,048 characters (verified)
+const MAX_URL_LENGTH = 2047;
+// Message length limit without Nitro, which counts the characters of the pasted URL
+const MAX_MESSAGE_LENGTH = 2000;
 const VIDEO_EXTENSION = /\.(mp4|webm|mov)$/i;
+
+// Compressed embeds: in the embed text, each dictionary entry is replaced by one byte, then the bytes are compressed with deflate
+// (raw, without zlib or gzip header) and encoded in base64url without padding. The dictionary helps most with what deflate can't
+// shorten: the first occurrence of each string.
+// Printable ASCII stays as is, and the 160 other bytes but 0x00 (0x01-0x1F, 0x7F and 0x80-0xFF) stand for the entries. UTF-8 uses
+// 0x80-0xFF for every character that isn't ASCII, so these characters, and the control characters, are written as the 0x00 escape
+// byte followed by their UTF-8 bytes. The escape byte costs little once deflated, and leaves room for 54 more entries than using
+// only the bytes that can't start a UTF-8 character, which compresses 1.5% worse overall (it only wins on CJK text, by 7%).
+// The entries are about no website in particular. They were picked on a corpus of embeds of tweets and other sites, the component
+// showcases, meta tags and prose: every key name, then, one at a time, the candidate that made the deflated corpus the smallest.
+// Deflated, the corpus is 19% smaller than without dictionary.
+// Changing them breaks the compressed URLs made before.
+const ESCAPE_BYTE = 0x00;
+const TOKEN_BYTES = [...Array.from({ length: 0x1F }, (_, index) => 0x01 + index), 0x7F, ...Array.from({ length: 0x80 }, (_, index) => 0x80 + index)];
+const DICTIONARY = [
+    // Keys
+    '"component":', '"type":', '"id":', '"components":', '"content":', '"accent_color":', '"spoiler":', '"accessory":', '"media":', '"url":',
+    '"description":', '"items":', '"divider":', '"spacing":', '"size":', '"style":', '"label":', '"emoji":', '"name":', '"animated":', '"disabled":',
+    '"groups":', '"expanded":',
+    // JSON structure
+    '{"component":{"type":17,"components":[', '{"component":{"type":17,"accent_color":',
+    '{"type":10,"content":"', '"},{"type":10,"content":"', '"components":[{"type":10,"content":"', '"components":[{"type":',
+    '{"type":9,"components":[{"type":10,"content":"', '"}],"accessory":{"type":11,"media":{"url":"https://', '"accessory":{"type":2,"style":5,',
+    '{"type":12,"items":[{"media":{"url":"https://', '{"media":{"url":"https://', '"}},{"media":{"url":"https://', '"},"description":"',
+    '{"type":14},', '{"type":14,"divider":true,"spacing":1}', '{"type":14,"divider":false,"spacing":2}',
+    '{"type":1,"components":[{"type":2,"style":5,', '{"type":2,"style":5,', '"style":5,"url":"', '","url":"https://', '"label":"', '"emoji":{"name":"',
+    '{"type":24,"items":[{"label":"', '{"type":25,"groups":[{', '"spoiler":true', 'true', 'false',
+    '"}]}]}}', '}]}]}}', '"}]}}', '}]}}', '"}]}', '"}}]},', '"}],', '"}},', '"},', '"}',
+    // URLs
+    'https://', 'https://www.', 'https://static.', '.com', '.com/', '.org', '.org/', '.net/', '.dev', '/posts/', '/blog/', '/img/', '/files/', '?ref=',
+    '.jpg', '.png', '.webp', '.mp4', '.pdf', '%2F', '%3F', '%3D', 'https%3A%2F%2F',
+    // HTML
+    '<meta property="og:', '"/>\n<meta property="og:', '"/>\n<meta name="', '" content="', '"/>', 'title', 'description', 'image', 'video', 'site_name',
+    'article', ':width" content="', ':height" content="', 'theme-color',
+    // Markdown, and escapes in JSON strings
+    '\\n', '\\n\\n', '\\n\\n-# ', '\\n\\n#', '\\n> ', '\\"', '\\\\', '### ', '## ', '-# ', '> ', '>>> ', '**', '**[', ')**', '](https://', '~~', '||', '```',
+    '<t:', ':R>', ':f>',
+    // Text
+    ' · ', ' the ', ' to ', ' and ', ' in ', ' is ', ' it ', ' my ', ' one ', ' you ', ' your ', ' this ', ' that ', ' with ', ' from ', ' which ', ' our ',
+    ' all ', ' about ', ' will ', ' when ', 'the ', 'The ', "I'm ", "n't ", "'s ", 'ing', 'tion', 'ment', 'ever', 'ould ', 'able', 'ight', 'ther', 'ally',
+    'ough', '. The ', '. ', ', ', '.\\n\\n', '00',
+];
+if (DICTIONARY.length !== TOKEN_BYTES.length || new Set(DICTIONARY).size !== DICTIONARY.length) {
+    throw new Error(`The dictionary must have ${TOKEN_BYTES.length} distinct entries, not ${DICTIONARY.length} (${new Set(DICTIONARY).size} distinct).`);
+}
+const ENCODED_ENTRIES = new Map(TOKEN_BYTES.map((byte, index) => [byte, new TextEncoder().encode(DICTIONARY[index])]));
 
 // Shows an error when the URL has a "#", since the embed was then cut there. The server never sees the fragment.
 // Allowed by its hash in the Content-Security-Policy, so it must stay byte for byte what is put in the page.
@@ -25,50 +76,170 @@ if (hashIndex !== -1) {
 }
 `;
 
-// Makes the /discord/... URL from the textarea of the /discord page. Allowed by its hash too.
+// Makes the URL from the textarea of the /discord page, or says why the server would reject the embed. Allowed by its hash too.
+// "<" is escaped in the dictionary, so that no entry can end the <script> element.
 const URL_MAKER_SCRIPT = `
+const DICTIONARY = ${JSON.stringify(DICTIONARY).replaceAll("<", "\\u003c")};
+const TOKEN_BYTES = ${JSON.stringify(TOKEN_BYTES)};
+const ESCAPE_BYTE = ${ESCAPE_BYTE};
 const input = document.getElementById("embed");
+const error = document.getElementById("error");
 const result = document.getElementById("result");
 const info = document.getElementById("info");
 const link = document.getElementById("url");
 const copy = document.getElementById("copy");
+// http rather than https, one character shorter
+const urlPrefix = "http://" + location.host + "/d/";
 let url = "";
+let latestUpdate = 0;
 
-// Like encodeURIComponent, but keeps readable the characters that JSON and HTML are mostly made of, which work as is in a path
-function encodeEmbed(text) {
-    return encodeURIComponent(text).replace(/%(22|2C|3A|3C|3E|7B|7D)/g, escape => decodeURIComponent(escape));
+// Dictionary entries by first character, longest first, for the longest match
+const tokensByFirstChar = new Map();
+for (const token of DICTIONARY.map((entry, index) => ({ entry, byte: TOKEN_BYTES[index] })).sort((a, b) => b.entry.length - a.entry.length)) {
+    tokensByFirstChar.set(token.entry[0], [...(tokensByFirstChar.get(token.entry[0]) ?? []), token]);
 }
 
-function update() {
-    let embed = input.value.trim();
-    let kind = "Not JSON, sent as is";
-    try {
-        embed = JSON.stringify(JSON.parse(embed));
-        kind = "JSON, minified";
-    } catch (e) {
-        if (!(e instanceof SyntaxError)) {
-            throw e;
+// Replaces dictionary entries by their byte, and escapes every other character that isn't printable ASCII
+function tokenize(text) {
+    const encoder = new TextEncoder();
+    const bytes = [];
+    for (let i = 0; i < text.length;) {
+        const token = (tokensByFirstChar.get(text[i]) ?? []).find(({ entry }) => text.startsWith(entry, i));
+        if (token !== undefined) {
+            bytes.push(token.byte);
+            i += token.entry.length;
+            continue;
+        }
+        const char = String.fromCodePoint(text.codePointAt(i));
+        const code = char.codePointAt(0);
+        if (code >= 0x20 && code < 0x7F) {
+            bytes.push(code);
+        } else {
+            bytes.push(ESCAPE_BYTE, ...encoder.encode(char));
+        }
+        i += char.length;
+    }
+    return new Uint8Array(bytes);
+}
+
+async function compress(text) {
+    const stream = new Blob([tokenize(text)]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    return btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join("")).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+}
+
+// Like encodeURIComponent, but keeps as is what works as is in a path: the characters that JSON is mostly made of, "+=", and
+// the characters that aren't ASCII, except spaces, controls and invisible characters, which could end the link in Discord
+function encodeEmbed(text) {
+    let encoded = "";
+    for (const char of text) {
+        const keep = /^[\\w.!~*'()",:{}[\\]+=-]$/.test(char) || (char.codePointAt(0) > 0x7F && !/[\\s\\p{C}]/u.test(char));
+        encoded += keep ? char : encodeURIComponent(char);
+    }
+    return encoded;
+}
+
+// Length of the URL that Discord requests, if everything is percent-encoded except letters, digits, "_-+=" and the escapes already there.
+// Discord escapes some characters of a pasted URL, by rules of its own.
+function requestedLength(url) {
+    let length = urlPrefix.length;
+    for (const [part] of url.slice(urlPrefix.length).matchAll(/%[0-9A-Fa-f]{2}|[^]/gu)) {
+        if (part.startsWith("%") && part.length === 3) {
+            length += 3;
+        } else {
+            length += /^[\\w+=-]$/.test(part) ? 1 : 3 * new TextEncoder().encode(part).length;
         }
     }
-    result.hidden = embed === "";
-    url = location.origin + "/discord/" + encodeEmbed(embed);
+    return length;
+}
+
+// Size of the JSON as the server puts it in the script element, where it escapes what could end the element.
+// Written with \\x3C for "<", so that this script can't end its own element either.
+function scriptBytes(json) {
+    return new TextEncoder().encode(json.replaceAll("\\x3C/", "\\x3C\\\\/").replaceAll("\\x3C!--", "\\\\u003c!--")).length;
+}
+
+function describeLengths(url, requested) {
+    return url.length + " characters to copy (" + ${MAX_MESSAGE_LENGTH} + " max without Nitro), " + requested + " once percent-encoded (" + ${MAX_URL_LENGTH} + " max)";
+}
+
+// Returns null for an empty textarea, { error } for an embed that the server would reject, and { url, details } otherwise
+async function makeUrl(text) {
+    if (text === "") {
+        return null;
+    }
+    let embed = text;
+    let kind = "HTML";
+    if (text.startsWith("<")) {
+        if (!/^<meta\\s/i.test(text) || !text.endsWith("/>")) {
+            return { error: "HTML must start with \\"<meta \\" and end with \\"/>\\"." };
+        }
+    } else {
+        try {
+            embed = JSON.stringify(JSON.parse(text));
+        } catch (e) {
+            if (!(e instanceof SyntaxError)) {
+                throw e;
+            }
+            return { error: "Neither JSON nor HTML (which starts with \\"<\\").\\n\\nJSON parse error: " + e.message };
+        }
+        if (!embed.startsWith("{")) {
+            return { error: "The JSON must be an object: {...}." };
+        }
+        const bytes = scriptBytes(embed);
+        if (bytes > ${COMPONENT_EMBED_MAX_BYTES}) {
+            return { error: "The JSON is " + bytes + " bytes once minified, over the ${COMPONENT_EMBED_MAX_BYTES}-byte limit of component embeds." };
+        }
+        kind = "JSON, minified";
+    }
+    let url = urlPrefix + encodeEmbed(embed);
+    let requested = requestedLength(url);
+    if (requested > ${MAX_URL_LENGTH} || url.length > ${MAX_MESSAGE_LENGTH}) {
+        const readable = describeLengths(url, requested);
+        url = urlPrefix + await compress(embed);
+        requested = requestedLength(url);
+        if (requested > ${MAX_URL_LENGTH}) {
+            return { error: "Too long, even compressed: the URL would be " + readable + ", or " + describeLengths(url, requested) + " compressed." };
+        }
+        kind += ", compressed, as the readable URL would be " + readable;
+    }
+    const warning = url.length > ${MAX_MESSAGE_LENGTH} ? " Too long to send without Nitro." : "";
+    return { url, details: kind + " · " + describeLengths(url, requested) + "." + warning };
+}
+
+async function update() {
+    const thisUpdate = ++latestUpdate;
+    const made = await makeUrl(input.value.trim());
+    // Compression is asynchronous: a newer update may have started meanwhile
+    if (thisUpdate !== latestUpdate) {
+        return;
+    }
+    url = "";
+    error.hidden = true;
+    result.hidden = true;
+    if (made === null) {
+        return;
+    }
+    if (made.error !== undefined) {
+        error.textContent = made.error;
+        error.hidden = false;
+        return;
+    }
+    url = made.url;
     link.href = url;
     link.textContent = url;
+    info.textContent = made.details;
     copy.textContent = "Copy";
-    const warnings = [];
-    if (url.length > 2000) {
-        warnings.push("over 2,000, the message length limit without Nitro");
-    }
-    if (url.length > ${MAX_URL_LENGTH}) {
-        warnings.push("over ${MAX_URL_LENGTH}, past which Discord gives no preview");
-    }
-    info.textContent = kind + " · " + url.length + " characters" + (warnings.length > 0 ? " (" + warnings.join("; ") + ")" : "");
+    result.hidden = false;
 }
 
 input.addEventListener("input", update);
 copy.addEventListener("click", () => navigator.clipboard.writeText(url).then(() => { copy.textContent = "Copied"; }));
 update();
 `;
+
+// An embed that the route can't serve. Its message is shown in the page and in its Open Graph tags.
+class EmbedError extends Error {}
 
 export default async (request: Request) => {
     const url = new URL(request.url);
@@ -77,77 +248,141 @@ export default async (request: Request) => {
     if (url.hostname !== "zez.dev") {
         return;
     }
-
-    const prefix = `${url.origin}/discord/`;
-    if (!request.url.startsWith(prefix) || request.url.length === prefix.length) {
+    if (!url.pathname.startsWith("/d/")) {
         return urlMakerResponse(await responseHeaders(URL_MAKER_SCRIPT));
     }
+
     const headers = await responseHeaders(HASH_CHECK_SCRIPT);
-    // Everything after /discord/, including what looks like a query string, since the JSON or HTML can contain "?".
-    const rawEmbed = request.url.slice(prefix.length);
-    let embed: string;
+    // Everything after /d/, including what looks like a query string, since the JSON or HTML can contain "?".
+    const rawEmbed = request.url.slice(`${url.origin}/d/`.length);
+    let received = rawEmbed;
     try {
-        embed = decodePercentEscapes(rawEmbed);
+        if (rawEmbed === "") {
+            throw new EmbedError("There is no embed after /d/ in the URL.");
+        }
+        let embed = decodePercentEscapes(rawEmbed);
+        received = embed;
+        let source = "";
+        if (!embed.startsWith("{") && !embed.startsWith("<")) {
+            embed = await decompress(embed);
+            received = embed;
+            source = ", from a compressed URL";
+            if (!embed.startsWith("{") && !embed.startsWith("<")) {
+                throw new EmbedError(`The decompressed embed starts with neither "{" (JSON) nor "<" (HTML).`);
+            }
+        }
+
+        const warnings: string[] = [];
+        // Discord requests the http:// URL that was pasted, which Netlify redirects to https://
+        const requestedLength = request.url.replace(/^https:/, "http:").length;
+        if (requestedLength > MAX_URL_LENGTH) {
+            warnings.push(`This page's http:// URL is ${requestedLength} characters long, and Discord previews no URL over ${MAX_URL_LENGTH} characters.`);
+        }
+
+        if (embed.startsWith("<")) {
+            if (!/^<meta\s/i.test(embed) || !embed.endsWith("/>")) {
+                throw new EmbedError(`HTML must start with "<meta " and end with "/>".`);
+            }
+            return pageResponse(headers, "HTML tags" + source, embed, warnings, null);
+        }
+
+        let payload: unknown;
+        try {
+            payload = JSON.parse(embed);
+        } catch (e) {
+            if (!(e instanceof SyntaxError)) {
+                throw e;
+            }
+            throw new EmbedError(`Invalid JSON: ${e.message}`);
+        }
+        // Inside a <script> element, "</" can close it and "<!--" changes how the HTML parser reads it.
+        // In valid JSON they can only be inside strings, where "\/" and "\u003c" are valid escapes.
+        const json = JSON.stringify(payload).replaceAll("</", "<\\/").replaceAll("<!--", "\\u003c!--");
+        const bytes = new TextEncoder().encode(json).length;
+        if (bytes > COMPONENT_EMBED_MAX_BYTES) {
+            throw new EmbedError(`The JSON is ${bytes} bytes once minified, over the ${COMPONENT_EMBED_MAX_BYTES}-byte limit of component embeds.`);
+        }
+        const container = isObject(payload) ? payload.component : undefined;
+        if (!isObject(container) || container.type !== 17) {
+            warnings.push(`The payload must be {"component": {"type": 17, ...}}: a single Container at the top level.`);
+        }
+        const scan = scanComponents(container);
+        if (scan.componentCount > MAX_COMPONENTS) {
+            warnings.push(`There are ${scan.componentCount} components, over the limit of ${MAX_COMPONENTS}.`);
+        }
+        if (scan.galleryItemCount > MAX_GALLERY_ITEMS) {
+            warnings.push(`There are ${scan.galleryItemCount} Media Gallery items, over the limit of ${MAX_GALLERY_ITEMS} for the whole embed.`);
+        }
+
+        const tags = [
+            `<script id="discord:component-embed" type="application/json">${json}</script>`,
+            ...fallbackTags(scan, container),
+        ].join("\n");
+        return pageResponse(headers, "component embed" + source, tags, warnings, JSON.stringify(payload, null, 4));
+    } catch (e) {
+        if (!(e instanceof EmbedError)) {
+            throw e;
+        }
+        return errorResponse(headers, e.message, received);
+    }
+};
+
+export const config: Config = {
+    path: ["/discord", "/d/*"],
+};
+
+// Browsers send a "%" that isn't followed by two hex digits as is, so only valid escapes are decoded.
+function decodePercentEscapes(text: string): string {
+    try {
+        return text.replace(/(?:%[0-9A-Fa-f]{2})+/g, escapes => decodeURIComponent(escapes));
     } catch (e) {
         if (!(e instanceof URIError)) {
             throw e;
         }
-        return errorResponse(headers, `The path has percent-encoded bytes that aren't valid UTF-8.`, rawEmbed);
+        throw new EmbedError("The path has percent-encoded bytes that aren't valid UTF-8.");
     }
+}
 
-    const warnings: string[] = [];
-    if (request.url.length > MAX_URL_LENGTH) {
-        warnings.push(`This page's URL is ${request.url.length} characters long. Discord's limits table says a URL over ${MAX_URL_LENGTH} characters gets no preview at all.`);
+// Reverses the compression of the /discord page: base64url, then deflate, then the dictionary
+async function decompress(data: string): Promise<string> {
+    // atob would also take "+", "/" and "=", and throws on a length 1 more than a multiple of 4
+    if (!/^[A-Za-z0-9_-]+$/.test(data) || data.length % 4 === 1) {
+        throw new EmbedError(`The embed starts with neither "{" (JSON) nor "<" (HTML), and isn't valid base64url either.`);
     }
-
-    let payload: unknown;
+    const compressed = Uint8Array.from(atob(data.replaceAll("-", "+").replaceAll("_", "/")), char => char.charCodeAt(0));
+    let tokens: Uint8Array;
     try {
-        payload = JSON.parse(embed);
+        tokens = new Uint8Array(await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
     } catch (e) {
-        if (!(e instanceof SyntaxError)) {
+        if (!(e instanceof TypeError)) {
             throw e;
         }
-        const html = embed.trim();
-        if (/^<meta\s/i.test(html) && html.endsWith("/>")) {
-            return pageResponse(headers, "HTML tags", html, warnings, null);
+        throw new EmbedError(`The embed starts with neither "{" (JSON) nor "<" (HTML), and isn't valid compressed data either: ${e.message}.`);
+    }
+    const bytes: number[] = [];
+    for (let i = 0; i < tokens.length;) {
+        if (tokens[i] === ESCAPE_BYTE) {
+            // The escaped character's UTF-8 bytes, whose count the first byte gives
+            const first = tokens[i + 1];
+            const length = first === undefined ? 0 : first < 0x80 ? 1 : first >= 0xF0 ? 4 : first >= 0xE0 ? 3 : 2;
+            if (length === 0 || i + 1 + length > tokens.length) {
+                throw new EmbedError("The decompressed embed ends in the middle of an escaped character.");
+            }
+            bytes.push(...tokens.subarray(i + 1, i + 1 + length));
+            i += 1 + length;
+        } else {
+            bytes.push(...(ENCODED_ENTRIES.get(tokens[i]) ?? [tokens[i]]));
+            i++;
         }
-        return errorResponse(headers, `The embed is neither JSON nor HTML.\n\nJSON parse error: ${e.message}\n\nHTML must start with "<meta " and end with "/>".`, embed);
     }
-
-    // Inside a <script> element, "</" can close it and "<!--" changes how the HTML parser reads it.
-    // In valid JSON they can only be inside strings, where "\/" and "\u003c" are valid escapes.
-    const json = JSON.stringify(payload).replaceAll("</", "<\\/").replaceAll("<!--", "\\u003c!--");
-    const bytes = new TextEncoder().encode(json).length;
-    if (bytes > COMPONENT_EMBED_MAX_BYTES) {
-        warnings.push(`The payload is ${bytes} bytes, over the ${COMPONENT_EMBED_MAX_BYTES}-byte limit.`);
+    try {
+        return new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(bytes));
+    } catch (e) {
+        if (!(e instanceof TypeError)) {
+            throw e;
+        }
+        throw new EmbedError("The decompressed embed isn't valid UTF-8.");
     }
-    const container = isObject(payload) ? payload.component : undefined;
-    if (!isObject(container) || container.type !== 17) {
-        warnings.push(`The payload must be {"component": {"type": 17, ...}}: a single Container at the top level.`);
-    }
-    const scan = scanComponents(container);
-    if (scan.componentCount > MAX_COMPONENTS) {
-        warnings.push(`There are ${scan.componentCount} components, over the limit of ${MAX_COMPONENTS}.`);
-    }
-    if (scan.galleryItemCount > MAX_GALLERY_ITEMS) {
-        warnings.push(`There are ${scan.galleryItemCount} Media Gallery items, over the limit of ${MAX_GALLERY_ITEMS} for the whole embed.`);
-    }
-
-    const tags = [
-        `<script id="discord:component-embed" type="application/json">${json}</script>`,
-        ...fallbackTags(scan, container),
-    ].join("\n");
-    return pageResponse(headers, "component embed", tags, warnings, JSON.stringify(payload, null, 4));
-};
-
-export const config: Config = {
-    path: ["/discord", "/discord/*"],
-};
-
-// Browsers send a "%" that isn't followed by two hex digits as is, so only valid escapes are decoded.
-// Throws a URIError if the decoded bytes aren't valid UTF-8.
-function decodePercentEscapes(text: string): string {
-    return text.replace(/(?:%[0-9A-Fa-f]{2})+/g, escapes => decodeURIComponent(escapes));
 }
 
 // The embed is reflected into the page: in a browser, nothing but the page's own script may run, and nothing may be loaded
@@ -266,25 +501,35 @@ function pageResponse(headers: Record<string, string>, mode: string, headTags: s
     return new Response(htmlDocument(headTags, embedPageBody(body), HASH_CHECK_SCRIPT), { status: 200, headers });
 }
 
+// Status 200 rather than 400: link preview crawlers commonly ignore the tags of an error page, and Discord is meant to show the error.
 function errorResponse(headers: Record<string, string>, message: string, received: string): Response {
+    const headTags = [
+        metaTag("og:site_name", "Discord embed tester"),
+        metaTag("og:title", "Invalid embed"),
+        metaTag("og:description", message),
+        metaTag("theme-color", "#ed4245"),
+    ].join("\n");
     const body = [
         `<h1>Invalid embed</h1>`,
-        `<pre>${escapeHtml(message)}</pre>`,
+        `<pre class="error">${escapeHtml(message)}</pre>`,
         `<h2>Received</h2>\n<pre>${escapeHtml(received)}</pre>`,
+        `<h2>Tags in &lt;head&gt;</h2>\n<pre>${escapeHtml(headTags)}</pre>`,
     ].join("\n");
-    return new Response(htmlDocument("", embedPageBody(body), HASH_CHECK_SCRIPT), { status: 400, headers });
+    return new Response(htmlDocument(headTags, embedPageBody(body), HASH_CHECK_SCRIPT), { status: 200, headers });
 }
 
 function embedPageBody(body: string): string {
     return `<p id="hash-error" class="error" hidden></p>
 ${body}
-<p>In the URL, write # as %23 and \\ as %5C: browsers don't send what follows a #, and turn \\ into /. <a href="/discord">Make a URL</a></p>`;
+<p>In the URL, write # as %23 and \\ as %5C: browsers don't send what follows a #, and turn \\ into /. <a href="https://zez.dev/discord">Make a URL</a></p>`;
 }
 
 function urlMakerResponse(headers: Record<string, string>): Response {
     const body = `<h1>Discord embed tester</h1>
-<p>Paste a <a href="https://docs.discord.com/developers/link-previews/component-embeds">component embed</a> JSON, or &lt;meta .../&gt; tags.</p>
+<p>Paste a <a href="https://docs.discord.com/developers/link-previews/component-embeds">component embed</a> JSON, or &lt;meta .../&gt; tags.
+If the URL would be too long for Discord, it is compressed.</p>
 <textarea id="embed" rows="16" spellcheck="false" autofocus></textarea>
+<pre id="error" class="error" hidden></pre>
 <div id="result" hidden>
 <p id="info"></p>
 <p><button id="copy" type="button">Copy</button></p>
