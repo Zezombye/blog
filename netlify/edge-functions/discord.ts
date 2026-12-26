@@ -1,6 +1,7 @@
 import type { Config } from "@netlify/edge-functions";
 
 // Debug route for Discord link previews: /discord/{"component": ...} or /discord/<meta .../>
+// /discord itself is a page that makes these URLs.
 // - If the embed is JSON, it is served as a component embed (https://docs.discord.com/developers/link-previews/component-embeds),
 //   along with Open Graph fallback tags taken from its content, which Discord shows when it can't use the component embed.
 // - If the embed is <meta .../> tags, they are served as is in the <head>.
@@ -24,6 +25,51 @@ if (hashIndex !== -1) {
 }
 `;
 
+// Makes the /discord/... URL from the textarea of the /discord page. Allowed by its hash too.
+const URL_MAKER_SCRIPT = `
+const input = document.getElementById("embed");
+const result = document.getElementById("result");
+const info = document.getElementById("info");
+const link = document.getElementById("url");
+const copy = document.getElementById("copy");
+let url = "";
+
+// Like encodeURIComponent, but keeps readable the characters that JSON and HTML are mostly made of, which work as is in a path
+function encodeEmbed(text) {
+    return encodeURIComponent(text).replace(/%(22|2C|3A|3C|3E|7B|7D)/g, escape => decodeURIComponent(escape));
+}
+
+function update() {
+    let embed = input.value.trim();
+    let kind = "Not JSON, sent as is";
+    try {
+        embed = JSON.stringify(JSON.parse(embed));
+        kind = "JSON, minified";
+    } catch (e) {
+        if (!(e instanceof SyntaxError)) {
+            throw e;
+        }
+    }
+    result.hidden = embed === "";
+    url = location.origin + "/discord/" + encodeEmbed(embed);
+    link.href = url;
+    link.textContent = url;
+    copy.textContent = "Copy";
+    const warnings = [];
+    if (url.length > 2000) {
+        warnings.push("over 2,000, the message length limit without Nitro");
+    }
+    if (url.length > ${MAX_URL_LENGTH}) {
+        warnings.push("over ${MAX_URL_LENGTH}, past which Discord gives no preview");
+    }
+    info.textContent = kind + " · " + url.length + " characters" + (warnings.length > 0 ? " (" + warnings.join("; ") + ")" : "");
+}
+
+input.addEventListener("input", update);
+copy.addEventListener("click", () => navigator.clipboard.writeText(url).then(() => { copy.textContent = "Copied"; }));
+update();
+`;
+
 export default async (request: Request) => {
     const url = new URL(request.url);
     // Only on zez.dev itself, as its subdomains are other sites (overpy.zez.dev proxies the OverPy IDE, see netlify.toml)
@@ -31,12 +77,12 @@ export default async (request: Request) => {
     if (url.hostname !== "zez.dev") {
         return;
     }
-    const headers = await responseHeaders();
 
     const prefix = `${url.origin}/discord/`;
     if (!request.url.startsWith(prefix) || request.url.length === prefix.length) {
-        return errorResponse(headers, `Missing embed: put it in the path, as /discord/{"component": ...} or /discord/<meta .../>.`, null);
+        return urlMakerResponse(await responseHeaders(URL_MAKER_SCRIPT));
     }
+    const headers = await responseHeaders(HASH_CHECK_SCRIPT);
     // Everything after /discord/, including what looks like a query string, since the JSON or HTML can contain "?".
     const rawEmbed = request.url.slice(prefix.length);
     let embed: string;
@@ -104,10 +150,10 @@ function decodePercentEscapes(text: string): string {
     return text.replace(/(?:%[0-9A-Fa-f]{2})+/g, escapes => decodeURIComponent(escapes));
 }
 
-// The embed is reflected into the page: in a browser, nothing but the hash check script may run, and nothing may be loaded
+// The embed is reflected into the page: in a browser, nothing but the page's own script may run, and nothing may be loaded
 // except images. Discord ignores this header.
-async function responseHeaders(): Promise<Record<string, string>> {
-    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(HASH_CHECK_SCRIPT));
+async function responseHeaders(script: string): Promise<Record<string, string>> {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(script));
     const scriptHash = btoa(String.fromCharCode(...new Uint8Array(digest)));
     return {
         "content-type": "text/html; charset=utf-8",
@@ -217,19 +263,37 @@ function pageResponse(headers: Record<string, string>, mode: string, headTags: s
         `<h2>Tags in &lt;head&gt;</h2>\n<pre>${escapeHtml(headTags)}</pre>`,
         prettyJson === null ? "" : `<h2>Component embed JSON</h2>\n<pre>${escapeHtml(prettyJson)}</pre>`,
     ].join("\n");
-    return new Response(htmlDocument(headTags, body), { status: 200, headers });
+    return new Response(htmlDocument(headTags, embedPageBody(body), HASH_CHECK_SCRIPT), { status: 200, headers });
 }
 
-function errorResponse(headers: Record<string, string>, message: string, received: string | null): Response {
+function errorResponse(headers: Record<string, string>, message: string, received: string): Response {
     const body = [
         `<h1>Invalid embed</h1>`,
         `<pre>${escapeHtml(message)}</pre>`,
-        received === null ? "" : `<h2>Received</h2>\n<pre>${escapeHtml(received)}</pre>`,
+        `<h2>Received</h2>\n<pre>${escapeHtml(received)}</pre>`,
     ].join("\n");
-    return new Response(htmlDocument("", body), { status: 400, headers });
+    return new Response(htmlDocument("", embedPageBody(body), HASH_CHECK_SCRIPT), { status: 400, headers });
 }
 
-function htmlDocument(headTags: string, body: string): string {
+function embedPageBody(body: string): string {
+    return `<p id="hash-error" class="error" hidden></p>
+${body}
+<p>In the URL, write # as %23 and \\ as %5C: browsers don't send what follows a #, and turn \\ into /. <a href="/discord">Make a URL</a></p>`;
+}
+
+function urlMakerResponse(headers: Record<string, string>): Response {
+    const body = `<h1>Discord embed tester</h1>
+<p>Paste a <a href="https://docs.discord.com/developers/link-previews/component-embeds">component embed</a> JSON, or &lt;meta .../&gt; tags.</p>
+<textarea id="embed" rows="16" spellcheck="false" autofocus></textarea>
+<div id="result" hidden>
+<p id="info"></p>
+<p><button id="copy" type="button">Copy</button></p>
+<pre><a id="url"></a></pre>
+</div>`;
+    return new Response(htmlDocument("<title>Discord embed tester</title>", body, URL_MAKER_SCRIPT), { status: 200, headers });
+}
+
+function htmlDocument(headTags: string, body: string, script: string): string {
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -239,13 +303,12 @@ ${headTags}
 body { font-family: sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #eee; padding: 1rem; }
 .error { color: #b00; font-weight: bold; }
+textarea { width: 100%; box-sizing: border-box; font-family: monospace; }
 </style>
 </head>
 <body>
-<p id="hash-error" class="error" hidden></p>
 ${body}
-<p>In the URL, write # as %23 and \\ as %5C: browsers don't send what follows a #, and turn \\ into /.</p>
-<script>${HASH_CHECK_SCRIPT}</script>
+<script>${script}</script>
 </body>
 </html>
 `;
