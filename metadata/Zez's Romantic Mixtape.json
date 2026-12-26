@@ -34,14 +34,6 @@
             "songHash": "Dragonforce - Trail Of Broken Hearts"
         },
         {
-            "title": "Wish I Had an Angel",
-            "channelName": "Nightwish - Topic",
-            "channelId": "UCnDibivBAgWYKWi9qOiCNnA",
-            "id": "s86vkjcdOHQ",
-            "publishedAt": "2024-12-01T19:56:01Z",
-            "songHash": "Nightwish - Wish I Had An Angel"
-        },
-        {
             "title": "Let It Out",
             "channelName": "Miho Fukuhara - Topic",
             "channelId": "UC71ef6mxNVZNkyoLoIUu0kw",
@@ -106,14 +98,6 @@
             "songHash": "Gary Moore - The Loner"
         },
         {
-            "title": "Amaranth",
-            "channelName": "Nightwish - Topic",
-            "channelId": "UCnDibivBAgWYKWi9qOiCNnA",
-            "id": "fsU1gzWz5hI",
-            "publishedAt": "2024-12-01T19:55:49Z",
-            "songHash": "Nightwish - Amaranth"
-        },
-        {
             "title": "Dreams Come True",
             "channelName": "Hammerfall - Topic",
             "channelId": "UCOspMA8k5GDzhPH7EsZ_IwQ",
@@ -123,7 +107,7 @@
         },
         {
             "title": "Oceandeep",
-            "channelName": "Beast in Black - Topic",
+            "channelName": "Beast In Black - Topic",
             "channelId": "UCZ6oHxEMKXlnjCzs_Ae55oA",
             "id": "9JEYkN4Yrjw",
             "publishedAt": "2024-12-01T19:41:41Z",
@@ -147,7 +131,7 @@
         },
         {
             "title": "Never Say Goodbye",
-            "channelName": "Jon Bon Jovi - Topic",
+            "channelName": "Bon Jovi - Topic",
             "channelId": "UCCL-yoaPLR-7bxZM1xlcQcQ",
             "id": "IDCFX5NShlE",
             "publishedAt": "2024-12-01T19:42:31Z",
@@ -203,11 +187,11 @@
         },
         {
             "title": "Let's Ride Into The Sunset Together",
-            "channelName": "Tony Vice, Tony Vice, Jerry Burnham - Topic",
+            "channelName": "Tony Vice - Topic",
             "channelId": "UCPbIlJBxRsnlLuSUwHPlTBg",
             "id": "vPZ9DLBNQLY",
             "publishedAt": "2024-12-01T20:04:25Z",
-            "songHash": "Tony Vice Tony Vice Jerry Burnham - Lets Ride Into The Sunset Together"
+            "songHash": "Tony Vice - Lets Ride Into The Sunset Together"
         },
         {
             "title": "Tsunaida Te",
@@ -315,7 +299,7 @@
         },
         {
             "title": "I'll Be There For You",
-            "channelName": "Jon Bon Jovi - Topic",
+            "channelName": "Bon Jovi - Topic",
             "channelId": "UCCL-yoaPLR-7bxZM1xlcQcQ",
             "id": "fhnfcHSPrfw",
             "publishedAt": "2024-12-08T20:03:41Z",

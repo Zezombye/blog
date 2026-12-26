@@ -38,6 +38,13 @@ aside: false
     - [InkPoster Affresco 31.5 inches](https://inkposter.com/collections/catalog/products/inkposter-affresco-31-5) [inkposter.com]
     - [TRMNL](https://usetrmnl.com/) [usetrmnl.com]
     - [完全沒有反光問題，CHLCD絕對是室外顯示器的新選擇 #ChLCD #室外顯示器#虹彩光電](https://www.youtube.com/watch?v=8PqAD5huQp0) [youtube.com]
+  - **Mousepads**
+    - [Amazon.com: GeekShare Large Gaming Mouse Pad Dark Purple Non-Slip Rubber Back Mouse Pad Big Desk Mat for Keyboard and Mouse,Perfect for Gaming or Home Office Work](https://www.amazon.com/GeekShare-Gaming-Non-Slip-Keyboard-Perfect/dp/B0C3QRBN3Z?th=1) [amazon.com]
+    - [Anime Desk Mat Purple, Cute Japanese Landscape Mousepad Xl, Lo-fi Studio Lofi Art, Pastel Lilac Kawaii Scenery Xxl Gaming Deskmat, Mouse Pad](https://www.etsy.com/listing/1259772703/anime-desk-mat-purple-cute-japanese?pro=1&amp;frs=1&amp;variation1=2890031055) [etsy.com]
+    - [Kawaii Purple Desk Mat Xl, Cute Mouse Pad Xxl, Large Mousepad Clouds Xxl, Rgb/led Keyboard Pad Xl, Pastel Violet Lavender Sky, Aesthetic Mat](https://www.etsy.com/listing/1554285885/kawaii-purple-desk-mat-xl-cute-mouse-pad?pro=1&amp;frs=1) [etsy.com]
+    - [Pastel Pink Desk Mat, Sakura Marble Deskmat, Cute Extended Mousepad for Keyboard Mouse, XXL Extra Large Office Desk Pad Gift Decor](https://www.etsy.com/listing/4500203189/pastel-pink-desk-mat-sakura-marble?pro=1&amp;frs=1&amp;variation1=6582085880) [etsy.com]
+    - [Pink Water Desk Mat, Extra Large Gaming Mouse Pad, Kawaii Pastel Water Lilac Anime Aesthetics Mousepad, Xl Mousemat](https://www.etsy.com/listing/1074246617/pink-water-desk-mat-extra-large-gaming?pro=1&amp;frs=1&amp;variation0=2202009792&amp;variation1=2316022476) [etsy.com]
+    - [Purple Mouse Pad With Wrist Rest, Cute Ergonomic Mouse Pad, Abstract Marble Women, Minimalist Large Keyboard Pad, Deskmat Gift for Her/him](https://www.etsy.com/listing/1512036374/purple-mouse-pad-with-wrist-rest-cute?pro=1&amp;frs=1&amp;variation0=3682367313&amp;variation1=3682367289) [etsy.com]
   - [9001/copyparty: Portable file server with accelerated resumable uploads, dedup, WebDAV, FTP, TFTP, zeroconf, media indexer, thumbnails++ all in one file, no deps](https://github.com/9001/copyparty) [github.com]
   - [Git Cheat Sheet Coasters Made From a High Quality Circuit Board for Software Engineers, Hackers and Programmers](https://www.etsy.com/listing/1136531176/git-cheat-sheet-coasters-made-from-a?ls=s&amp;ga\_order=most\_relevant&amp;ga\_search\_type=all&amp;ga\_view\_type=gallery&amp;ga\_search\_query&amp;content\_source=4015c11b-2731-4170-b82d-021b4fd014cf%253ALT63419eaa352605cead4e5e72000aae16922504d3) [etsy.com]
   - [Kintsugi &quot;Burrow&quot;](https://whiteowlleatherworks.com/products/kintsugi-burrow?variant=48898733015350) [whiteowlleatherworks.com]
@@ -75,6 +82,8 @@ aside: false
   - [Invisible Character Viewer](https://invisiblecharacterviewer.com/) [invisiblecharacterviewer.com]
   - [Mathematical Alphanumeric Symbols](https://en.wikipedia.org/wiki/Mathematical\_Alphanumeric\_Symbols) [en.wikipedia.org]
   - [Normalization Charts](https://www.unicode.org/charts/normalization/) [unicode.org]
+  - [Shapecatcher: Draw the Unicode character you want!](https://shapecatcher.com/) [shapecatcher.com]
+  - [Unicode character inspector](https://apps.timwhitlock.info/unicode/inspect) [apps.timwhitlock.info]
   - [Unicode letters with more than 1 alphabetic latin character?](https://stackoverflow.com/questions/49079499/unicode-letters-with-more-than-1-alphabetic-latin-character) [stackoverflow.com]
   - [Unicode spaces](https://jkorpela.fi/chars/spaces.html) [jkorpela.fi]
 - **Voiture**
@@ -83,6 +92,7 @@ aside: false
   - [Vérification VIN Gratuite &amp; Recherche Plaque d&apos;Immatriculation | AutoRef](https://autoref.eu/fr) [autoref.eu]
 - **Webdev**
   - [brabadu/awesome-fonts: Curated list of fonts and everything](https://github.com/brabadu/awesome-fonts) [github.com]
+  - [free fonts](https://uncut.wtf/) [uncut.wtf]
   - [GoldenLayout- a multi-window javascript layout manager for webapps](https://golden-layout.com/) [golden-layout.com]
   - [Huetone](https://huetone.ardov.me/) [huetone.ardov.me]
   - [MathJax basic tutorial and quick reference](https://math.meta.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference) [math.meta.stackexchange.com]
@@ -90,6 +100,7 @@ aside: false
   - [Programming Fonts](https://www.programmingfonts.org/) [programmingfonts.org]
   - [Quasar styles demonstrator](https://quasar-styles.pages.dev/#/) [quasar-styles.pages.dev]
   - [Refero Styles](https://styles.refero.design/) [styles.refero.design]
+  - [SVG Repo](https://www.svgrepo.com/) [svgrepo.com]
   - [Typefaces « Optimo](https://optimo.ch/typefaces) [optimo.ch]
   - [Use tailwind in quasar](https://www.reddit.com/r/vuejs/comments/161xjo7/quasar\_and\_tailwind/) [reddit.com]
 - **Windows**

@@ -259,7 +259,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Angel Witch&quot;,
-        &quot;channelName&quot;: &quot;ANGEL WITCH - Topic&quot;,
+        &quot;channelName&quot;: &quot;Angel Witch - Topic&quot;,
         &quot;channelId&quot;: &quot;UC2ZhwUof9SyGH2-gkGvYt3w&quot;,
         &quot;id&quot;: &quot;8oZpW3wyiWI&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T11:41:28Z&quot;,
@@ -296,6 +296,30 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;IYrfIRjYWL8&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T04:25:49Z&quot;,
         &quot;songHash&quot;: &quot;Arachnes - Just Try And Hit Me&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Astra Blue – What Am I To You (Official Music Video)&quot;,
+        &quot;channelName&quot;: &quot;Astra Blue AI&quot;,
+        &quot;channelId&quot;: &quot;UCpIFBmAOdvdvDIKjWF_RzQw&quot;,
+        &quot;id&quot;: &quot;y5mkdjG9xtA&quot;,
+        &quot;publishedAt&quot;: &quot;2026-10-28T11:21:56Z&quot;,
+        &quot;songHash&quot;: &quot;Astra Blue - What Am I To You&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Astra Blue AI - NOW SERVING (Official Music Video)&quot;,
+        &quot;channelName&quot;: &quot;Astra Blue AI&quot;,
+        &quot;channelId&quot;: &quot;UCpIFBmAOdvdvDIKjWF_RzQw&quot;,
+        &quot;id&quot;: &quot;70_xOneZPmc&quot;,
+        &quot;publishedAt&quot;: &quot;2026-10-26T05:03:39Z&quot;,
+        &quot;songHash&quot;: &quot;Astra Blue Ai - Now Serving&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Astra Blue AI – P Doom (Official Music Video)&quot;,
+        &quot;channelName&quot;: &quot;Astra Blue AI&quot;,
+        &quot;channelId&quot;: &quot;UCpIFBmAOdvdvDIKjWF_RzQw&quot;,
+        &quot;id&quot;: &quot;eTArfoeeUcw&quot;,
+        &quot;publishedAt&quot;: &quot;2026-10-29T17:58:54Z&quot;,
+        &quot;songHash&quot;: &quot;Astra Blue Ai - P Doom&quot;
     },
     {
         &quot;title&quot;: &quot;Be Careful What You Wish For&quot;,
@@ -352,14 +376,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;8w6dwFMUKzY&quot;,
         &quot;publishedAt&quot;: &quot;2026-04-22T12:39:30Z&quot;,
         &quot;songHash&quot;: &quot;Avantasia - Blowing Out The Flame&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Shelter From The Rain&quot;,
-        &quot;channelName&quot;: &quot;Avantasia - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCoo3R3_6QAn0cXTkgaM-QKQ&quot;,
-        &quot;id&quot;: &quot;8BLR2onLBko&quot;,
-        &quot;publishedAt&quot;: &quot;2025-04-01T04:09:15Z&quot;,
-        &quot;songHash&quot;: &quot;Avantasia - Shelter From The Rain&quot;
     },
     {
         &quot;title&quot;: &quot;Afterlife&quot;,
@@ -715,7 +731,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Beast In Black&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;Ol4Jk5twa1A&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T08:39:13Z&quot;,
@@ -723,7 +739,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Blind And Frozen&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;IVKByFMQHss&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -731,7 +747,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Blood Of A Lion&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;fvXaZ6n7ctI&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T08:39:19Z&quot;,
@@ -739,7 +755,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Born Again&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;xgt-ajkjkWs&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T08:39:25Z&quot;,
@@ -747,7 +763,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Crazy, Mad, Insane&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;RbFpDJsLYOU&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-14T08:08:30Z&quot;,
@@ -755,7 +771,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Cry Out For A Hero&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;pvLDqgpOaRE&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -763,7 +779,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Die By The Blade&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;KhgeSNRLaoE&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T08:41:20Z&quot;,
@@ -771,7 +787,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;End Of The World&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;Ri2WYwpdHoc&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T08:40:32Z&quot;,
@@ -779,7 +795,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Enter The Behelit&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;5U-Hb65mJGk&quot;,
         &quot;publishedAt&quot;: &quot;2025-05-10T08:59:35Z&quot;,
@@ -787,7 +803,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Eternal Fire&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;cYtQ6jpoR7c&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T08:40:07Z&quot;,
@@ -795,7 +811,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;From Hell With Love&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;Pnd_h2GGtzU&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -803,7 +819,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Ghost In The Rain&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;WblsOt-r1zw&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T08:40:38Z&quot;,
@@ -811,7 +827,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Go To Hell&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;NT85g9RJ8CU&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T08:40:20Z&quot;,
@@ -819,7 +835,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Heart Of Steel&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;08_O9IAKMKA&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -827,7 +843,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Killed By Death&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;DSGl1N_RJW8&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T08:42:07Z&quot;,
@@ -835,7 +851,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Moonlight Rendezvous&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;9j5NC5m-kUU&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -843,7 +859,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;No Easy Way Out&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;EEpXxV8hRfo&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -851,7 +867,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;No Surrender&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;_6ENAumWhMY&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-14T14:28:07Z&quot;,
@@ -859,7 +875,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Oceandeep&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;9JEYkN4Yrjw&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T08:41:23Z&quot;,
@@ -867,7 +883,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;One Night In Tokyo&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;mH_dKLTCOV0&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -875,7 +891,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Power Of The Beast&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;TZ5CBEG3iwo&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T23:40:36Z&quot;,
@@ -883,7 +899,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Repentless&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;mKR1dS0ESJc&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T08:41:16Z&quot;,
@@ -891,7 +907,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Sweet True Lies&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;MJV4pQCrRC0&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -899,7 +915,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;The Fifth Angel&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;-KTpqALVoZM&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T08:39:46Z&quot;,
@@ -907,7 +923,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Unlimited Sin&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;VdBOi8XLegc&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -915,7 +931,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Zodd The Immortal&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;V9zbxUgm2ac&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T08:39:35Z&quot;,
@@ -963,7 +979,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Born To Be My Baby&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;8EnPHiXmhXs&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -971,7 +987,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Have A Nice Day&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;_GorjQ1K8-U&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T05:24:42Z&quot;,
@@ -979,7 +995,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;I&apos;d Die For You&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;zmsFcnw3yzk&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -987,7 +1003,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;I&apos;ll Be There For You&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;fhnfcHSPrfw&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -995,7 +1011,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;It&apos;s My Life&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;bY3vXr7fm8k&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -1003,7 +1019,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Livin&apos; On A Prayer&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;YBdyc1WDlBQ&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -1011,7 +1027,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Never Say Goodbye&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;IDCFX5NShlE&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
@@ -1019,23 +1035,15 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Runaway&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;kb2DgAF3egQ&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
         &quot;songHash&quot;: &quot;Bon Jovi - Runaway&quot;
     },
     {
-        &quot;title&quot;: &quot;Wanted Dead Or Alive&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
-        &quot;id&quot;: &quot;xNRaDavYo1M&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-17T05:21:55Z&quot;,
-        &quot;songHash&quot;: &quot;Bon Jovi - Wanted Dead Or Alive&quot;
-    },
-    {
         &quot;title&quot;: &quot;You Give Love A Bad Name&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;Aqc3VTpz9HQ&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T05:21:44Z&quot;,
@@ -1306,6 +1314,14 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Chinchilla - Demons We Call&quot;
     },
     {
+        &quot;title&quot;: &quot;Madtropolis&quot;,
+        &quot;channelName&quot;: &quot;Chinchilla - Topic&quot;,
+        &quot;channelId&quot;: &quot;UCwHblzPbYWde_D-8F0M5aog&quot;,
+        &quot;id&quot;: &quot;UTbYjnCuOnM&quot;,
+        &quot;publishedAt&quot;: &quot;2026-06-15T10:34:00Z&quot;,
+        &quot;songHash&quot;: &quot;Chinchilla - Madtropolis&quot;
+    },
+    {
         &quot;title&quot;: &quot;Johnny B. Goode&quot;,
         &quot;channelName&quot;: &quot;Chuck Berry - Topic&quot;,
         &quot;channelId&quot;: &quot;UCUfKmP9mv1yUkxlE5DDX5Zg&quot;,
@@ -1443,7 +1459,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;A Last Will&quot;,
-        &quot;channelName&quot;: &quot;DarkTribe - Topic&quot;,
+        &quot;channelName&quot;: &quot;Darktribe - Topic&quot;,
         &quot;channelId&quot;: &quot;UCI6-LS00novkkx30aQ07W4w&quot;,
         &quot;id&quot;: &quot;eCDWfYPSxYY&quot;,
         &quot;publishedAt&quot;: &quot;2026-02-24T03:42:05Z&quot;,
@@ -1466,14 +1482,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Death Angel - Lord Of Hate&quot;
     },
     {
-        &quot;title&quot;: &quot;Anya&quot;,
-        &quot;channelName&quot;: &quot;Deep Purple - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCoPZoa-KzZQRxspnRGZTx7A&quot;,
-        &quot;id&quot;: &quot;gLdLc87CA7k&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-15T01:42:10Z&quot;,
-        &quot;songHash&quot;: &quot;Deep Purple - Anya&quot;
-    },
-    {
         &quot;title&quot;: &quot;Highway Star (Remastered 2012)&quot;,
         &quot;channelName&quot;: &quot;Deep Purple - Topic&quot;,
         &quot;channelId&quot;: &quot;UCoPZoa-KzZQRxspnRGZTx7A&quot;,
@@ -1482,20 +1490,20 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Deep Purple - Highway Star&quot;
     },
     {
-        &quot;title&quot;: &quot;Space Truckin&apos; (Remastered 2012)&quot;,
-        &quot;channelName&quot;: &quot;Deep Purple - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCoPZoa-KzZQRxspnRGZTx7A&quot;,
-        &quot;id&quot;: &quot;Xt9W_tf32dQ&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-15T01:42:49Z&quot;,
-        &quot;songHash&quot;: &quot;Deep Purple - Space Truckin&quot;
-    },
-    {
         &quot;title&quot;: &quot;Love Bites (Remastered 2017)&quot;,
         &quot;channelName&quot;: &quot;Def Leppard - Topic&quot;,
         &quot;channelId&quot;: &quot;UChn30LXbAZKSIQqPJ2iezng&quot;,
         &quot;id&quot;: &quot;im70eF8x14U&quot;,
         &quot;publishedAt&quot;: &quot;2025-10-06T14:21:05Z&quot;,
         &quot;songHash&quot;: &quot;Def Leppard - Love Bites&quot;
+    },
+    {
+        &quot;title&quot;: &quot;[Initial D] Denise - Burning Like a Flame (EuroBeat)&quot;,
+        &quot;channelName&quot;: &quot;ゆきmomo&quot;,
+        &quot;channelId&quot;: &quot;UC2d4RwD34ZgojnV_F4R92yA&quot;,
+        &quot;id&quot;: &quot;F8_JuvHSqbw&quot;,
+        &quot;publishedAt&quot;: &quot;2026-06-14T13:01:26Z&quot;,
+        &quot;songHash&quot;: &quot;Denise - Burning Like A Flame&quot;
     },
     {
         &quot;title&quot;: &quot;Silent Hope&quot;,
@@ -1512,6 +1520,14 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;fuvIMO0gXv0&quot;,
         &quot;publishedAt&quot;: &quot;2025-08-15T20:35:04Z&quot;,
         &quot;songHash&quot;: &quot;Derdian - War Of The Gods&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Hier kommt Alex&quot;,
+        &quot;channelName&quot;: &quot;Die Toten Hosen - Topic&quot;,
+        &quot;channelId&quot;: &quot;UCDOMU7d2xhTF90FFzij3kgg&quot;,
+        &quot;id&quot;: &quot;rhJB2tZUUjs&quot;,
+        &quot;publishedAt&quot;: &quot;2026-10-09T15:11:11Z&quot;,
+        &quot;songHash&quot;: &quot;Die Toten Hosen - Hier Kommt Alex&quot;
     },
     {
         &quot;title&quot;: &quot;Are You Ready&quot;,
@@ -1784,14 +1800,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;RDyeWshuwf4&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T04:20:25Z&quot;,
         &quot;songHash&quot;: &quot;Divinefire - Never Surrender&quot;
-    },
-    {
-        &quot;title&quot;: &quot;DOOM Eternal OST - meathook (Mick Gordon)&quot;,
-        &quot;channelName&quot;: &quot;ACHACOSO studio&quot;,
-        &quot;channelId&quot;: &quot;UCJQqPeIPxMSrngbA9f-nruA&quot;,
-        &quot;id&quot;: &quot;Z-71-i1akB0&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
-        &quot;songHash&quot;: &quot;Doom Eternal Ost - Meathook&quot;
     },
     {
         &quot;title&quot;: &quot;Above The Winter Moonlight&quot;,
@@ -2146,6 +2154,14 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Emerald Sun - Blood On Your Name&quot;
     },
     {
+        &quot;title&quot;: &quot;Theater of Pain&quot;,
+        &quot;channelName&quot;: &quot;Emerald Sun - Topic&quot;,
+        &quot;channelId&quot;: &quot;UCPO1zcNo5ZbJOj5-v2nsmpA&quot;,
+        &quot;id&quot;: &quot;359uguVRSHM&quot;,
+        &quot;publishedAt&quot;: &quot;2026-10-23T02:09:02Z&quot;,
+        &quot;songHash&quot;: &quot;Emerald Sun - Theater Of Pain&quot;
+    },
+    {
         &quot;title&quot;: &quot;Lose Yourself&quot;,
         &quot;channelName&quot;: &quot;Eminem - Topic&quot;,
         &quot;channelId&quot;: &quot;UCedvOgsKFzcK3hA5taf3KoQ&quot;,
@@ -2160,6 +2176,14 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;vMarE0030oE&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T09:25:46Z&quot;,
         &quot;songHash&quot;: &quot;Epica - Storm The Sorrow&quot;
+    },
+    {
+        &quot;title&quot;: &quot;EREHWON(에레혼) - Destiny (OFFICIAL LYRIC VIDEO)&quot;,
+        &quot;channelName&quot;: &quot;husky4th&quot;,
+        &quot;channelId&quot;: &quot;UC_89FbQckL6hd-EBvDLkuzA&quot;,
+        &quot;id&quot;: &quot;fxgYY9qPTHM&quot;,
+        &quot;publishedAt&quot;: &quot;2026-10-16T12:51:01Z&quot;,
+        &quot;songHash&quot;: &quot;Erehwon - Destiny&quot;
     },
     {
         &quot;title&quot;: &quot;Cliffs Of Dover (Instrumental)&quot;,
@@ -2685,8 +2709,8 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;title&quot;: &quot;A Real Life&quot;,
         &quot;channelName&quot;: &quot;Greek Fire - Topic&quot;,
         &quot;channelId&quot;: &quot;UCnqjOVDOA9tRj9txJA-oJvQ&quot;,
-        &quot;id&quot;: &quot;Vp1mZlmwneY&quot;,
-        &quot;publishedAt&quot;: &quot;2025-11-28T03:35:19Z&quot;,
+        &quot;id&quot;: &quot;370wnShNwLU&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:43:33Z&quot;,
         &quot;songHash&quot;: &quot;Greek Fire - A Real Life&quot;
     },
     {
@@ -2706,20 +2730,20 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Green Day - 21St Century Breakdown&quot;
     },
     {
-        &quot;title&quot;: &quot;Extraordinary Girl / Letterbomb&quot;,
+        &quot;title&quot;: &quot;Boulevard of Broken Dreams&quot;,
         &quot;channelName&quot;: &quot;Green Day - Topic&quot;,
         &quot;channelId&quot;: &quot;UC4JNeITH4P7G51C1hJoG6vQ&quot;,
-        &quot;id&quot;: &quot;zC-X3tLgXK0&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-13T08:15:24Z&quot;,
-        &quot;songHash&quot;: &quot;Green Day - Extraordinary Girl Letterbomb&quot;
+        &quot;id&quot;: &quot;FPrHuDvXEBw&quot;,
+        &quot;publishedAt&quot;: &quot;2026-08-28T07:34:15Z&quot;,
+        &quot;songHash&quot;: &quot;Green Day - Boulevard Of Broken Dreams&quot;
     },
     {
-        &quot;title&quot;: &quot;Holiday / Boulevard of Broken Dreams&quot;,
+        &quot;title&quot;: &quot;Holiday&quot;,
         &quot;channelName&quot;: &quot;Green Day - Topic&quot;,
         &quot;channelId&quot;: &quot;UC4JNeITH4P7G51C1hJoG6vQ&quot;,
-        &quot;id&quot;: &quot;J0xe5DcnYSA&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-15T02:10:49Z&quot;,
-        &quot;songHash&quot;: &quot;Green Day - Holiday Boulevard Of Broken Dreams&quot;
+        &quot;id&quot;: &quot;9MicpKfet5s&quot;,
+        &quot;publishedAt&quot;: &quot;2026-08-28T07:33:48Z&quot;,
+        &quot;songHash&quot;: &quot;Green Day - Holiday&quot;
     },
     {
         &quot;title&quot;: &quot;Homecoming&quot;,
@@ -2736,6 +2760,14 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;TFR0hH7dx9Y&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
         &quot;songHash&quot;: &quot;Green Day - Know Your Enemy&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Letterbomb&quot;,
+        &quot;channelName&quot;: &quot;Green Day - Topic&quot;,
+        &quot;channelId&quot;: &quot;UC4JNeITH4P7G51C1hJoG6vQ&quot;,
+        &quot;id&quot;: &quot;jw_X4tfEefk&quot;,
+        &quot;publishedAt&quot;: &quot;2026-08-28T07:44:16Z&quot;,
+        &quot;songHash&quot;: &quot;Green Day - Letterbomb&quot;
     },
     {
         &quot;title&quot;: &quot;See the Light&quot;,
@@ -2850,7 +2882,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Guns N Roses - You Could Be Mine&quot;
     },
     {
-        &quot;title&quot;: &quot;Heartaches By The Number (Rerecorded)&quot;,
+        &quot;title&quot;: &quot;Heartaches by the Number (Rerecorded)&quot;,
         &quot;channelName&quot;: &quot;Guy Mitchell - Topic&quot;,
         &quot;channelId&quot;: &quot;UCSVKnd8i7FFh2CMIxQqgYcg&quot;,
         &quot;id&quot;: &quot;Zr6k3mvZRQA&quot;,
@@ -3160,14 +3192,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;m2SCc3kYIds&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-15T02:34:15Z&quot;,
         &quot;songHash&quot;: &quot;Helloween - Power&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Push&quot;,
-        &quot;channelName&quot;: &quot;Helloween - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCTxnbvh5hLYx9L1Qcy3TCsw&quot;,
-        &quot;id&quot;: &quot;r1daScG0jYQ&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-15T02:24:44Z&quot;,
-        &quot;songHash&quot;: &quot;Helloween - Push&quot;
     },
     {
         &quot;title&quot;: &quot;Silent Rain&quot;,
@@ -3506,28 +3530,12 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Iron Mask - Doctor Faust&quot;
     },
     {
-        &quot;title&quot;: &quot;Goodbye My Lover&quot;,
-        &quot;channelName&quot;: &quot;James Blunt - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCCEzq-Gv6gU-bdM82rtZN4g&quot;,
-        &quot;id&quot;: &quot;7Vh20wvNKug&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-15T02:45:37Z&quot;,
-        &quot;songHash&quot;: &quot;James Blunt - Goodbye My Lover&quot;
-    },
-    {
-        &quot;title&quot;: &quot;High&quot;,
-        &quot;channelName&quot;: &quot;James Blunt - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCCEzq-Gv6gU-bdM82rtZN4g&quot;,
-        &quot;id&quot;: &quot;qp3htuQvRq8&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-15T02:45:19Z&quot;,
-        &quot;songHash&quot;: &quot;James Blunt - High&quot;
-    },
-    {
-        &quot;title&quot;: &quot;You&apos;re Beautiful&quot;,
-        &quot;channelName&quot;: &quot;James Blunt - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCCEzq-Gv6gU-bdM82rtZN4g&quot;,
-        &quot;id&quot;: &quot;9piyWrfULSk&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-15T02:45:29Z&quot;,
-        &quot;songHash&quot;: &quot;James Blunt - Youre Beautiful&quot;
+        &quot;title&quot;: &quot;I Won&apos;t Fall Apart (Eurobeat Version)&quot;,
+        &quot;channelName&quot;: &quot;Jäger - Topic&quot;,
+        &quot;channelId&quot;: &quot;UCtNTjzA6-kPk3-JSaZDQWSQ&quot;,
+        &quot;id&quot;: &quot;HXiaESNlXLA&quot;,
+        &quot;publishedAt&quot;: &quot;2026-06-14T12:55:26Z&quot;,
+        &quot;songHash&quot;: &quot;Jager - I Wont Fall Apart&quot;
     },
     {
         &quot;title&quot;: &quot;In the Shadow of the Valley&quot;,
@@ -3578,6 +3586,14 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;John Denver - Take Me Home Country Roads&quot;
     },
     {
+        &quot;title&quot;: &quot;Man in Black&quot;,
+        &quot;channelName&quot;: &quot;Johnny Cash - Topic&quot;,
+        &quot;channelId&quot;: &quot;UCiGs21G3KeE2tpbbMPzn9Qg&quot;,
+        &quot;id&quot;: &quot;9bifZBxG0Gg&quot;,
+        &quot;publishedAt&quot;: &quot;2026-08-25T08:51:45Z&quot;,
+        &quot;songHash&quot;: &quot;Johnny Cash - Man In Black&quot;
+    },
+    {
         &quot;title&quot;: &quot;(Ghost) Riders In the Sky&quot;,
         &quot;channelName&quot;: &quot;Johnny Cash - Topic&quot;,
         &quot;channelId&quot;: &quot;UCiGs21G3KeE2tpbbMPzn9Qg&quot;,
@@ -3618,7 +3634,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Journey - Dont Stop Believin&quot;
     },
     {
-        &quot;title&quot;: &quot;Separate Ways (Worlds Apart) (2023 Remaster)&quot;,
+        &quot;title&quot;: &quot;Separate Ways (Worlds Apart) [2023 Remaster]&quot;,
         &quot;channelName&quot;: &quot;Journey - Topic&quot;,
         &quot;channelId&quot;: &quot;UCPKnuPciHDB8qw-wyBVQo9A&quot;,
         &quot;id&quot;: &quot;uH64qV71uUQ&quot;,
@@ -3706,6 +3722,14 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Kaledon - Lilibeth&quot;
     },
     {
+        &quot;title&quot;: &quot;The Lost Mariner (New Version 2021)&quot;,
+        &quot;channelName&quot;: &quot;Kalidia - Topic&quot;,
+        &quot;channelId&quot;: &quot;UCt_lyKc6fkrwIcMByCQQZuQ&quot;,
+        &quot;id&quot;: &quot;gAKIA1iOtCk&quot;,
+        &quot;publishedAt&quot;: &quot;2026-07-07T19:58:39Z&quot;,
+        &quot;songHash&quot;: &quot;Kalidia - The Lost Mariner&quot;
+    },
+    {
         &quot;title&quot;: &quot;Carry on Wayward Son&quot;,
         &quot;channelName&quot;: &quot;Kansas - Topic&quot;,
         &quot;channelId&quot;: &quot;UC5dHcAkq1ju2Obuj17eRBOA&quot;,
@@ -3744,38 +3768,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;Hg4Jv9CwR2A&quot;,
         &quot;publishedAt&quot;: &quot;2026-03-22T01:19:20Z&quot;,
         &quot;songHash&quot;: &quot;Keldian - The Last Frontier&quot;
-    },
-    {
-        &quot;title&quot;: &quot;City of Heroes&quot;,
-        &quot;channelName&quot;: &quot;Kiske/Somerville - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCT-bEMse5q9SiMWu08p64Ig&quot;,
-        &quot;id&quot;: &quot;hHMnd7OwV6w&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-15T15:23:38Z&quot;,
-        &quot;songHash&quot;: &quot;Kiske Somerville - City Of Heroes&quot;
-    },
-    {
-        &quot;title&quot;: &quot;End Of The Road&quot;,
-        &quot;channelName&quot;: &quot;Kiske/Somerville - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCT-bEMse5q9SiMWu08p64Ig&quot;,
-        &quot;id&quot;: &quot;-b2eG2Vf4cc&quot;,
-        &quot;publishedAt&quot;: &quot;2025-10-15T18:25:49Z&quot;,
-        &quot;songHash&quot;: &quot;Kiske Somerville - End Of The Road&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Nothing Left To Say&quot;,
-        &quot;channelName&quot;: &quot;Kiske/Somerville - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCT-bEMse5q9SiMWu08p64Ig&quot;,
-        &quot;id&quot;: &quot;YtYhD1nKm3w&quot;,
-        &quot;publishedAt&quot;: &quot;2025-10-05T10:46:34Z&quot;,
-        &quot;songHash&quot;: &quot;Kiske Somerville - Nothing Left To Say&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Silence&quot;,
-        &quot;channelName&quot;: &quot;Kiske/Somerville - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCT-bEMse5q9SiMWu08p64Ig&quot;,
-        &quot;id&quot;: &quot;TFsgTt0OKuo&quot;,
-        &quot;publishedAt&quot;: &quot;2025-10-05T10:46:28Z&quot;,
-        &quot;songHash&quot;: &quot;Kiske Somerville - Silence&quot;
     },
     {
         &quot;title&quot;: &quot;Anything For My Baby&quot;,
@@ -3888,6 +3880,30 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;iXQUu5Dti4g&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
         &quot;songHash&quot;: &quot;Led Zeppelin - Stairway To Heaven&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Killing My Love&quot;,
+        &quot;channelName&quot;: &quot;LESLIE PARRISH - Topic&quot;,
+        &quot;channelId&quot;: &quot;UC7GqcfI_gI7I-BeshjFHpoA&quot;,
+        &quot;id&quot;: &quot;48MMPfLA80w&quot;,
+        &quot;publishedAt&quot;: &quot;2026-06-14T12:41:58Z&quot;,
+        &quot;songHash&quot;: &quot;Leslie Parrish - Killing My Love&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Remember Me&quot;,
+        &quot;channelName&quot;: &quot;LESLIE PARRISH - Topic&quot;,
+        &quot;channelId&quot;: &quot;UC7GqcfI_gI7I-BeshjFHpoA&quot;,
+        &quot;id&quot;: &quot;ISz6oMF0Okg&quot;,
+        &quot;publishedAt&quot;: &quot;2026-06-14T13:06:39Z&quot;,
+        &quot;songHash&quot;: &quot;Leslie Parrish - Remember Me&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Paradigm&quot;,
+        &quot;channelName&quot;: &quot;Leslie Wai - Topic&quot;,
+        &quot;channelId&quot;: &quot;UCMVhOB8d67947YmHlrumR4w&quot;,
+        &quot;id&quot;: &quot;MdnKQqXg8yQ&quot;,
+        &quot;publishedAt&quot;: &quot;2026-06-17T20:37:19Z&quot;,
+        &quot;songHash&quot;: &quot;Leslie Wai - Paradigm&quot;
     },
     {
         &quot;title&quot;: &quot;Tsunaida Te&quot;,
@@ -4170,14 +4186,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Lordi - Hard Rock Hallelujah&quot;
     },
     {
-        &quot;title&quot;: &quot;Highlander (The One)&quot;,
-        &quot;channelName&quot;: &quot;Lost Horizon - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCkFtK0U85lON2lmAH1WdD6A&quot;,
-        &quot;id&quot;: &quot;Qy1J_i32wTg&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-17T07:58:50Z&quot;,
-        &quot;songHash&quot;: &quot;Lost Horizon - Highlander&quot;
-    },
-    {
         &quot;title&quot;: &quot;Bleeding Out&quot;,
         &quot;channelName&quot;: &quot;Lunarian - Topic&quot;,
         &quot;channelId&quot;: &quot;UCnSByxySuC0TQK4VgRxpV7w&quot;,
@@ -4216,6 +4224,14 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;CqnU_sJ8V-E&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
         &quot;songHash&quot;: &quot;Lynyrd Skynyrd - Free Bird&quot;
+    },
+    {
+        &quot;title&quot;: &quot;No Pain, No Gain&quot;,
+        &quot;channelName&quot;: &quot;Majestica - Topic&quot;,
+        &quot;channelId&quot;: &quot;UC0oLl-AD2ikFO_WDmG4YMzw&quot;,
+        &quot;id&quot;: &quot;ufgmGRkUCsM&quot;,
+        &quot;publishedAt&quot;: &quot;2026-10-30T18:30:58Z&quot;,
+        &quot;songHash&quot;: &quot;Majestica - No Pain No Gain&quot;
     },
     {
         &quot;title&quot;: &quot;Big Iron&quot;,
@@ -4658,6 +4674,14 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Michael Jackson - Beat It&quot;
     },
     {
+        &quot;title&quot;: &quot;Michael Jackson - Heal The World (Radio Edit) (Mini CD Single)&quot;,
+        &quot;channelName&quot;: &quot;Oreste Eduardo Calcagni&quot;,
+        &quot;channelId&quot;: &quot;UC2iNWRxVuVLfa7F9KUwNcUw&quot;,
+        &quot;id&quot;: &quot;a0IahMeao98&quot;,
+        &quot;publishedAt&quot;: &quot;2026-08-09T13:42:40Z&quot;,
+        &quot;songHash&quot;: &quot;Michael Jackson - Heal The World&quot;
+    },
+    {
         &quot;title&quot;: &quot;Man in the Mirror (2012 Remaster)&quot;,
         &quot;channelName&quot;: &quot;Michael Jackson - Topic&quot;,
         &quot;channelId&quot;: &quot;UCoIOOL7QKuBhQHVKL8y7BEQ&quot;,
@@ -4680,6 +4704,38 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;Z85lxckrtzg&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T09:19:54Z&quot;,
         &quot;songHash&quot;: &quot;Michael Jackson - Thriller&quot;
+    },
+    {
+        &quot;title&quot;: &quot;City of Heroes&quot;,
+        &quot;channelName&quot;: &quot;Michael Kiske - Topic&quot;,
+        &quot;channelId&quot;: &quot;UC5sScbTAC2GM9V2pRZS2tzQ&quot;,
+        &quot;id&quot;: &quot;hHMnd7OwV6w&quot;,
+        &quot;publishedAt&quot;: &quot;2024-11-15T15:23:38Z&quot;,
+        &quot;songHash&quot;: &quot;Michael Kiske - City Of Heroes&quot;
+    },
+    {
+        &quot;title&quot;: &quot;End Of The Road&quot;,
+        &quot;channelName&quot;: &quot;Michael Kiske - Topic&quot;,
+        &quot;channelId&quot;: &quot;UC5sScbTAC2GM9V2pRZS2tzQ&quot;,
+        &quot;id&quot;: &quot;-b2eG2Vf4cc&quot;,
+        &quot;publishedAt&quot;: &quot;2025-10-15T18:25:49Z&quot;,
+        &quot;songHash&quot;: &quot;Michael Kiske - End Of The Road&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Nothing Left To Say&quot;,
+        &quot;channelName&quot;: &quot;Michael Kiske - Topic&quot;,
+        &quot;channelId&quot;: &quot;UC5sScbTAC2GM9V2pRZS2tzQ&quot;,
+        &quot;id&quot;: &quot;YtYhD1nKm3w&quot;,
+        &quot;publishedAt&quot;: &quot;2025-10-05T10:46:34Z&quot;,
+        &quot;songHash&quot;: &quot;Michael Kiske - Nothing Left To Say&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Silence&quot;,
+        &quot;channelName&quot;: &quot;Michael Kiske - Topic&quot;,
+        &quot;channelId&quot;: &quot;UC5sScbTAC2GM9V2pRZS2tzQ&quot;,
+        &quot;id&quot;: &quot;TFsgTt0OKuo&quot;,
+        &quot;publishedAt&quot;: &quot;2025-10-05T10:46:28Z&quot;,
+        &quot;songHash&quot;: &quot;Michael Kiske - Silence&quot;
     },
     {
         &quot;title&quot;: &quot;Assault Attack (2024 Remaster)&quot;,
@@ -5234,28 +5290,12 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Nightwish - Wishmaster&quot;
     },
     {
-        &quot;title&quot;: &quot;New Evil&quot;,
-        &quot;channelName&quot;: &quot;Nocturna - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCq_ver6G-eAO9dooRhCpliA&quot;,
-        &quot;id&quot;: &quot;8pz5yXsFXp0&quot;,
-        &quot;publishedAt&quot;: &quot;2025-11-24T21:01:58Z&quot;,
-        &quot;songHash&quot;: &quot;Nocturna - New Evil&quot;
-    },
-    {
         &quot;title&quot;: &quot;Hold On to the Flame&quot;,
         &quot;channelName&quot;: &quot;Nocturnal Rites - Topic&quot;,
         &quot;channelId&quot;: &quot;UC9mSKsy3mVrGpDseXGKVtew&quot;,
         &quot;id&quot;: &quot;IhWcuYfZInE&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T04:27:28Z&quot;,
         &quot;songHash&quot;: &quot;Nocturnal Rites - Hold On To The Flame&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Brain Power (Long Version)&quot;,
-        &quot;channelName&quot;: &quot;Noma - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCzPLtZrnv7bi4WzwD1HSaFg&quot;,
-        &quot;id&quot;: &quot;cVP8D_FwPU8&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-15T08:44:35Z&quot;,
-        &quot;songHash&quot;: &quot;Noma - Brain Power&quot;
     },
     {
         &quot;title&quot;: &quot;Olympos Mons -  Black&quot;,
@@ -5290,14 +5330,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Orden Ogan - Dying Paradise&quot;
     },
     {
-        &quot;title&quot;: &quot;Red Sun&quot;,
-        &quot;channelName&quot;: &quot;Original Sin - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCEaYRb-0YjImYJq_6x4cN4g&quot;,
-        &quot;id&quot;: &quot;YO76g3WJZL0&quot;,
-        &quot;publishedAt&quot;: &quot;2026-06-09T05:54:56Z&quot;,
-        &quot;songHash&quot;: &quot;Original Sin - Red Sun&quot;
-    },
-    {
         &quot;title&quot;: &quot;Mr. Crowley&quot;,
         &quot;channelName&quot;: &quot;Ozzy Osbourne - Topic&quot;,
         &quot;channelId&quot;: &quot;UC3oY0sESMqxZaAy8nRcVxQQ&quot;,
@@ -5320,6 +5352,14 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;rFKn0YB8Xsg&quot;,
         &quot;publishedAt&quot;: &quot;2025-06-12T07:18:14Z&quot;,
         &quot;songHash&quot;: &quot;Pain - Party In My Head&quot;
+    },
+    {
+        &quot;title&quot;: &quot;PAYDAY: The Heist Soundtrack - I Will Give You My All - Simon Viklund Original&quot;,
+        &quot;channelName&quot;: &quot;Soundtrakcs&quot;,
+        &quot;channelId&quot;: &quot;UCwxVVCziV8Qy7AYDozMXXQg&quot;,
+        &quot;id&quot;: &quot;R_N15egKj6c&quot;,
+        &quot;publishedAt&quot;: &quot;2026-06-17T09:32:44Z&quot;,
+        &quot;songHash&quot;: &quot;Payday - The Heist Soundtrack - I Will Give You My All - Simon Viklund Original&quot;
     },
     {
         &quot;title&quot;: &quot;Payday 2 Official Soundtrack - #09 Razormind&quot;,
@@ -5432,6 +5472,22 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;CY3D_14-AC8&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-16T04:55:19Z&quot;,
         &quot;songHash&quot;: &quot;Plain White Ts - Hey There Delilah&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Good Love (2003 Remaster)&quot;,
+        &quot;channelName&quot;: &quot;Poison - Topic&quot;,
+        &quot;channelId&quot;: &quot;UC14hqQj0-hBS8awJBdAOOWA&quot;,
+        &quot;id&quot;: &quot;LfE_etHkpJI&quot;,
+        &quot;publishedAt&quot;: &quot;2026-09-27T13:33:17Z&quot;,
+        &quot;songHash&quot;: &quot;Poison - Good Love&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Talk Dirty To Me (Remastered 1996)&quot;,
+        &quot;channelName&quot;: &quot;Poison - Topic&quot;,
+        &quot;channelId&quot;: &quot;UC14hqQj0-hBS8awJBdAOOWA&quot;,
+        &quot;id&quot;: &quot;p9LD-b76ERM&quot;,
+        &quot;publishedAt&quot;: &quot;2026-09-26T17:34:39Z&quot;,
+        &quot;songHash&quot;: &quot;Poison - Talk Dirty To Me&quot;
     },
     {
         &quot;title&quot;: &quot;All We Need is Blood&quot;,
@@ -5739,82 +5795,82 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;The Way It Ends&quot;,
-        &quot;channelName&quot;: &quot;Prototype - Topic&quot;,
+        &quot;channelName&quot;: &quot;PROTOTYPE - Topic&quot;,
         &quot;channelId&quot;: &quot;UCqolNWuo8eTtMpNZGQNDJDg&quot;,
         &quot;id&quot;: &quot;pTWBgpMCRnU&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T12:12:11Z&quot;,
         &quot;songHash&quot;: &quot;Prototype - The Way It Ends&quot;
     },
     {
-        &quot;title&quot;: &quot;Another One Bites The Dust (Remastered 2011)&quot;,
+        &quot;title&quot;: &quot;Another One Bites The Dust&quot;,
         &quot;channelName&quot;: &quot;Queen - Topic&quot;,
         &quot;channelId&quot;: &quot;UCEPMVbUzImPl4p8k4LkGevA&quot;,
-        &quot;id&quot;: &quot;kU6uO40D6Tg&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-16T05:11:12Z&quot;,
+        &quot;id&quot;: &quot;b72gdhV_rXM&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:43:34Z&quot;,
         &quot;songHash&quot;: &quot;Queen - Another One Bites The Dust&quot;
     },
     {
-        &quot;title&quot;: &quot;Don&apos;t Stop Me Now (Remastered 2011)&quot;,
+        &quot;title&quot;: &quot;Don&apos;t Stop Me Now&quot;,
         &quot;channelName&quot;: &quot;Queen - Topic&quot;,
         &quot;channelId&quot;: &quot;UCEPMVbUzImPl4p8k4LkGevA&quot;,
-        &quot;id&quot;: &quot;CczcMarUoVk&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-16T05:11:26Z&quot;,
+        &quot;id&quot;: &quot;1UjLFMg18cY&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:43:35Z&quot;,
         &quot;songHash&quot;: &quot;Queen - Dont Stop Me Now&quot;
     },
     {
-        &quot;title&quot;: &quot;Friends Will Be Friends (Remastered 2011)&quot;,
+        &quot;title&quot;: &quot;Friends Will Be Friends&quot;,
         &quot;channelName&quot;: &quot;Queen - Topic&quot;,
         &quot;channelId&quot;: &quot;UCEPMVbUzImPl4p8k4LkGevA&quot;,
-        &quot;id&quot;: &quot;bTpzloOWeUQ&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-16T05:13:24Z&quot;,
+        &quot;id&quot;: &quot;NN1lVC67dJY&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:43:36Z&quot;,
         &quot;songHash&quot;: &quot;Queen - Friends Will Be Friends&quot;
     },
     {
-        &quot;title&quot;: &quot;I Want It All (Remastered 2011)&quot;,
+        &quot;title&quot;: &quot;I Want It All&quot;,
         &quot;channelName&quot;: &quot;Queen - Topic&quot;,
         &quot;channelId&quot;: &quot;UCEPMVbUzImPl4p8k4LkGevA&quot;,
-        &quot;id&quot;: &quot;B4Z8UR-GrOU&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-13T08:11:24Z&quot;,
+        &quot;id&quot;: &quot;HwbDXredxRk&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:43:37Z&quot;,
         &quot;songHash&quot;: &quot;Queen - I Want It All&quot;
     },
     {
-        &quot;title&quot;: &quot;I Want To Break Free (Remastered 2011)&quot;,
+        &quot;title&quot;: &quot;I Want to Break Free&quot;,
         &quot;channelName&quot;: &quot;Queen - Topic&quot;,
         &quot;channelId&quot;: &quot;UCEPMVbUzImPl4p8k4LkGevA&quot;,
-        &quot;id&quot;: &quot;kBFGQ_Khc3Q&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-16T05:12:40Z&quot;,
+        &quot;id&quot;: &quot;jAJOtR8IJZs&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:43:39Z&quot;,
         &quot;songHash&quot;: &quot;Queen - I Want To Break Free&quot;
     },
     {
-        &quot;title&quot;: &quot;The Show Must Go On (Remastered 2011)&quot;,
+        &quot;title&quot;: &quot;The Show Must Go On&quot;,
         &quot;channelName&quot;: &quot;Queen - Topic&quot;,
         &quot;channelId&quot;: &quot;UCEPMVbUzImPl4p8k4LkGevA&quot;,
-        &quot;id&quot;: &quot;j5_0E38dQPw&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-16T05:13:46Z&quot;,
+        &quot;id&quot;: &quot;AeDdPS6jrF8&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:43:40Z&quot;,
         &quot;songHash&quot;: &quot;Queen - The Show Must Go On&quot;
     },
     {
-        &quot;title&quot;: &quot;Too Much Love Will Kill You (Remastered 2011)&quot;,
+        &quot;title&quot;: &quot;Too Much Love Will Kill You&quot;,
         &quot;channelName&quot;: &quot;Queen - Topic&quot;,
         &quot;channelId&quot;: &quot;UCEPMVbUzImPl4p8k4LkGevA&quot;,
-        &quot;id&quot;: &quot;yPtMiS-Pa6U&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-16T05:14:02Z&quot;,
+        &quot;id&quot;: &quot;EcPKAobhMuQ&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:43:41Z&quot;,
         &quot;songHash&quot;: &quot;Queen - Too Much Love Will Kill You&quot;
     },
     {
-        &quot;title&quot;: &quot;We Are The Champions (Remastered 2011)&quot;,
+        &quot;title&quot;: &quot;We Are the Champions&quot;,
         &quot;channelName&quot;: &quot;Queen - Topic&quot;,
         &quot;channelId&quot;: &quot;UCEPMVbUzImPl4p8k4LkGevA&quot;,
-        &quot;id&quot;: &quot;Gk781Z0ErmA&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-16T05:12:18Z&quot;,
+        &quot;id&quot;: &quot;32C0ohT-JFU&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:43:42Z&quot;,
         &quot;songHash&quot;: &quot;Queen - We Are The Champions&quot;
     },
     {
-        &quot;title&quot;: &quot;We Will Rock You (Remastered 2011)&quot;,
+        &quot;title&quot;: &quot;We Will Rock You&quot;,
         &quot;channelName&quot;: &quot;Queen - Topic&quot;,
         &quot;channelId&quot;: &quot;UCEPMVbUzImPl4p8k4LkGevA&quot;,
-        &quot;id&quot;: &quot;tsTH9TpxU_Y&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-16T05:12:15Z&quot;,
+        &quot;id&quot;: &quot;6eCIQSHY8UI&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:43:43Z&quot;,
         &quot;songHash&quot;: &quot;Queen - We Will Rock You&quot;
     },
     {
@@ -6138,6 +6194,14 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Reinxeed Viva Forever&quot;
     },
     {
+        &quot;title&quot;: &quot;Red Sun&quot;,
+        &quot;channelName&quot;: &quot;Release - Topic&quot;,
+        &quot;channelId&quot;: &quot;UCS6axXC_yscqML5LvQegI2g&quot;,
+        &quot;id&quot;: &quot;YO76g3WJZL0&quot;,
+        &quot;publishedAt&quot;: &quot;2026-06-09T05:54:56Z&quot;,
+        &quot;songHash&quot;: &quot;Release - Red Sun&quot;
+    },
+    {
         &quot;title&quot;: &quot;Losing My Religion&quot;,
         &quot;channelName&quot;: &quot;R.E.M. - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZQMYjqm_j5mBVTfPcCy3FA&quot;,
@@ -6171,7 +6235,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;RIOT - Overkill but without the 40 second long end&quot;,
-        &quot;channelName&quot;: &quot;Dat Legendary Gamer&quot;,
+        &quot;channelName&quot;: &quot;Exterminans&quot;,
         &quot;channelId&quot;: &quot;UCzItEHUyRq0xYfbVihgokZw&quot;,
         &quot;id&quot;: &quot;f4O2g_UB9sM&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-22T23:38:57Z&quot;,
@@ -6381,8 +6445,8 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;title&quot;: &quot;Bismarck&quot;,
         &quot;channelName&quot;: &quot;sabaton - Topic&quot;,
         &quot;channelId&quot;: &quot;UCxJrBLPnyUIt6K33m9ZcsqA&quot;,
-        &quot;id&quot;: &quot;ERj08qJ2FAU&quot;,
-        &quot;publishedAt&quot;: &quot;2024-11-17T00:09:31Z&quot;,
+        &quot;id&quot;: &quot;m1EMW1OkeYI&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:43:44Z&quot;,
         &quot;songHash&quot;: &quot;Sabaton - Bismarck&quot;
     },
     {
@@ -7898,6 +7962,14 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Survivor - Eye Of The Tiger&quot;
     },
     {
+        &quot;title&quot;: &quot;FOREVER YOUNG&quot;,
+        &quot;channelName&quot;: &quot;Symbol - Topic&quot;,
+        &quot;channelId&quot;: &quot;UCcDHNsWyVtAjNJ9tdbdweNQ&quot;,
+        &quot;id&quot;: &quot;MVg_wpIfcd4&quot;,
+        &quot;publishedAt&quot;: &quot;2026-06-14T13:16:25Z&quot;,
+        &quot;songHash&quot;: &quot;Symbol - Forever Young&quot;
+    },
+    {
         &quot;title&quot;: &quot;Bring Us the Light&quot;,
         &quot;channelName&quot;: &quot;Symphonity - Topic&quot;,
         &quot;channelId&quot;: &quot;UC9L5WzCQe1ugSbYRsPTkupg&quot;,
@@ -8248,6 +8320,22 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;_yoektCO0hA&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T09:05:39Z&quot;,
         &quot;songHash&quot;: &quot;The Roues Brothers - Now Im Movin Out&quot;
+    },
+    {
+        &quot;title&quot;: &quot;The Simulation&apos;s Ending - Claude Opus 5.5 music video&quot;,
+        &quot;channelName&quot;: &quot;Degenerative Pixels&quot;,
+        &quot;channelId&quot;: &quot;UCUtOwdq47Km76XXIwNK7CWQ&quot;,
+        &quot;id&quot;: &quot;R_ErmTs7g9I&quot;,
+        &quot;publishedAt&quot;: &quot;2026-10-28T11:16:09Z&quot;,
+        &quot;songHash&quot;: &quot;The Simulations Ending - Claude Opus 55 Music Video&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Something Good&quot;,
+        &quot;channelName&quot;: &quot;The Unity - Topic&quot;,
+        &quot;channelId&quot;: &quot;UCieS0ESYlGubYG8m243a3gw&quot;,
+        &quot;id&quot;: &quot;UtxMZYmTCRc&quot;,
+        &quot;publishedAt&quot;: &quot;2026-06-20T13:32:26Z&quot;,
+        &quot;songHash&quot;: &quot;The Unity - Something Good&quot;
     },
     {
         &quot;title&quot;: &quot;As the World Bleeds&quot;,
@@ -9002,12 +9090,20 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Thunderstone - Wounds&quot;
     },
     {
+        &quot;title&quot;: &quot;Shelter From The Rain&quot;,
+        &quot;channelName&quot;: &quot;Tobias Sammet&apos;s Avantasia - Topic&quot;,
+        &quot;channelId&quot;: &quot;UCoo3R3_6QAn0cXTkgaM-QKQ&quot;,
+        &quot;id&quot;: &quot;8BLR2onLBko&quot;,
+        &quot;publishedAt&quot;: &quot;2025-04-01T04:09:15Z&quot;,
+        &quot;songHash&quot;: &quot;Tobias Sammets Avantasia - Shelter From The Rain&quot;
+    },
+    {
         &quot;title&quot;: &quot;Let&apos;s Ride Into The Sunset Together&quot;,
-        &quot;channelName&quot;: &quot;Tony Vice, Tony Vice, Jerry Burnham - Topic&quot;,
+        &quot;channelName&quot;: &quot;Tony Vice - Topic&quot;,
         &quot;channelId&quot;: &quot;UCPbIlJBxRsnlLuSUwHPlTBg&quot;,
         &quot;id&quot;: &quot;vPZ9DLBNQLY&quot;,
         &quot;publishedAt&quot;: &quot;2024-11-17T09:05:00Z&quot;,
-        &quot;songHash&quot;: &quot;Tony Vice Tony Vice Jerry Burnham - Lets Ride Into The Sunset Together&quot;
+        &quot;songHash&quot;: &quot;Tony Vice - Lets Ride Into The Sunset Together&quot;
     },
     {
         &quot;title&quot;: &quot;Hold the Line&quot;,
@@ -9043,7 +9139,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Take Back the Night (Radio Edit)&quot;,
-        &quot;channelName&quot;: &quot;TryHardNinja - Topic&quot;,
+        &quot;channelName&quot;: &quot;Tryhardninja - Topic&quot;,
         &quot;channelId&quot;: &quot;UCGTUcddfPpFCG6IoiiT2Z_A&quot;,
         &quot;id&quot;: &quot;TywwoLo4a-4&quot;,
         &quot;publishedAt&quot;: &quot;2025-08-13T14:17:36Z&quot;,
@@ -9623,12 +9719,12 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
 
 <YtPlaylist :videos="[
     {
-        &quot;title&quot;: &quot;AETHER - In Embers (Full Album) [Melodic Death Metal 2019]&quot;,
+        &quot;title&quot;: &quot;AETHER - Tale of Fire (Full Album) [Melodic Death Metal 2016]&quot;,
         &quot;channelName&quot;: &quot;Aether&quot;,
         &quot;channelId&quot;: &quot;UCJcXXguzkmwpcm3hRneLAZQ&quot;,
-        &quot;id&quot;: &quot;7amWFz_fzJA&quot;,
-        &quot;publishedAt&quot;: &quot;2026-05-11T08:46:07Z&quot;,
-        &quot;songHash&quot;: &quot;Aether - In Embers&quot;
+        &quot;id&quot;: &quot;T5tkG7duSJQ&quot;,
+        &quot;publishedAt&quot;: &quot;2026-06-16T00:23:05Z&quot;,
+        &quot;songHash&quot;: &quot;Aether - Tale Of Fire&quot;
     },
     {
         &quot;title&quot;: &quot;Black SeeD - Farplane of Memories (Full album)&quot;,
@@ -9885,6 +9981,14 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;tTBvu8CQXGE&quot;,
         &quot;publishedAt&quot;: &quot;2026-05-28T05:42:59Z&quot;,
         &quot;songHash&quot;: &quot;Js Bach Music For Oboe Music Compilation&quot;
+    },
+    {
+        &quot;title&quot;: &quot;lofi beats to do absolutely nothing to&quot;,
+        &quot;channelName&quot;: &quot;Lofi Girl&quot;,
+        &quot;channelId&quot;: &quot;UCSJ4gkVC6NrvII8umztf0Ow&quot;,
+        &quot;id&quot;: &quot;M8J9zHyyUYc&quot;,
+        &quot;publishedAt&quot;: &quot;2026-08-21T10:47:30Z&quot;,
+        &quot;songHash&quot;: &quot;Lofi Beats To Do Absolutely Nothing To&quot;
     },
     {
         &quot;title&quot;: &quot;maromaro - \&quot;I\&quot; (Full EP)&quot;,
@@ -10300,16 +10404,8 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Battle Beast - Sea Of Dreams&quot;
     },
     {
-        &quot;title&quot;: &quot;Blind And Frozen&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
-        &quot;id&quot;: &quot;IVKByFMQHss&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:00:40Z&quot;,
-        &quot;songHash&quot;: &quot;Beast In Black - Blind And Frozen&quot;
-    },
-    {
         &quot;title&quot;: &quot;Ghost In The Rain&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;WblsOt-r1zw&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:01:02Z&quot;,
@@ -10317,7 +10413,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Oceandeep&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;9JEYkN4Yrjw&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:01:19Z&quot;,
@@ -10325,7 +10421,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;I&apos;d Die For You&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;zmsFcnw3yzk&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:03:11Z&quot;,
@@ -10333,7 +10429,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;I&apos;ll Be There For You&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;fhnfcHSPrfw&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:03:42Z&quot;,
@@ -10341,19 +10437,11 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Never Say Goodbye&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;IDCFX5NShlE&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:02:24Z&quot;,
         &quot;songHash&quot;: &quot;Bon Jovi - Never Say Goodbye&quot;
-    },
-    {
-        &quot;title&quot;: &quot;More Than a Feeling&quot;,
-        &quot;channelName&quot;: &quot;Boston - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCwU_WvSAvmLZnvqRF0lg7Iw&quot;,
-        &quot;id&quot;: &quot;ufQUxoidxkM&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:04:11Z&quot;,
-        &quot;songHash&quot;: &quot;Boston - More Than A Feeling&quot;
     },
     {
         &quot;title&quot;: &quot;Angels Fall&quot;,
@@ -10420,14 +10508,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Buckethead - Soothsayer&quot;
     },
     {
-        &quot;title&quot;: &quot;Period&quot;,
-        &quot;channelName&quot;: &quot;Chemistry - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCQh1WcnXjTmIQWIdoWE2k-g&quot;,
-        &quot;id&quot;: &quot;5pygtYG9CL0&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:07:42Z&quot;,
-        &quot;songHash&quot;: &quot;Chemistry - Period&quot;
-    },
-    {
         &quot;title&quot;: &quot;Fix You&quot;,
         &quot;channelName&quot;: &quot;Coldplay - Topic&quot;,
         &quot;channelId&quot;: &quot;UCIaFw5VBEK8qaW6nRpx_qnw&quot;,
@@ -10456,7 +10536,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;channelName&quot;: &quot;Coldplay - Topic&quot;,
         &quot;channelId&quot;: &quot;UCIaFw5VBEK8qaW6nRpx_qnw&quot;,
         &quot;id&quot;: &quot;ALsvdSA9tOU&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:08:10Z&quot;,
+        &quot;publishedAt&quot;: &quot;2026-07-16T22:17:17Z&quot;,
         &quot;songHash&quot;: &quot;Coldplay - Viva La Vida&quot;
     },
     {
@@ -10476,44 +10556,12 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Creedence Clearwater Revival - Have You Ever Seen The Rain&quot;
     },
     {
-        &quot;title&quot;: &quot;War Of The Gods&quot;,
-        &quot;channelName&quot;: &quot;Derdian&quot;,
-        &quot;channelId&quot;: &quot;UCmdrjl3147JYoJHQVGfP7Ew&quot;,
-        &quot;id&quot;: &quot;fuvIMO0gXv0&quot;,
-        &quot;publishedAt&quot;: &quot;2025-08-15T20:35:06Z&quot;,
-        &quot;songHash&quot;: &quot;Derdian - War Of The Gods&quot;
-    },
-    {
         &quot;title&quot;: &quot;Hold on to Memories&quot;,
         &quot;channelName&quot;: &quot;Disturbed - Topic&quot;,
         &quot;channelId&quot;: &quot;UCMHHDXMvnMKRzuEKtMe8ZRA&quot;,
         &quot;id&quot;: &quot;_UNLmxA-giI&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:09:20Z&quot;,
         &quot;songHash&quot;: &quot;Disturbed - Hold On To Memories&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Disturbed: Ishfwilf [I Still Haven&apos;t Found What I&apos;m Looking For] (Hidden Track)&quot;,
-        &quot;channelName&quot;: &quot;ADisturbedOne1&quot;,
-        &quot;channelId&quot;: &quot;UCmSGLEHzBac-kuUQgeLIMuA&quot;,
-        &quot;id&quot;: &quot;TRHGtRjhH-U&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:09:43Z&quot;,
-        &quot;songHash&quot;: &quot;Disturbed - Ishfwilf&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Save Our Last Goodbye&quot;,
-        &quot;channelName&quot;: &quot;Disturbed - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCMHHDXMvnMKRzuEKtMe8ZRA&quot;,
-        &quot;id&quot;: &quot;uU-uZFMceEU&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:10:02Z&quot;,
-        &quot;songHash&quot;: &quot;Disturbed - Save Our Last Goodbye&quot;
-    },
-    {
-        &quot;title&quot;: &quot;The Light&quot;,
-        &quot;channelName&quot;: &quot;Disturbed - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCMHHDXMvnMKRzuEKtMe8ZRA&quot;,
-        &quot;id&quot;: &quot;gwzDPVTRklQ&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:10:49Z&quot;,
-        &quot;songHash&quot;: &quot;Disturbed - The Light&quot;
     },
     {
         &quot;title&quot;: &quot;The Sound of Silence&quot;,
@@ -10580,14 +10628,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Eddy Mitchell - Sur La Route De Memphis&quot;
     },
     {
-        &quot;title&quot;: &quot;Judas at the Opera&quot;,
-        &quot;channelName&quot;: &quot;Edguy - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCAMgiVHUhXSfF2saNgAEH7A&quot;,
-        &quot;id&quot;: &quot;TYLdy9yy5SU&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:14:23Z&quot;,
-        &quot;songHash&quot;: &quot;Edguy - Judas At The Opera&quot;
-    },
-    {
         &quot;title&quot;: &quot;Storm the Sorrow&quot;,
         &quot;channelName&quot;: &quot;Epica - Topic&quot;,
         &quot;channelId&quot;: &quot;UCsXkTJM-ydmIkR5CuEWEloA&quot;,
@@ -10610,38 +10650,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;FtrLo1265PU&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:14:37Z&quot;,
         &quot;songHash&quot;: &quot;Erock - Moonlight Sonata Meets Metal&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Everybody&apos;s Fool&quot;,
-        &quot;channelName&quot;: &quot;Evanescence - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC1ObIyFsDJn62iAZYLWcNxA&quot;,
-        &quot;id&quot;: &quot;-v4OIStt-CI&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:14:55Z&quot;,
-        &quot;songHash&quot;: &quot;Evanescence - Everybodys Fool&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Going Under&quot;,
-        &quot;channelName&quot;: &quot;Evanescence - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC1ObIyFsDJn62iAZYLWcNxA&quot;,
-        &quot;id&quot;: &quot;OOUzex9msnc&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:15:04Z&quot;,
-        &quot;songHash&quot;: &quot;Evanescence - Going Under&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Haunted&quot;,
-        &quot;channelName&quot;: &quot;Evanescence - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC1ObIyFsDJn62iAZYLWcNxA&quot;,
-        &quot;id&quot;: &quot;SM_oYAeQOGw&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:15:15Z&quot;,
-        &quot;songHash&quot;: &quot;Evanescence - Haunted&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Imaginary&quot;,
-        &quot;channelName&quot;: &quot;Evanescence - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC1ObIyFsDJn62iAZYLWcNxA&quot;,
-        &quot;id&quot;: &quot;fiAT6ri2mqg&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:15:28Z&quot;,
-        &quot;songHash&quot;: &quot;Evanescence - Imaginary&quot;
     },
     {
         &quot;title&quot;: &quot;Lithium&quot;,
@@ -10668,38 +10676,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Evanescence - My Immortal&quot;
     },
     {
-        &quot;title&quot;: &quot;My Last Breath&quot;,
-        &quot;channelName&quot;: &quot;Evanescence - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC1ObIyFsDJn62iAZYLWcNxA&quot;,
-        &quot;id&quot;: &quot;5dIAqlqaCzs&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:16:36Z&quot;,
-        &quot;songHash&quot;: &quot;Evanescence - My Last Breath&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Taking Over Me&quot;,
-        &quot;channelName&quot;: &quot;Evanescence - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC1ObIyFsDJn62iAZYLWcNxA&quot;,
-        &quot;id&quot;: &quot;CdrkL4d88KI&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:16:06Z&quot;,
-        &quot;songHash&quot;: &quot;Evanescence - Taking Over Me&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Tourniquet&quot;,
-        &quot;channelName&quot;: &quot;Evanescence - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC1ObIyFsDJn62iAZYLWcNxA&quot;,
-        &quot;id&quot;: &quot;68i3AVYm-a4&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:16:27Z&quot;,
-        &quot;songHash&quot;: &quot;Evanescence - Tourniquet&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Whisper&quot;,
-        &quot;channelName&quot;: &quot;Evanescence - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC1ObIyFsDJn62iAZYLWcNxA&quot;,
-        &quot;id&quot;: &quot;Qt298P1kL8E&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:16:48Z&quot;,
-        &quot;songHash&quot;: &quot;Evanescence - Whisper&quot;
-    },
-    {
         &quot;title&quot;: &quot;Dying in my Dreams&quot;,
         &quot;channelName&quot;: &quot;Exit Eden - Topic&quot;,
         &quot;channelId&quot;: &quot;UCHwyXpbJGCEX70GH4HDBLEw&quot;,
@@ -10714,14 +10690,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;DB5UvHhb-Y4&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:16:53Z&quot;,
         &quot;songHash&quot;: &quot;Fallout - New Vegas - Im So Blue - Katie Thompson&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Coming Down&quot;,
-        &quot;channelName&quot;: &quot;Five Finger Death Punch - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC1P-VkqYRRNUxSeWkIUsYGA&quot;,
-        &quot;id&quot;: &quot;yDki5TickWQ&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:18:42Z&quot;,
-        &quot;songHash&quot;: &quot;Five Finger Death Punch - Coming Down&quot;
     },
     {
         &quot;title&quot;: &quot;Far From Home&quot;,
@@ -10764,22 +10732,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Foo Fighters - I Am A River&quot;
     },
     {
-        &quot;title&quot;: &quot;Walk&quot;,
-        &quot;channelName&quot;: &quot;Foo Fighters - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCwDw2KaS8jRUxAPScL2U8og&quot;,
-        &quot;id&quot;: &quot;FQU0QOmwHFA&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:20:27Z&quot;,
-        &quot;songHash&quot;: &quot;Foo Fighters - Walk&quot;
-    },
-    {
-        &quot;title&quot;: &quot;I Want to Know What Love Is (1999 Remaster)&quot;,
-        &quot;channelName&quot;: &quot;Foreigner - Topic&quot;,
-        &quot;channelId&quot;: &quot;UClWBvmriAFpqxngoC7DPhJg&quot;,
-        &quot;id&quot;: &quot;4jA-_g_iSY0&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:20:15Z&quot;,
-        &quot;songHash&quot;: &quot;Foreigner - I Want To Know What Love Is&quot;
-    },
-    {
         &quot;title&quot;: &quot;The Loner&quot;,
         &quot;channelName&quot;: &quot;Gary Moore - Topic&quot;,
         &quot;channelId&quot;: &quot;UCYDccdJz3j2KVsM8NMebIMw&quot;,
@@ -10794,14 +10746,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;X0P6mqN3Qg0&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:20:37Z&quot;,
         &quot;songHash&quot;: &quot;Ghost - He Is&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Spillways&quot;,
-        &quot;channelName&quot;: &quot;Ghost - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC08qAR-kyTJb8Xjwbo6C7ZQ&quot;,
-        &quot;id&quot;: &quot;iVWeky0WPbU&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:20:48Z&quot;,
-        &quot;songHash&quot;: &quot;Ghost - Spillways&quot;
     },
     {
         &quot;title&quot;: &quot;Goodbye&quot;,
@@ -10828,28 +10772,12 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Guns N Roses - Dont Cry&quot;
     },
     {
-        &quot;title&quot;: &quot;Knockin&apos; On Heaven&apos;s Door&quot;,
-        &quot;channelName&quot;: &quot;Guns N&apos; Roses - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCSLbbBoUqpin6BE34whSOvA&quot;,
-        &quot;id&quot;: &quot;f8OHybVhQwc&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:21:51Z&quot;,
-        &quot;songHash&quot;: &quot;Guns N Roses - Knockin On Heavens Door&quot;
-    },
-    {
         &quot;title&quot;: &quot;November Rain&quot;,
         &quot;channelName&quot;: &quot;Guns N&apos; Roses - Topic&quot;,
         &quot;channelId&quot;: &quot;UCSLbbBoUqpin6BE34whSOvA&quot;,
         &quot;id&quot;: &quot;y6lfK3bH4z8&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:21:54Z&quot;,
         &quot;songHash&quot;: &quot;Guns N Roses - November Rain&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Sweet Child O&apos; Mine&quot;,
-        &quot;channelName&quot;: &quot;Guns N&apos; Roses - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCSLbbBoUqpin6BE34whSOvA&quot;,
-        &quot;id&quot;: &quot;oMfMUfgjiLg&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:22:01Z&quot;,
-        &quot;songHash&quot;: &quot;Guns N Roses - Sweet Child O Mine&quot;
     },
     {
         &quot;title&quot;: &quot;This I Love&quot;,
@@ -10956,68 +10884,12 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Hoobastank - The Reason&quot;
     },
     {
-        &quot;title&quot;: &quot;Demons&quot;,
-        &quot;channelName&quot;: &quot;Imagine Dragons - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC0aXrjVxG5pZr99v77wZdPQ&quot;,
-        &quot;id&quot;: &quot;y4FiCl-tUJc&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:24:13Z&quot;,
-        &quot;songHash&quot;: &quot;Imagine Dragons - Demons&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Judgement of Heaven (2015 Remaster)&quot;,
-        &quot;channelName&quot;: &quot;Iron Maiden - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC0zbzp6x7zR8u0LhanNWFyw&quot;,
-        &quot;id&quot;: &quot;dngjakTp5KQ&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:25:22Z&quot;,
-        &quot;songHash&quot;: &quot;Iron Maiden - Judgement Of Heaven&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Goodbye My Lover&quot;,
-        &quot;channelName&quot;: &quot;James Blunt - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCCEzq-Gv6gU-bdM82rtZN4g&quot;,
-        &quot;id&quot;: &quot;7Vh20wvNKug&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:24:47Z&quot;,
-        &quot;songHash&quot;: &quot;James Blunt - Goodbye My Lover&quot;
-    },
-    {
-        &quot;title&quot;: &quot;High&quot;,
-        &quot;channelName&quot;: &quot;James Blunt - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCCEzq-Gv6gU-bdM82rtZN4g&quot;,
-        &quot;id&quot;: &quot;qp3htuQvRq8&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:24:52Z&quot;,
-        &quot;songHash&quot;: &quot;James Blunt - High&quot;
-    },
-    {
-        &quot;title&quot;: &quot;You&apos;re Beautiful&quot;,
-        &quot;channelName&quot;: &quot;James Blunt - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCCEzq-Gv6gU-bdM82rtZN4g&quot;,
-        &quot;id&quot;: &quot;9piyWrfULSk&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:24:56Z&quot;,
-        &quot;songHash&quot;: &quot;James Blunt - Youre Beautiful&quot;
-    },
-    {
         &quot;title&quot;: &quot;In the Shadow of the Valley&quot;,
         &quot;channelName&quot;: &quot;Jerry Burnham - Topic&quot;,
         &quot;channelId&quot;: &quot;UC_X19d3yM9Nq1_4QSFP3EVQ&quot;,
         &quot;id&quot;: &quot;hrUXAC_wqrY&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:25:02Z&quot;,
         &quot;songHash&quot;: &quot;Jerry Burnham - In The Shadow Of The Valley&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Canon Rock&quot;,
-        &quot;channelName&quot;: &quot;Jerry C - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC-oyw6y_-bTN0SlocTGe1-Q&quot;,
-        &quot;id&quot;: &quot;l1dPqxiB8aI&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:26:20Z&quot;,
-        &quot;songHash&quot;: &quot;Jerry C - Canon Rock&quot;
-    },
-    {
-        &quot;title&quot;: &quot;The Crush of Love&quot;,
-        &quot;channelName&quot;: &quot;Joe Satriani - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC_FuAT6bKSpggFeGo7Tcz6A&quot;,
-        &quot;id&quot;: &quot;HbDkdNu8Lkk&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:25:41Z&quot;,
-        &quot;songHash&quot;: &quot;Joe Satriani - The Crush Of Love&quot;
     },
     {
         &quot;title&quot;: &quot;Take Me Home, Country Roads (Original Version)&quot;,
@@ -11060,14 +10932,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Kaledon - Lilibeth&quot;
     },
     {
-        &quot;title&quot;: &quot;Carry on Wayward Son&quot;,
-        &quot;channelName&quot;: &quot;Kansas - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC5dHcAkq1ju2Obuj17eRBOA&quot;,
-        &quot;id&quot;: &quot;tz6u9suVNlY&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:26:37Z&quot;,
-        &quot;songHash&quot;: &quot;Kansas - Carry On Wayward Son&quot;
-    },
-    {
         &quot;title&quot;: &quot;Dust in the Wind&quot;,
         &quot;channelName&quot;: &quot;Kansas - Topic&quot;,
         &quot;channelId&quot;: &quot;UC5dHcAkq1ju2Obuj17eRBOA&quot;,
@@ -11076,36 +10940,12 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Kansas - Dust In The Wind&quot;
     },
     {
-        &quot;title&quot;: &quot;City of Heroes&quot;,
-        &quot;channelName&quot;: &quot;Kiske/Somerville - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCT-bEMse5q9SiMWu08p64Ig&quot;,
-        &quot;id&quot;: &quot;hHMnd7OwV6w&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:26:44Z&quot;,
-        &quot;songHash&quot;: &quot;Kiske Somerville - City Of Heroes&quot;
-    },
-    {
-        &quot;title&quot;: &quot;End Of The Road&quot;,
-        &quot;channelName&quot;: &quot;Kiske/Somerville - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCT-bEMse5q9SiMWu08p64Ig&quot;,
-        &quot;id&quot;: &quot;-b2eG2Vf4cc&quot;,
-        &quot;publishedAt&quot;: &quot;2025-11-30T11:31:59Z&quot;,
-        &quot;songHash&quot;: &quot;Kiske Somerville - End Of The Road&quot;
-    },
-    {
         &quot;title&quot;: &quot;Stairway to Heaven (Remaster)&quot;,
         &quot;channelName&quot;: &quot;Led Zeppelin - Topic&quot;,
         &quot;channelId&quot;: &quot;UCYtap7ujIPaxTS2iCDoMi3g&quot;,
         &quot;id&quot;: &quot;iXQUu5Dti4g&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:27:11Z&quot;,
         &quot;songHash&quot;: &quot;Led Zeppelin - Stairway To Heaven&quot;
-    },
-    {
-        &quot;title&quot;: &quot;A Line in the Sand&quot;,
-        &quot;channelName&quot;: &quot;Linkin Park - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCxgN32UVVztKAQd2HkXzBtw&quot;,
-        &quot;id&quot;: &quot;R3-3OzhYyJU&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:27:22Z&quot;,
-        &quot;songHash&quot;: &quot;Linkin Park - A Line In The Sand&quot;
     },
     {
         &quot;title&quot;: &quot;Burning in the Skies&quot;,
@@ -11276,14 +11116,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Linkin Park - What Ive Done&quot;
     },
     {
-        &quot;title&quot;: &quot;Highlander (The One)&quot;,
-        &quot;channelName&quot;: &quot;Lost Horizon - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCkFtK0U85lON2lmAH1WdD6A&quot;,
-        &quot;id&quot;: &quot;Qy1J_i32wTg&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-17T07:58:49Z&quot;,
-        &quot;songHash&quot;: &quot;Lost Horizon - Highlander&quot;
-    },
-    {
         &quot;title&quot;: &quot;The Power Of Love&quot;,
         &quot;channelName&quot;: &quot;Lunatica - Topic&quot;,
         &quot;channelId&quot;: &quot;UCJlPA0xbreu0MxI15SUtKyA&quot;,
@@ -11338,30 +11170,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;pTYIf2pkxzQ&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:32:15Z&quot;,
         &quot;songHash&quot;: &quot;Metallica - Nothing Else Matters&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Orion (Remastered)&quot;,
-        &quot;channelName&quot;: &quot;Metallica - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCGexNm_Kw4rdQjLxmpb2EKw&quot;,
-        &quot;id&quot;: &quot;TydZ4NAXMic&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:32:20Z&quot;,
-        &quot;songHash&quot;: &quot;Metallica - Orion&quot;
-    },
-    {
-        &quot;title&quot;: &quot;The Call Of Ktulu (Remastered)&quot;,
-        &quot;channelName&quot;: &quot;Metallica - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCGexNm_Kw4rdQjLxmpb2EKw&quot;,
-        &quot;id&quot;: &quot;3vSH9pMzHm0&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:32:51Z&quot;,
-        &quot;songHash&quot;: &quot;Metallica - The Call Of Ktulu&quot;
-    },
-    {
-        &quot;title&quot;: &quot;The Day That Never Comes&quot;,
-        &quot;channelName&quot;: &quot;Metallica - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCGexNm_Kw4rdQjLxmpb2EKw&quot;,
-        &quot;id&quot;: &quot;RD83oy7ksUE&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:32:57Z&quot;,
-        &quot;songHash&quot;: &quot;Metallica - The Day That Never Comes&quot;
     },
     {
         &quot;title&quot;: &quot;The Outlaw Torn (Remastered)&quot;,
@@ -11420,12 +11228,20 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Metallica - Turn The Page&quot;
     },
     {
-        &quot;title&quot;: &quot;Until It Sleeps (Remastered)&quot;,
-        &quot;channelName&quot;: &quot;Metallica - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCGexNm_Kw4rdQjLxmpb2EKw&quot;,
-        &quot;id&quot;: &quot;U1S1AShYXLg&quot;,
-        &quot;publishedAt&quot;: &quot;2026-01-11T21:02:09Z&quot;,
-        &quot;songHash&quot;: &quot;Metallica - Until It Sleeps&quot;
+        &quot;title&quot;: &quot;Michael Jackson - Heal The World (Radio Edit) (Mini CD Single)&quot;,
+        &quot;channelName&quot;: &quot;Oreste Eduardo Calcagni&quot;,
+        &quot;channelId&quot;: &quot;UC2iNWRxVuVLfa7F9KUwNcUw&quot;,
+        &quot;id&quot;: &quot;a0IahMeao98&quot;,
+        &quot;publishedAt&quot;: &quot;2026-08-09T13:46:18Z&quot;,
+        &quot;songHash&quot;: &quot;Michael Jackson - Heal The World&quot;
+    },
+    {
+        &quot;title&quot;: &quot;End Of The Road&quot;,
+        &quot;channelName&quot;: &quot;Michael Kiske - Topic&quot;,
+        &quot;channelId&quot;: &quot;UC5sScbTAC2GM9V2pRZS2tzQ&quot;,
+        &quot;id&quot;: &quot;-b2eG2Vf4cc&quot;,
+        &quot;publishedAt&quot;: &quot;2025-11-30T11:31:59Z&quot;,
+        &quot;songHash&quot;: &quot;Michael Kiske - End Of The Road&quot;
     },
     {
         &quot;title&quot;: &quot;Let It Out&quot;,
@@ -11452,36 +11268,12 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;My Chemical Romance - The Light Behind Your Eyes&quot;
     },
     {
-        &quot;title&quot;: &quot;Gotta Be Somebody&quot;,
-        &quot;channelName&quot;: &quot;Nickelback - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC1T4LYUer48KhKlrru13kUg&quot;,
-        &quot;id&quot;: &quot;qOeStGrqveE&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:36:23Z&quot;,
-        &quot;songHash&quot;: &quot;Nickelback - Gotta Be Somebody&quot;
-    },
-    {
-        &quot;title&quot;: &quot;How You Remind Me&quot;,
-        &quot;channelName&quot;: &quot;Nickelback - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC1T4LYUer48KhKlrru13kUg&quot;,
-        &quot;id&quot;: &quot;vkvrbbtnp6s&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:36:35Z&quot;,
-        &quot;songHash&quot;: &quot;Nickelback - How You Remind Me&quot;
-    },
-    {
         &quot;title&quot;: &quot;I&apos;d Come for You&quot;,
         &quot;channelName&quot;: &quot;Nickelback - Topic&quot;,
         &quot;channelId&quot;: &quot;UC1T4LYUer48KhKlrru13kUg&quot;,
         &quot;id&quot;: &quot;16bAG1Q8uMw&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:36:42Z&quot;,
         &quot;songHash&quot;: &quot;Nickelback - Id Come For You&quot;
-    },
-    {
-        &quot;title&quot;: &quot;If Today Was Your Last Day&quot;,
-        &quot;channelName&quot;: &quot;Nickelback - Topic&quot;,
-        &quot;channelId&quot;: &quot;UC1T4LYUer48KhKlrru13kUg&quot;,
-        &quot;id&quot;: &quot;TXFF6voOorU&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:36:52Z&quot;,
-        &quot;songHash&quot;: &quot;Nickelback - If Today Was Your Last Day&quot;
     },
     {
         &quot;title&quot;: &quot;Lullaby&quot;,
@@ -11516,30 +11308,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Nickelback - Trying Not To Love You&quot;
     },
     {
-        &quot;title&quot;: &quot;Amaranth&quot;,
-        &quot;channelName&quot;: &quot;Nightwish - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCnDibivBAgWYKWi9qOiCNnA&quot;,
-        &quot;id&quot;: &quot;fsU1gzWz5hI&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:38:00Z&quot;,
-        &quot;songHash&quot;: &quot;Nightwish - Amaranth&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Bye Bye Beautiful&quot;,
-        &quot;channelName&quot;: &quot;Nightwish - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCnDibivBAgWYKWi9qOiCNnA&quot;,
-        &quot;id&quot;: &quot;CacWfWX-rw4&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:38:08Z&quot;,
-        &quot;songHash&quot;: &quot;Nightwish - Bye Bye Beautiful&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Dark Chest of Wonders&quot;,
-        &quot;channelName&quot;: &quot;Nightwish - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCnDibivBAgWYKWi9qOiCNnA&quot;,
-        &quot;id&quot;: &quot;5_5e8bW2cOY&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:38:13Z&quot;,
-        &quot;songHash&quot;: &quot;Nightwish - Dark Chest Of Wonders&quot;
-    },
-    {
         &quot;title&quot;: &quot;Ever Dream&quot;,
         &quot;channelName&quot;: &quot;Nightwish - Topic&quot;,
         &quot;channelId&quot;: &quot;UCnDibivBAgWYKWi9qOiCNnA&quot;,
@@ -11554,14 +11322,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;21yLthQNzd8&quot;,
         &quot;publishedAt&quot;: &quot;2026-05-23T06:52:20Z&quot;,
         &quot;songHash&quot;: &quot;Nightwish - For The Heart I Once Had&quot;
-    },
-    {
-        &quot;title&quot;: &quot;She Is My Sin&quot;,
-        &quot;channelName&quot;: &quot;Nightwish - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCnDibivBAgWYKWi9qOiCNnA&quot;,
-        &quot;id&quot;: &quot;Sz6-mHQRbac&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-25T15:39:46Z&quot;,
-        &quot;songHash&quot;: &quot;Nightwish - She Is My Sin&quot;
     },
     {
         &quot;title&quot;: &quot;Sleeping Sun&quot;,
@@ -11580,28 +11340,20 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Nightwish - The Riddler&quot;
     },
     {
-        &quot;title&quot;: &quot;Wish I Had an Angel&quot;,
-        &quot;channelName&quot;: &quot;Nightwish - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCnDibivBAgWYKWi9qOiCNnA&quot;,
-        &quot;id&quot;: &quot;s86vkjcdOHQ&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:39:12Z&quot;,
-        &quot;songHash&quot;: &quot;Nightwish - Wish I Had An Angel&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Olympos Mons -  Black&quot;,
-        &quot;channelName&quot;: &quot;Anderson Cruz&quot;,
-        &quot;channelId&quot;: &quot;UCieGkF6uquguFHtnLl-4DBw&quot;,
-        &quot;id&quot;: &quot;ZW3B3tloCK0&quot;,
-        &quot;publishedAt&quot;: &quot;2025-05-20T14:43:03Z&quot;,
-        &quot;songHash&quot;: &quot;Olympos Mons - Black&quot;
-    },
-    {
         &quot;title&quot;: &quot;Mr. Crowley&quot;,
         &quot;channelName&quot;: &quot;Ozzy Osbourne - Topic&quot;,
         &quot;channelId&quot;: &quot;UC3oY0sESMqxZaAy8nRcVxQQ&quot;,
         &quot;id&quot;: &quot;o0RE230PlX4&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:39:31Z&quot;,
         &quot;songHash&quot;: &quot;Ozzy Osbourne - Mr Crowley&quot;
+    },
+    {
+        &quot;title&quot;: &quot;Path Of Borealis (Half-life 2 OST)&quot;,
+        &quot;channelName&quot;: &quot;Mercydriver1&quot;,
+        &quot;channelId&quot;: &quot;UCGmAuC9G5yog4WnRgjH6XxA&quot;,
+        &quot;id&quot;: &quot;6uN3dxJRnss&quot;,
+        &quot;publishedAt&quot;: &quot;2026-06-15T03:37:21Z&quot;,
+        &quot;songHash&quot;: &quot;Path Of Borealis&quot;
     },
     {
         &quot;title&quot;: &quot;Ballintore Set&quot;,
@@ -11636,14 +11388,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Pink Floyd - On The Turning Away&quot;
     },
     {
-        &quot;title&quot;: &quot;Time&quot;,
-        &quot;channelName&quot;: &quot;PINK FLOYD - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCO6LS_5W7vqG9mALDNzSFug&quot;,
-        &quot;id&quot;: &quot;80LhtHY_fHw&quot;,
-        &quot;publishedAt&quot;: &quot;2026-01-11T21:02:20Z&quot;,
-        &quot;songHash&quot;: &quot;Pink Floyd - Time&quot;
-    },
-    {
         &quot;title&quot;: &quot;Wish You Were Here&quot;,
         &quot;channelName&quot;: &quot;PINK FLOYD - Topic&quot;,
         &quot;channelId&quot;: &quot;UCO6LS_5W7vqG9mALDNzSFug&quot;,
@@ -11652,44 +11396,36 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Pink Floyd - Wish You Were Here&quot;
     },
     {
-        &quot;title&quot;: &quot;Friends Will Be Friends (Remastered 2011)&quot;,
+        &quot;title&quot;: &quot;Friends Will Be Friends&quot;,
         &quot;channelName&quot;: &quot;Queen - Topic&quot;,
         &quot;channelId&quot;: &quot;UCEPMVbUzImPl4p8k4LkGevA&quot;,
-        &quot;id&quot;: &quot;bTpzloOWeUQ&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:41:42Z&quot;,
+        &quot;id&quot;: &quot;NN1lVC67dJY&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:44:41Z&quot;,
         &quot;songHash&quot;: &quot;Queen - Friends Will Be Friends&quot;
     },
     {
-        &quot;title&quot;: &quot;The Show Must Go On (Remastered 2011)&quot;,
+        &quot;title&quot;: &quot;The Show Must Go On&quot;,
         &quot;channelName&quot;: &quot;Queen - Topic&quot;,
         &quot;channelId&quot;: &quot;UCEPMVbUzImPl4p8k4LkGevA&quot;,
-        &quot;id&quot;: &quot;j5_0E38dQPw&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:41:48Z&quot;,
+        &quot;id&quot;: &quot;AeDdPS6jrF8&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:44:42Z&quot;,
         &quot;songHash&quot;: &quot;Queen - The Show Must Go On&quot;
     },
     {
-        &quot;title&quot;: &quot;Too Much Love Will Kill You (Remastered 2011)&quot;,
+        &quot;title&quot;: &quot;Too Much Love Will Kill You&quot;,
         &quot;channelName&quot;: &quot;Queen - Topic&quot;,
         &quot;channelId&quot;: &quot;UCEPMVbUzImPl4p8k4LkGevA&quot;,
-        &quot;id&quot;: &quot;yPtMiS-Pa6U&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:41:52Z&quot;,
+        &quot;id&quot;: &quot;EcPKAobhMuQ&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:44:43Z&quot;,
         &quot;songHash&quot;: &quot;Queen - Too Much Love Will Kill You&quot;
     },
     {
-        &quot;title&quot;: &quot;We Are The Champions (Remastered 2011)&quot;,
+        &quot;title&quot;: &quot;We Are the Champions&quot;,
         &quot;channelName&quot;: &quot;Queen - Topic&quot;,
         &quot;channelId&quot;: &quot;UCEPMVbUzImPl4p8k4LkGevA&quot;,
-        &quot;id&quot;: &quot;Gk781Z0ErmA&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:41:59Z&quot;,
+        &quot;id&quot;: &quot;32C0ohT-JFU&quot;,
+        &quot;publishedAt&quot;: &quot;2026-11-04T01:44:44Z&quot;,
         &quot;songHash&quot;: &quot;Queen - We Are The Champions&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Dalai Lama&quot;,
-        &quot;channelName&quot;: &quot;Rammstein - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCs6GGpd9zvsYghuYe0VDFUQ&quot;,
-        &quot;id&quot;: &quot;LeEPvlARStw&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:42:21Z&quot;,
-        &quot;songHash&quot;: &quot;Rammstein - Dalai Lama&quot;
     },
     {
         &quot;title&quot;: &quot;Ohne dich&quot;,
@@ -11730,14 +11466,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;WeMXdaId60U&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:43:44Z&quot;,
         &quot;songHash&quot;: &quot;Red Hot Chili Peppers - Dosed&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Losing My Religion&quot;,
-        &quot;channelName&quot;: &quot;R.E.M. - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCZQMYjqm_j5mBVTfPcCy3FA&quot;,
-        &quot;id&quot;: &quot;Efa6BAWPm9o&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:43:51Z&quot;,
-        &quot;songHash&quot;: &quot;Rem - Losing My Religion&quot;
     },
     {
         &quot;title&quot;: &quot;Hero Of War&quot;,
@@ -11900,14 +11628,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Simple Plan - I Can Wait Forever&quot;
     },
     {
-        &quot;title&quot;: &quot;Jet Lag (feat. Natasha Bedingfield)&quot;,
-        &quot;channelName&quot;: &quot;Simple Plan - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCKqSOWLnqdSAOQvoEwvrWWg&quot;,
-        &quot;id&quot;: &quot;ZkPYd2HzSpE&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:50:36Z&quot;,
-        &quot;songHash&quot;: &quot;Simple Plan - Jet Lag&quot;
-    },
-    {
         &quot;title&quot;: &quot;Perfect&quot;,
         &quot;channelName&quot;: &quot;Simple Plan - Topic&quot;,
         &quot;channelId&quot;: &quot;UCKqSOWLnqdSAOQvoEwvrWWg&quot;,
@@ -11962,14 +11682,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;ZIXmqCosF8c&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:52:02Z&quot;,
         &quot;songHash&quot;: &quot;Skillet - Lions&quot;
-    },
-    {
-        &quot;title&quot;: &quot;FullMoon&quot;,
-        &quot;channelName&quot;: &quot;Sonata Arctica - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCyGTmzFc3YzefTe8mOQ-QgA&quot;,
-        &quot;id&quot;: &quot;kymmZXYhovU&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:53:08Z&quot;,
-        &quot;songHash&quot;: &quot;Sonata Arctica - Fullmoon&quot;
     },
     {
         &quot;title&quot;: &quot;Steve Lee (Gotthard) - Eternally&quot;,
@@ -12108,14 +11820,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;The Offspring - Fix You&quot;
     },
     {
-        &quot;title&quot;: &quot;Gone Away (1997)&quot;,
-        &quot;channelName&quot;: &quot;The Offspring - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCQVUXQu8RpxhihAMla6ke5A&quot;,
-        &quot;id&quot;: &quot;-I-j-ehNUlo&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:57:18Z&quot;,
-        &quot;songHash&quot;: &quot;The Offspring - Gone Away&quot;
-    },
-    {
         &quot;title&quot;: &quot;Kristy, Are You Doing Okay?&quot;,
         &quot;channelName&quot;: &quot;The Offspring - Topic&quot;,
         &quot;channelId&quot;: &quot;UCQVUXQu8RpxhihAMla6ke5A&quot;,
@@ -12130,14 +11834,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;SFXcdZ-_NDg&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-25T14:05:38Z&quot;,
         &quot;songHash&quot;: &quot;Therion - Seawinds&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Fallen Angel&quot;,
-        &quot;channelName&quot;: &quot;Three Days Grace - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCfgRkxIufLnYKicOY8aJQ2g&quot;,
-        &quot;id&quot;: &quot;lLu1sXwAjCI&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:58:05Z&quot;,
-        &quot;songHash&quot;: &quot;Three Days Grace - Fallen Angel&quot;
     },
     {
         &quot;title&quot;: &quot;Give Me a Reason&quot;,
@@ -12156,30 +11852,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Three Days Grace - Last To Know&quot;
     },
     {
-        &quot;title&quot;: &quot;Take Me Under&quot;,
-        &quot;channelName&quot;: &quot;Three Days Grace - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCfgRkxIufLnYKicOY8aJQ2g&quot;,
-        &quot;id&quot;: &quot;cGjmXTYQwLA&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:59:08Z&quot;,
-        &quot;songHash&quot;: &quot;Three Days Grace - Take Me Under&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Tell Me Why&quot;,
-        &quot;channelName&quot;: &quot;Three Days Grace - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCfgRkxIufLnYKicOY8aJQ2g&quot;,
-        &quot;id&quot;: &quot;ZpQqsD8Ysvc&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T20:59:20Z&quot;,
-        &quot;songHash&quot;: &quot;Three Days Grace - Tell Me Why&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Unbreakable Heart&quot;,
-        &quot;channelName&quot;: &quot;Three Days Grace - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCfgRkxIufLnYKicOY8aJQ2g&quot;,
-        &quot;id&quot;: &quot;6t6zlyz7OEg&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:00:25Z&quot;,
-        &quot;songHash&quot;: &quot;Three Days Grace - Unbreakable Heart&quot;
-    },
-    {
         &quot;title&quot;: &quot;Pilot in the Sky of Dreams&quot;,
         &quot;channelName&quot;: &quot;Threshold - Topic&quot;,
         &quot;channelId&quot;: &quot;UCHxQxgxi5k1gxBH_Z7IYHbQ&quot;,
@@ -12196,44 +11868,12 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Thunderstone - Another Time&quot;
     },
     {
-        &quot;title&quot;: &quot;Days of Our Lives&quot;,
-        &quot;channelName&quot;: &quot;Thunderstone - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCTLGA2eNyzNakiUaFEsBeRw&quot;,
-        &quot;id&quot;: &quot;2Pkv34zBECQ&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:01:28Z&quot;,
-        &quot;songHash&quot;: &quot;Thunderstone - Days Of Our Lives&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Down with Me&quot;,
-        &quot;channelName&quot;: &quot;Thunderstone - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCTLGA2eNyzNakiUaFEsBeRw&quot;,
-        &quot;id&quot;: &quot;p8mdPzpEaEs&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:01:58Z&quot;,
-        &quot;songHash&quot;: &quot;Thunderstone - Down With Me&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Fire and Ice&quot;,
-        &quot;channelName&quot;: &quot;Thunderstone - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCTLGA2eNyzNakiUaFEsBeRw&quot;,
-        &quot;id&quot;: &quot;1uz7_62uBWk&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:02:26Z&quot;,
-        &quot;songHash&quot;: &quot;Thunderstone - Fire And Ice&quot;
-    },
-    {
         &quot;title&quot;: &quot;Heart of Steel&quot;,
         &quot;channelName&quot;: &quot;Thunderstone - Topic&quot;,
         &quot;channelId&quot;: &quot;UCTLGA2eNyzNakiUaFEsBeRw&quot;,
         &quot;id&quot;: &quot;ynGWW3Ie_Yc&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T21:03:40Z&quot;,
         &quot;songHash&quot;: &quot;Thunderstone - Heart Of Steel&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Land of Innocence&quot;,
-        &quot;channelName&quot;: &quot;Thunderstone - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCTLGA2eNyzNakiUaFEsBeRw&quot;,
-        &quot;id&quot;: &quot;VIjnsDiO-vU&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:04:21Z&quot;,
-        &quot;songHash&quot;: &quot;Thunderstone - Land Of Innocence&quot;
     },
     {
         &quot;title&quot;: &quot;Sea of Sorrow&quot;,
@@ -12252,36 +11892,12 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Thunderstone - Spread My Wings&quot;
     },
     {
-        &quot;title&quot;: &quot;Through the Pain&quot;,
-        &quot;channelName&quot;: &quot;Thunderstone - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCTLGA2eNyzNakiUaFEsBeRw&quot;,
-        &quot;id&quot;: &quot;kFTZxskhpqI&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:06:27Z&quot;,
-        &quot;songHash&quot;: &quot;Thunderstone - Through The Pain&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Weak&quot;,
-        &quot;channelName&quot;: &quot;Thunderstone - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCTLGA2eNyzNakiUaFEsBeRw&quot;,
-        &quot;id&quot;: &quot;fnMUAxOwiPU&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:07:55Z&quot;,
-        &quot;songHash&quot;: &quot;Thunderstone - Weak&quot;
-    },
-    {
-        &quot;title&quot;: &quot;World&apos;s Cry&quot;,
-        &quot;channelName&quot;: &quot;Thunderstone - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCTLGA2eNyzNakiUaFEsBeRw&quot;,
-        &quot;id&quot;: &quot;ZxRxo1rounA&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:08:55Z&quot;,
-        &quot;songHash&quot;: &quot;Thunderstone - Worlds Cry&quot;
-    },
-    {
         &quot;title&quot;: &quot;Let&apos;s Ride Into The Sunset Together&quot;,
-        &quot;channelName&quot;: &quot;Tony Vice, Tony Vice, Jerry Burnham - Topic&quot;,
+        &quot;channelName&quot;: &quot;Tony Vice - Topic&quot;,
         &quot;channelId&quot;: &quot;UCPbIlJBxRsnlLuSUwHPlTBg&quot;,
         &quot;id&quot;: &quot;vPZ9DLBNQLY&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T21:08:43Z&quot;,
-        &quot;songHash&quot;: &quot;Tony Vice Tony Vice Jerry Burnham - Lets Ride Into The Sunset Together&quot;
+        &quot;songHash&quot;: &quot;Tony Vice - Lets Ride Into The Sunset Together&quot;
     },
     {
         &quot;title&quot;: &quot;Hey, Soul Sister&quot;,
@@ -12290,14 +11906,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;_2qJy5r-WAY&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T21:09:13Z&quot;,
         &quot;songHash&quot;: &quot;Train - Hey Soul Sister&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Take Back the Night (Radio Edit)&quot;,
-        &quot;channelName&quot;: &quot;TryHardNinja - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCGTUcddfPpFCG6IoiiT2Z_A&quot;,
-        &quot;id&quot;: &quot;TywwoLo4a-4&quot;,
-        &quot;publishedAt&quot;: &quot;2025-08-13T14:18:01Z&quot;,
-        &quot;songHash&quot;: &quot;Tryhardninja - Take Back The Night&quot;
     },
     {
         &quot;title&quot;: &quot;With Or Without You&quot;,
@@ -12332,22 +11940,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Within Temptation - And We Run&quot;
     },
     {
-        &quot;title&quot;: &quot;Angels&quot;,
-        &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
-        &quot;id&quot;: &quot;Yv1Tjc4rDnI&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:11:34Z&quot;,
-        &quot;songHash&quot;: &quot;Within Temptation - Angels&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Faster&quot;,
-        &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
-        &quot;id&quot;: &quot;h-Ak041nWos&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:11:44Z&quot;,
-        &quot;songHash&quot;: &quot;Within Temptation - Faster&quot;
-    },
-    {
         &quot;title&quot;: &quot;Fire and Ice&quot;,
         &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
         &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
@@ -12364,28 +11956,12 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Within Temptation - Forgiven&quot;
     },
     {
-        &quot;title&quot;: &quot;Frozen&quot;,
-        &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
-        &quot;id&quot;: &quot;PWpfTKY6FXw&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:12:09Z&quot;,
-        &quot;songHash&quot;: &quot;Within Temptation - Frozen&quot;
-    },
-    {
         &quot;title&quot;: &quot;I Don&apos;t Wanna&quot;,
         &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
         &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
         &quot;id&quot;: &quot;tj99ZcmGlxw&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T21:12:13Z&quot;,
         &quot;songHash&quot;: &quot;Within Temptation - I Dont Wanna&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Iron&quot;,
-        &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
-        &quot;id&quot;: &quot;Il0yuLe8FBM&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:12:38Z&quot;,
-        &quot;songHash&quot;: &quot;Within Temptation - Iron&quot;
     },
     {
         &quot;title&quot;: &quot;Lost&quot;,
@@ -12396,68 +11972,12 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Within Temptation - Lost&quot;
     },
     {
-        &quot;title&quot;: &quot;Paradise (What About Us?) (feat. Tarja)&quot;,
-        &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
-        &quot;id&quot;: &quot;NYHmm_DWAVI&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:13:10Z&quot;,
-        &quot;songHash&quot;: &quot;Within Temptation - Paradise&quot;
-    },
-    {
-        &quot;title&quot;: &quot;See Who I Am&quot;,
-        &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
-        &quot;id&quot;: &quot;VMhhAzD5rvo&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:13:25Z&quot;,
-        &quot;songHash&quot;: &quot;Within Temptation - See Who I Am&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Shot in the Dark&quot;,
-        &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
-        &quot;id&quot;: &quot;PFEJhTUbIes&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:13:57Z&quot;,
-        &quot;songHash&quot;: &quot;Within Temptation - Shot In The Dark&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Sinéad&quot;,
-        &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
-        &quot;id&quot;: &quot;ASfU6mg6XV8&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:14:08Z&quot;,
-        &quot;songHash&quot;: &quot;Within Temptation - Sinead&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Stairway to the Skies&quot;,
-        &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
-        &quot;id&quot;: &quot;kLBoPCK1FrA&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:14:13Z&quot;,
-        &quot;songHash&quot;: &quot;Within Temptation - Stairway To The Skies&quot;
-    },
-    {
         &quot;title&quot;: &quot;Utopia (feat. Chris Jones)&quot;,
         &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
         &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
         &quot;id&quot;: &quot;ynSu1aN8e-U&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-20T08:46:53Z&quot;,
         &quot;songHash&quot;: &quot;Within Temptation - Utopia&quot;
-    },
-    {
-        &quot;title&quot;: &quot;What Have You Done (feat. Keith Caputo)&quot;,
-        &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
-        &quot;id&quot;: &quot;tnuQ83lNK0E&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:14:47Z&quot;,
-        &quot;songHash&quot;: &quot;Within Temptation - What Have You Done&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Where is the Edge&quot;,
-        &quot;channelName&quot;: &quot;Within Temptation - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCeWkbf3RIeKRs8THlxPlUUA&quot;,
-        &quot;id&quot;: &quot;jfCTI_SzhKg&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:15:00Z&quot;,
-        &quot;songHash&quot;: &quot;Within Temptation - Where Is The Edge&quot;
     },
     {
         &quot;title&quot;: &quot;Eversleeping&quot;,
@@ -12476,36 +11996,12 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Xandria - Forevermore&quot;
     },
     {
-        &quot;title&quot;: &quot;In Remembrance&quot;,
-        &quot;channelName&quot;: &quot;Xandria - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCIhbtL1WkYSBCPpV8taCIXA&quot;,
-        &quot;id&quot;: &quot;PGtVoGiR0RI&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-19T11:12:19Z&quot;,
-        &quot;songHash&quot;: &quot;Xandria - In Remembrance&quot;
-    },
-    {
         &quot;title&quot;: &quot;Universal&quot;,
         &quot;channelName&quot;: &quot;Xandria - Topic&quot;,
         &quot;channelId&quot;: &quot;UCIhbtL1WkYSBCPpV8taCIXA&quot;,
         &quot;id&quot;: &quot;h3N-PRq1F0M&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T21:15:22Z&quot;,
         &quot;songHash&quot;: &quot;Xandria - Universal&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Voyage of the Fallen&quot;,
-        &quot;channelName&quot;: &quot;Xandria - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCIhbtL1WkYSBCPpV8taCIXA&quot;,
-        &quot;id&quot;: &quot;YkntepJUpoE&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-26T11:15:07Z&quot;,
-        &quot;songHash&quot;: &quot;Xandria - Voyage Of The Fallen&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Again&quot;,
-        &quot;channelName&quot;: &quot;YUI - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCUbDhozXHgq2Hr1bEasYuHg&quot;,
-        &quot;id&quot;: &quot;0NJCpJZ19n8&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-08T21:15:26Z&quot;,
-        &quot;songHash&quot;: &quot;Yui - Again&quot;
     }
 ]"/>
 
@@ -12543,14 +12039,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;id&quot;: &quot;RAKKD_qD0_g&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-01T19:48:06Z&quot;,
         &quot;songHash&quot;: &quot;Dragonforce - Trail Of Broken Hearts&quot;
-    },
-    {
-        &quot;title&quot;: &quot;Wish I Had an Angel&quot;,
-        &quot;channelName&quot;: &quot;Nightwish - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCnDibivBAgWYKWi9qOiCNnA&quot;,
-        &quot;id&quot;: &quot;s86vkjcdOHQ&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-01T19:56:01Z&quot;,
-        &quot;songHash&quot;: &quot;Nightwish - Wish I Had An Angel&quot;
     },
     {
         &quot;title&quot;: &quot;Let It Out&quot;,
@@ -12617,14 +12105,6 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
         &quot;songHash&quot;: &quot;Gary Moore - The Loner&quot;
     },
     {
-        &quot;title&quot;: &quot;Amaranth&quot;,
-        &quot;channelName&quot;: &quot;Nightwish - Topic&quot;,
-        &quot;channelId&quot;: &quot;UCnDibivBAgWYKWi9qOiCNnA&quot;,
-        &quot;id&quot;: &quot;fsU1gzWz5hI&quot;,
-        &quot;publishedAt&quot;: &quot;2024-12-01T19:55:49Z&quot;,
-        &quot;songHash&quot;: &quot;Nightwish - Amaranth&quot;
-    },
-    {
         &quot;title&quot;: &quot;Dreams Come True&quot;,
         &quot;channelName&quot;: &quot;Hammerfall - Topic&quot;,
         &quot;channelId&quot;: &quot;UCOspMA8k5GDzhPH7EsZ_IwQ&quot;,
@@ -12634,7 +12114,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Oceandeep&quot;,
-        &quot;channelName&quot;: &quot;Beast in Black - Topic&quot;,
+        &quot;channelName&quot;: &quot;Beast In Black - Topic&quot;,
         &quot;channelId&quot;: &quot;UCZ6oHxEMKXlnjCzs_Ae55oA&quot;,
         &quot;id&quot;: &quot;9JEYkN4Yrjw&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-01T19:41:41Z&quot;,
@@ -12658,7 +12138,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Never Say Goodbye&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;IDCFX5NShlE&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-01T19:42:31Z&quot;,
@@ -12714,11 +12194,11 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;Let&apos;s Ride Into The Sunset Together&quot;,
-        &quot;channelName&quot;: &quot;Tony Vice, Tony Vice, Jerry Burnham - Topic&quot;,
+        &quot;channelName&quot;: &quot;Tony Vice - Topic&quot;,
         &quot;channelId&quot;: &quot;UCPbIlJBxRsnlLuSUwHPlTBg&quot;,
         &quot;id&quot;: &quot;vPZ9DLBNQLY&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-01T20:04:25Z&quot;,
-        &quot;songHash&quot;: &quot;Tony Vice Tony Vice Jerry Burnham - Lets Ride Into The Sunset Together&quot;
+        &quot;songHash&quot;: &quot;Tony Vice - Lets Ride Into The Sunset Together&quot;
     },
     {
         &quot;title&quot;: &quot;Tsunaida Te&quot;,
@@ -12826,7 +12306,7 @@ See https://github.com/Zezombye/backup-scripts/blob/master/backup.py for my play
     },
     {
         &quot;title&quot;: &quot;I&apos;ll Be There For You&quot;,
-        &quot;channelName&quot;: &quot;Jon Bon Jovi - Topic&quot;,
+        &quot;channelName&quot;: &quot;Bon Jovi - Topic&quot;,
         &quot;channelId&quot;: &quot;UCCL-yoaPLR-7bxZM1xlcQcQ&quot;,
         &quot;id&quot;: &quot;fhnfcHSPrfw&quot;,
         &quot;publishedAt&quot;: &quot;2024-12-08T20:03:41Z&quot;,

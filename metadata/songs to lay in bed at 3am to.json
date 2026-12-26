@@ -178,16 +178,8 @@
             "songHash": "Battle Beast - Sea Of Dreams"
         },
         {
-            "title": "Blind And Frozen",
-            "channelName": "Beast in Black - Topic",
-            "channelId": "UCZ6oHxEMKXlnjCzs_Ae55oA",
-            "id": "IVKByFMQHss",
-            "publishedAt": "2024-12-08T20:00:40Z",
-            "songHash": "Beast In Black - Blind And Frozen"
-        },
-        {
             "title": "Ghost In The Rain",
-            "channelName": "Beast in Black - Topic",
+            "channelName": "Beast In Black - Topic",
             "channelId": "UCZ6oHxEMKXlnjCzs_Ae55oA",
             "id": "WblsOt-r1zw",
             "publishedAt": "2024-12-08T20:01:02Z",
@@ -195,7 +187,7 @@
         },
         {
             "title": "Oceandeep",
-            "channelName": "Beast in Black - Topic",
+            "channelName": "Beast In Black - Topic",
             "channelId": "UCZ6oHxEMKXlnjCzs_Ae55oA",
             "id": "9JEYkN4Yrjw",
             "publishedAt": "2024-12-08T20:01:19Z",
@@ -203,7 +195,7 @@
         },
         {
             "title": "I'd Die For You",
-            "channelName": "Jon Bon Jovi - Topic",
+            "channelName": "Bon Jovi - Topic",
             "channelId": "UCCL-yoaPLR-7bxZM1xlcQcQ",
             "id": "zmsFcnw3yzk",
             "publishedAt": "2024-12-08T20:03:11Z",
@@ -211,7 +203,7 @@
         },
         {
             "title": "I'll Be There For You",
-            "channelName": "Jon Bon Jovi - Topic",
+            "channelName": "Bon Jovi - Topic",
             "channelId": "UCCL-yoaPLR-7bxZM1xlcQcQ",
             "id": "fhnfcHSPrfw",
             "publishedAt": "2024-12-08T20:03:42Z",
@@ -219,19 +211,11 @@
         },
         {
             "title": "Never Say Goodbye",
-            "channelName": "Jon Bon Jovi - Topic",
+            "channelName": "Bon Jovi - Topic",
             "channelId": "UCCL-yoaPLR-7bxZM1xlcQcQ",
             "id": "IDCFX5NShlE",
             "publishedAt": "2024-12-08T20:02:24Z",
             "songHash": "Bon Jovi - Never Say Goodbye"
-        },
-        {
-            "title": "More Than a Feeling",
-            "channelName": "Boston - Topic",
-            "channelId": "UCwU_WvSAvmLZnvqRF0lg7Iw",
-            "id": "ufQUxoidxkM",
-            "publishedAt": "2024-12-08T20:04:11Z",
-            "songHash": "Boston - More Than A Feeling"
         },
         {
             "title": "Angels Fall",
@@ -298,14 +282,6 @@
             "songHash": "Buckethead - Soothsayer"
         },
         {
-            "title": "Period",
-            "channelName": "Chemistry - Topic",
-            "channelId": "UCQh1WcnXjTmIQWIdoWE2k-g",
-            "id": "5pygtYG9CL0",
-            "publishedAt": "2024-12-08T20:07:42Z",
-            "songHash": "Chemistry - Period"
-        },
-        {
             "title": "Fix You",
             "channelName": "Coldplay - Topic",
             "channelId": "UCIaFw5VBEK8qaW6nRpx_qnw",
@@ -334,7 +310,7 @@
             "channelName": "Coldplay - Topic",
             "channelId": "UCIaFw5VBEK8qaW6nRpx_qnw",
             "id": "ALsvdSA9tOU",
-            "publishedAt": "2024-12-08T20:08:10Z",
+            "publishedAt": "2026-07-16T22:17:17Z",
             "songHash": "Coldplay - Viva La Vida"
         },
         {
@@ -354,44 +330,12 @@
             "songHash": "Creedence Clearwater Revival - Have You Ever Seen The Rain"
         },
         {
-            "title": "War Of The Gods",
-            "channelName": "Derdian",
-            "channelId": "UCmdrjl3147JYoJHQVGfP7Ew",
-            "id": "fuvIMO0gXv0",
-            "publishedAt": "2025-08-15T20:35:06Z",
-            "songHash": "Derdian - War Of The Gods"
-        },
-        {
             "title": "Hold on to Memories",
             "channelName": "Disturbed - Topic",
             "channelId": "UCMHHDXMvnMKRzuEKtMe8ZRA",
             "id": "_UNLmxA-giI",
             "publishedAt": "2024-12-08T20:09:20Z",
             "songHash": "Disturbed - Hold On To Memories"
-        },
-        {
-            "title": "Disturbed: Ishfwilf [I Still Haven't Found What I'm Looking For] (Hidden Track)",
-            "channelName": "ADisturbedOne1",
-            "channelId": "UCmSGLEHzBac-kuUQgeLIMuA",
-            "id": "TRHGtRjhH-U",
-            "publishedAt": "2024-12-08T20:09:43Z",
-            "songHash": "Disturbed - Ishfwilf"
-        },
-        {
-            "title": "Save Our Last Goodbye",
-            "channelName": "Disturbed - Topic",
-            "channelId": "UCMHHDXMvnMKRzuEKtMe8ZRA",
-            "id": "uU-uZFMceEU",
-            "publishedAt": "2024-12-08T20:10:02Z",
-            "songHash": "Disturbed - Save Our Last Goodbye"
-        },
-        {
-            "title": "The Light",
-            "channelName": "Disturbed - Topic",
-            "channelId": "UCMHHDXMvnMKRzuEKtMe8ZRA",
-            "id": "gwzDPVTRklQ",
-            "publishedAt": "2024-12-08T20:10:49Z",
-            "songHash": "Disturbed - The Light"
         },
         {
             "title": "The Sound of Silence",
@@ -458,14 +402,6 @@
             "songHash": "Eddy Mitchell - Sur La Route De Memphis"
         },
         {
-            "title": "Judas at the Opera",
-            "channelName": "Edguy - Topic",
-            "channelId": "UCAMgiVHUhXSfF2saNgAEH7A",
-            "id": "TYLdy9yy5SU",
-            "publishedAt": "2024-12-08T20:14:23Z",
-            "songHash": "Edguy - Judas At The Opera"
-        },
-        {
             "title": "Storm the Sorrow",
             "channelName": "Epica - Topic",
             "channelId": "UCsXkTJM-ydmIkR5CuEWEloA",
@@ -488,38 +424,6 @@
             "id": "FtrLo1265PU",
             "publishedAt": "2024-12-08T20:14:37Z",
             "songHash": "Erock - Moonlight Sonata Meets Metal"
-        },
-        {
-            "title": "Everybody's Fool",
-            "channelName": "Evanescence - Topic",
-            "channelId": "UC1ObIyFsDJn62iAZYLWcNxA",
-            "id": "-v4OIStt-CI",
-            "publishedAt": "2024-12-08T20:14:55Z",
-            "songHash": "Evanescence - Everybodys Fool"
-        },
-        {
-            "title": "Going Under",
-            "channelName": "Evanescence - Topic",
-            "channelId": "UC1ObIyFsDJn62iAZYLWcNxA",
-            "id": "OOUzex9msnc",
-            "publishedAt": "2024-12-08T20:15:04Z",
-            "songHash": "Evanescence - Going Under"
-        },
-        {
-            "title": "Haunted",
-            "channelName": "Evanescence - Topic",
-            "channelId": "UC1ObIyFsDJn62iAZYLWcNxA",
-            "id": "SM_oYAeQOGw",
-            "publishedAt": "2024-12-08T20:15:15Z",
-            "songHash": "Evanescence - Haunted"
-        },
-        {
-            "title": "Imaginary",
-            "channelName": "Evanescence - Topic",
-            "channelId": "UC1ObIyFsDJn62iAZYLWcNxA",
-            "id": "fiAT6ri2mqg",
-            "publishedAt": "2024-12-08T20:15:28Z",
-            "songHash": "Evanescence - Imaginary"
         },
         {
             "title": "Lithium",
@@ -546,38 +450,6 @@
             "songHash": "Evanescence - My Immortal"
         },
         {
-            "title": "My Last Breath",
-            "channelName": "Evanescence - Topic",
-            "channelId": "UC1ObIyFsDJn62iAZYLWcNxA",
-            "id": "5dIAqlqaCzs",
-            "publishedAt": "2024-12-08T20:16:36Z",
-            "songHash": "Evanescence - My Last Breath"
-        },
-        {
-            "title": "Taking Over Me",
-            "channelName": "Evanescence - Topic",
-            "channelId": "UC1ObIyFsDJn62iAZYLWcNxA",
-            "id": "CdrkL4d88KI",
-            "publishedAt": "2024-12-08T20:16:06Z",
-            "songHash": "Evanescence - Taking Over Me"
-        },
-        {
-            "title": "Tourniquet",
-            "channelName": "Evanescence - Topic",
-            "channelId": "UC1ObIyFsDJn62iAZYLWcNxA",
-            "id": "68i3AVYm-a4",
-            "publishedAt": "2024-12-08T20:16:27Z",
-            "songHash": "Evanescence - Tourniquet"
-        },
-        {
-            "title": "Whisper",
-            "channelName": "Evanescence - Topic",
-            "channelId": "UC1ObIyFsDJn62iAZYLWcNxA",
-            "id": "Qt298P1kL8E",
-            "publishedAt": "2024-12-08T20:16:48Z",
-            "songHash": "Evanescence - Whisper"
-        },
-        {
             "title": "Dying in my Dreams",
             "channelName": "Exit Eden - Topic",
             "channelId": "UCHwyXpbJGCEX70GH4HDBLEw",
@@ -592,14 +464,6 @@
             "id": "DB5UvHhb-Y4",
             "publishedAt": "2024-12-08T20:16:53Z",
             "songHash": "Fallout - New Vegas - Im So Blue - Katie Thompson"
-        },
-        {
-            "title": "Coming Down",
-            "channelName": "Five Finger Death Punch - Topic",
-            "channelId": "UC1P-VkqYRRNUxSeWkIUsYGA",
-            "id": "yDki5TickWQ",
-            "publishedAt": "2024-12-08T20:18:42Z",
-            "songHash": "Five Finger Death Punch - Coming Down"
         },
         {
             "title": "Far From Home",
@@ -642,22 +506,6 @@
             "songHash": "Foo Fighters - I Am A River"
         },
         {
-            "title": "Walk",
-            "channelName": "Foo Fighters - Topic",
-            "channelId": "UCwDw2KaS8jRUxAPScL2U8og",
-            "id": "FQU0QOmwHFA",
-            "publishedAt": "2024-12-08T20:20:27Z",
-            "songHash": "Foo Fighters - Walk"
-        },
-        {
-            "title": "I Want to Know What Love Is (1999 Remaster)",
-            "channelName": "Foreigner - Topic",
-            "channelId": "UClWBvmriAFpqxngoC7DPhJg",
-            "id": "4jA-_g_iSY0",
-            "publishedAt": "2024-12-08T20:20:15Z",
-            "songHash": "Foreigner - I Want To Know What Love Is"
-        },
-        {
             "title": "The Loner",
             "channelName": "Gary Moore - Topic",
             "channelId": "UCYDccdJz3j2KVsM8NMebIMw",
@@ -672,14 +520,6 @@
             "id": "X0P6mqN3Qg0",
             "publishedAt": "2024-12-08T20:20:37Z",
             "songHash": "Ghost - He Is"
-        },
-        {
-            "title": "Spillways",
-            "channelName": "Ghost - Topic",
-            "channelId": "UC08qAR-kyTJb8Xjwbo6C7ZQ",
-            "id": "iVWeky0WPbU",
-            "publishedAt": "2024-12-08T20:20:48Z",
-            "songHash": "Ghost - Spillways"
         },
         {
             "title": "Goodbye",
@@ -706,28 +546,12 @@
             "songHash": "Guns N Roses - Dont Cry"
         },
         {
-            "title": "Knockin' On Heaven's Door",
-            "channelName": "Guns N' Roses - Topic",
-            "channelId": "UCSLbbBoUqpin6BE34whSOvA",
-            "id": "f8OHybVhQwc",
-            "publishedAt": "2024-12-08T20:21:51Z",
-            "songHash": "Guns N Roses - Knockin On Heavens Door"
-        },
-        {
             "title": "November Rain",
             "channelName": "Guns N' Roses - Topic",
             "channelId": "UCSLbbBoUqpin6BE34whSOvA",
             "id": "y6lfK3bH4z8",
             "publishedAt": "2024-12-08T20:21:54Z",
             "songHash": "Guns N Roses - November Rain"
-        },
-        {
-            "title": "Sweet Child O' Mine",
-            "channelName": "Guns N' Roses - Topic",
-            "channelId": "UCSLbbBoUqpin6BE34whSOvA",
-            "id": "oMfMUfgjiLg",
-            "publishedAt": "2024-12-08T20:22:01Z",
-            "songHash": "Guns N Roses - Sweet Child O Mine"
         },
         {
             "title": "This I Love",
@@ -834,68 +658,12 @@
             "songHash": "Hoobastank - The Reason"
         },
         {
-            "title": "Demons",
-            "channelName": "Imagine Dragons - Topic",
-            "channelId": "UC0aXrjVxG5pZr99v77wZdPQ",
-            "id": "y4FiCl-tUJc",
-            "publishedAt": "2024-12-08T20:24:13Z",
-            "songHash": "Imagine Dragons - Demons"
-        },
-        {
-            "title": "Judgement of Heaven (2015 Remaster)",
-            "channelName": "Iron Maiden - Topic",
-            "channelId": "UC0zbzp6x7zR8u0LhanNWFyw",
-            "id": "dngjakTp5KQ",
-            "publishedAt": "2024-12-08T20:25:22Z",
-            "songHash": "Iron Maiden - Judgement Of Heaven"
-        },
-        {
-            "title": "Goodbye My Lover",
-            "channelName": "James Blunt - Topic",
-            "channelId": "UCCEzq-Gv6gU-bdM82rtZN4g",
-            "id": "7Vh20wvNKug",
-            "publishedAt": "2024-12-08T20:24:47Z",
-            "songHash": "James Blunt - Goodbye My Lover"
-        },
-        {
-            "title": "High",
-            "channelName": "James Blunt - Topic",
-            "channelId": "UCCEzq-Gv6gU-bdM82rtZN4g",
-            "id": "qp3htuQvRq8",
-            "publishedAt": "2024-12-08T20:24:52Z",
-            "songHash": "James Blunt - High"
-        },
-        {
-            "title": "You're Beautiful",
-            "channelName": "James Blunt - Topic",
-            "channelId": "UCCEzq-Gv6gU-bdM82rtZN4g",
-            "id": "9piyWrfULSk",
-            "publishedAt": "2024-12-08T20:24:56Z",
-            "songHash": "James Blunt - Youre Beautiful"
-        },
-        {
             "title": "In the Shadow of the Valley",
             "channelName": "Jerry Burnham - Topic",
             "channelId": "UC_X19d3yM9Nq1_4QSFP3EVQ",
             "id": "hrUXAC_wqrY",
             "publishedAt": "2024-12-08T20:25:02Z",
             "songHash": "Jerry Burnham - In The Shadow Of The Valley"
-        },
-        {
-            "title": "Canon Rock",
-            "channelName": "Jerry C - Topic",
-            "channelId": "UC-oyw6y_-bTN0SlocTGe1-Q",
-            "id": "l1dPqxiB8aI",
-            "publishedAt": "2024-12-08T20:26:20Z",
-            "songHash": "Jerry C - Canon Rock"
-        },
-        {
-            "title": "The Crush of Love",
-            "channelName": "Joe Satriani - Topic",
-            "channelId": "UC_FuAT6bKSpggFeGo7Tcz6A",
-            "id": "HbDkdNu8Lkk",
-            "publishedAt": "2024-12-08T20:25:41Z",
-            "songHash": "Joe Satriani - The Crush Of Love"
         },
         {
             "title": "Take Me Home, Country Roads (Original Version)",
@@ -938,14 +706,6 @@
             "songHash": "Kaledon - Lilibeth"
         },
         {
-            "title": "Carry on Wayward Son",
-            "channelName": "Kansas - Topic",
-            "channelId": "UC5dHcAkq1ju2Obuj17eRBOA",
-            "id": "tz6u9suVNlY",
-            "publishedAt": "2024-12-08T20:26:37Z",
-            "songHash": "Kansas - Carry On Wayward Son"
-        },
-        {
             "title": "Dust in the Wind",
             "channelName": "Kansas - Topic",
             "channelId": "UC5dHcAkq1ju2Obuj17eRBOA",
@@ -954,36 +714,12 @@
             "songHash": "Kansas - Dust In The Wind"
         },
         {
-            "title": "City of Heroes",
-            "channelName": "Kiske/Somerville - Topic",
-            "channelId": "UCT-bEMse5q9SiMWu08p64Ig",
-            "id": "hHMnd7OwV6w",
-            "publishedAt": "2024-12-08T20:26:44Z",
-            "songHash": "Kiske Somerville - City Of Heroes"
-        },
-        {
-            "title": "End Of The Road",
-            "channelName": "Kiske/Somerville - Topic",
-            "channelId": "UCT-bEMse5q9SiMWu08p64Ig",
-            "id": "-b2eG2Vf4cc",
-            "publishedAt": "2025-11-30T11:31:59Z",
-            "songHash": "Kiske Somerville - End Of The Road"
-        },
-        {
             "title": "Stairway to Heaven (Remaster)",
             "channelName": "Led Zeppelin - Topic",
             "channelId": "UCYtap7ujIPaxTS2iCDoMi3g",
             "id": "iXQUu5Dti4g",
             "publishedAt": "2024-12-08T20:27:11Z",
             "songHash": "Led Zeppelin - Stairway To Heaven"
-        },
-        {
-            "title": "A Line in the Sand",
-            "channelName": "Linkin Park - Topic",
-            "channelId": "UCxgN32UVVztKAQd2HkXzBtw",
-            "id": "R3-3OzhYyJU",
-            "publishedAt": "2024-12-08T20:27:22Z",
-            "songHash": "Linkin Park - A Line In The Sand"
         },
         {
             "title": "Burning in the Skies",
@@ -1154,14 +890,6 @@
             "songHash": "Linkin Park - What Ive Done"
         },
         {
-            "title": "Highlander (The One)",
-            "channelName": "Lost Horizon - Topic",
-            "channelId": "UCkFtK0U85lON2lmAH1WdD6A",
-            "id": "Qy1J_i32wTg",
-            "publishedAt": "2024-12-17T07:58:49Z",
-            "songHash": "Lost Horizon - Highlander"
-        },
-        {
             "title": "The Power Of Love",
             "channelName": "Lunatica - Topic",
             "channelId": "UCJlPA0xbreu0MxI15SUtKyA",
@@ -1216,30 +944,6 @@
             "id": "pTYIf2pkxzQ",
             "publishedAt": "2024-12-08T20:32:15Z",
             "songHash": "Metallica - Nothing Else Matters"
-        },
-        {
-            "title": "Orion (Remastered)",
-            "channelName": "Metallica - Topic",
-            "channelId": "UCGexNm_Kw4rdQjLxmpb2EKw",
-            "id": "TydZ4NAXMic",
-            "publishedAt": "2024-12-08T20:32:20Z",
-            "songHash": "Metallica - Orion"
-        },
-        {
-            "title": "The Call Of Ktulu (Remastered)",
-            "channelName": "Metallica - Topic",
-            "channelId": "UCGexNm_Kw4rdQjLxmpb2EKw",
-            "id": "3vSH9pMzHm0",
-            "publishedAt": "2024-12-08T20:32:51Z",
-            "songHash": "Metallica - The Call Of Ktulu"
-        },
-        {
-            "title": "The Day That Never Comes",
-            "channelName": "Metallica - Topic",
-            "channelId": "UCGexNm_Kw4rdQjLxmpb2EKw",
-            "id": "RD83oy7ksUE",
-            "publishedAt": "2024-12-08T20:32:57Z",
-            "songHash": "Metallica - The Day That Never Comes"
         },
         {
             "title": "The Outlaw Torn (Remastered)",
@@ -1298,12 +1002,20 @@
             "songHash": "Metallica - Turn The Page"
         },
         {
-            "title": "Until It Sleeps (Remastered)",
-            "channelName": "Metallica - Topic",
-            "channelId": "UCGexNm_Kw4rdQjLxmpb2EKw",
-            "id": "U1S1AShYXLg",
-            "publishedAt": "2026-01-11T21:02:09Z",
-            "songHash": "Metallica - Until It Sleeps"
+            "title": "Michael Jackson - Heal The World (Radio Edit) (Mini CD Single)",
+            "channelName": "Oreste Eduardo Calcagni",
+            "channelId": "UC2iNWRxVuVLfa7F9KUwNcUw",
+            "id": "a0IahMeao98",
+            "publishedAt": "2026-08-09T13:46:18Z",
+            "songHash": "Michael Jackson - Heal The World"
+        },
+        {
+            "title": "End Of The Road",
+            "channelName": "Michael Kiske - Topic",
+            "channelId": "UC5sScbTAC2GM9V2pRZS2tzQ",
+            "id": "-b2eG2Vf4cc",
+            "publishedAt": "2025-11-30T11:31:59Z",
+            "songHash": "Michael Kiske - End Of The Road"
         },
         {
             "title": "Let It Out",
@@ -1330,36 +1042,12 @@
             "songHash": "My Chemical Romance - The Light Behind Your Eyes"
         },
         {
-            "title": "Gotta Be Somebody",
-            "channelName": "Nickelback - Topic",
-            "channelId": "UC1T4LYUer48KhKlrru13kUg",
-            "id": "qOeStGrqveE",
-            "publishedAt": "2024-12-08T20:36:23Z",
-            "songHash": "Nickelback - Gotta Be Somebody"
-        },
-        {
-            "title": "How You Remind Me",
-            "channelName": "Nickelback - Topic",
-            "channelId": "UC1T4LYUer48KhKlrru13kUg",
-            "id": "vkvrbbtnp6s",
-            "publishedAt": "2024-12-08T20:36:35Z",
-            "songHash": "Nickelback - How You Remind Me"
-        },
-        {
             "title": "I'd Come for You",
             "channelName": "Nickelback - Topic",
             "channelId": "UC1T4LYUer48KhKlrru13kUg",
             "id": "16bAG1Q8uMw",
             "publishedAt": "2024-12-08T20:36:42Z",
             "songHash": "Nickelback - Id Come For You"
-        },
-        {
-            "title": "If Today Was Your Last Day",
-            "channelName": "Nickelback - Topic",
-            "channelId": "UC1T4LYUer48KhKlrru13kUg",
-            "id": "TXFF6voOorU",
-            "publishedAt": "2024-12-08T20:36:52Z",
-            "songHash": "Nickelback - If Today Was Your Last Day"
         },
         {
             "title": "Lullaby",
@@ -1394,30 +1082,6 @@
             "songHash": "Nickelback - Trying Not To Love You"
         },
         {
-            "title": "Amaranth",
-            "channelName": "Nightwish - Topic",
-            "channelId": "UCnDibivBAgWYKWi9qOiCNnA",
-            "id": "fsU1gzWz5hI",
-            "publishedAt": "2024-12-08T20:38:00Z",
-            "songHash": "Nightwish - Amaranth"
-        },
-        {
-            "title": "Bye Bye Beautiful",
-            "channelName": "Nightwish - Topic",
-            "channelId": "UCnDibivBAgWYKWi9qOiCNnA",
-            "id": "CacWfWX-rw4",
-            "publishedAt": "2024-12-08T20:38:08Z",
-            "songHash": "Nightwish - Bye Bye Beautiful"
-        },
-        {
-            "title": "Dark Chest of Wonders",
-            "channelName": "Nightwish - Topic",
-            "channelId": "UCnDibivBAgWYKWi9qOiCNnA",
-            "id": "5_5e8bW2cOY",
-            "publishedAt": "2024-12-08T20:38:13Z",
-            "songHash": "Nightwish - Dark Chest Of Wonders"
-        },
-        {
             "title": "Ever Dream",
             "channelName": "Nightwish - Topic",
             "channelId": "UCnDibivBAgWYKWi9qOiCNnA",
@@ -1432,14 +1096,6 @@
             "id": "21yLthQNzd8",
             "publishedAt": "2026-05-23T06:52:20Z",
             "songHash": "Nightwish - For The Heart I Once Had"
-        },
-        {
-            "title": "She Is My Sin",
-            "channelName": "Nightwish - Topic",
-            "channelId": "UCnDibivBAgWYKWi9qOiCNnA",
-            "id": "Sz6-mHQRbac",
-            "publishedAt": "2024-12-25T15:39:46Z",
-            "songHash": "Nightwish - She Is My Sin"
         },
         {
             "title": "Sleeping Sun",
@@ -1458,28 +1114,20 @@
             "songHash": "Nightwish - The Riddler"
         },
         {
-            "title": "Wish I Had an Angel",
-            "channelName": "Nightwish - Topic",
-            "channelId": "UCnDibivBAgWYKWi9qOiCNnA",
-            "id": "s86vkjcdOHQ",
-            "publishedAt": "2024-12-08T20:39:12Z",
-            "songHash": "Nightwish - Wish I Had An Angel"
-        },
-        {
-            "title": "Olympos Mons -  Black",
-            "channelName": "Anderson Cruz",
-            "channelId": "UCieGkF6uquguFHtnLl-4DBw",
-            "id": "ZW3B3tloCK0",
-            "publishedAt": "2025-05-20T14:43:03Z",
-            "songHash": "Olympos Mons - Black"
-        },
-        {
             "title": "Mr. Crowley",
             "channelName": "Ozzy Osbourne - Topic",
             "channelId": "UC3oY0sESMqxZaAy8nRcVxQQ",
             "id": "o0RE230PlX4",
             "publishedAt": "2024-12-08T20:39:31Z",
             "songHash": "Ozzy Osbourne - Mr Crowley"
+        },
+        {
+            "title": "Path Of Borealis (Half-life 2 OST)",
+            "channelName": "Mercydriver1",
+            "channelId": "UCGmAuC9G5yog4WnRgjH6XxA",
+            "id": "6uN3dxJRnss",
+            "publishedAt": "2026-06-15T03:37:21Z",
+            "songHash": "Path Of Borealis"
         },
         {
             "title": "Ballintore Set",
@@ -1514,14 +1162,6 @@
             "songHash": "Pink Floyd - On The Turning Away"
         },
         {
-            "title": "Time",
-            "channelName": "PINK FLOYD - Topic",
-            "channelId": "UCO6LS_5W7vqG9mALDNzSFug",
-            "id": "80LhtHY_fHw",
-            "publishedAt": "2026-01-11T21:02:20Z",
-            "songHash": "Pink Floyd - Time"
-        },
-        {
             "title": "Wish You Were Here",
             "channelName": "PINK FLOYD - Topic",
             "channelId": "UCO6LS_5W7vqG9mALDNzSFug",
@@ -1530,44 +1170,36 @@
             "songHash": "Pink Floyd - Wish You Were Here"
         },
         {
-            "title": "Friends Will Be Friends (Remastered 2011)",
+            "title": "Friends Will Be Friends",
             "channelName": "Queen - Topic",
             "channelId": "UCEPMVbUzImPl4p8k4LkGevA",
-            "id": "bTpzloOWeUQ",
-            "publishedAt": "2024-12-08T20:41:42Z",
+            "id": "NN1lVC67dJY",
+            "publishedAt": "2026-11-04T01:44:41Z",
             "songHash": "Queen - Friends Will Be Friends"
         },
         {
-            "title": "The Show Must Go On (Remastered 2011)",
+            "title": "The Show Must Go On",
             "channelName": "Queen - Topic",
             "channelId": "UCEPMVbUzImPl4p8k4LkGevA",
-            "id": "j5_0E38dQPw",
-            "publishedAt": "2024-12-08T20:41:48Z",
+            "id": "AeDdPS6jrF8",
+            "publishedAt": "2026-11-04T01:44:42Z",
             "songHash": "Queen - The Show Must Go On"
         },
         {
-            "title": "Too Much Love Will Kill You (Remastered 2011)",
+            "title": "Too Much Love Will Kill You",
             "channelName": "Queen - Topic",
             "channelId": "UCEPMVbUzImPl4p8k4LkGevA",
-            "id": "yPtMiS-Pa6U",
-            "publishedAt": "2024-12-08T20:41:52Z",
+            "id": "EcPKAobhMuQ",
+            "publishedAt": "2026-11-04T01:44:43Z",
             "songHash": "Queen - Too Much Love Will Kill You"
         },
         {
-            "title": "We Are The Champions (Remastered 2011)",
+            "title": "We Are the Champions",
             "channelName": "Queen - Topic",
             "channelId": "UCEPMVbUzImPl4p8k4LkGevA",
-            "id": "Gk781Z0ErmA",
-            "publishedAt": "2024-12-08T20:41:59Z",
+            "id": "32C0ohT-JFU",
+            "publishedAt": "2026-11-04T01:44:44Z",
             "songHash": "Queen - We Are The Champions"
-        },
-        {
-            "title": "Dalai Lama",
-            "channelName": "Rammstein - Topic",
-            "channelId": "UCs6GGpd9zvsYghuYe0VDFUQ",
-            "id": "LeEPvlARStw",
-            "publishedAt": "2024-12-08T20:42:21Z",
-            "songHash": "Rammstein - Dalai Lama"
         },
         {
             "title": "Ohne dich",
@@ -1608,14 +1240,6 @@
             "id": "WeMXdaId60U",
             "publishedAt": "2024-12-08T20:43:44Z",
             "songHash": "Red Hot Chili Peppers - Dosed"
-        },
-        {
-            "title": "Losing My Religion",
-            "channelName": "R.E.M. - Topic",
-            "channelId": "UCZQMYjqm_j5mBVTfPcCy3FA",
-            "id": "Efa6BAWPm9o",
-            "publishedAt": "2024-12-08T20:43:51Z",
-            "songHash": "Rem - Losing My Religion"
         },
         {
             "title": "Hero Of War",
@@ -1778,14 +1402,6 @@
             "songHash": "Simple Plan - I Can Wait Forever"
         },
         {
-            "title": "Jet Lag (feat. Natasha Bedingfield)",
-            "channelName": "Simple Plan - Topic",
-            "channelId": "UCKqSOWLnqdSAOQvoEwvrWWg",
-            "id": "ZkPYd2HzSpE",
-            "publishedAt": "2024-12-08T20:50:36Z",
-            "songHash": "Simple Plan - Jet Lag"
-        },
-        {
             "title": "Perfect",
             "channelName": "Simple Plan - Topic",
             "channelId": "UCKqSOWLnqdSAOQvoEwvrWWg",
@@ -1840,14 +1456,6 @@
             "id": "ZIXmqCosF8c",
             "publishedAt": "2024-12-08T20:52:02Z",
             "songHash": "Skillet - Lions"
-        },
-        {
-            "title": "FullMoon",
-            "channelName": "Sonata Arctica - Topic",
-            "channelId": "UCyGTmzFc3YzefTe8mOQ-QgA",
-            "id": "kymmZXYhovU",
-            "publishedAt": "2024-12-08T20:53:08Z",
-            "songHash": "Sonata Arctica - Fullmoon"
         },
         {
             "title": "Steve Lee (Gotthard) - Eternally",
@@ -1986,14 +1594,6 @@
             "songHash": "The Offspring - Fix You"
         },
         {
-            "title": "Gone Away (1997)",
-            "channelName": "The Offspring - Topic",
-            "channelId": "UCQVUXQu8RpxhihAMla6ke5A",
-            "id": "-I-j-ehNUlo",
-            "publishedAt": "2024-12-08T20:57:18Z",
-            "songHash": "The Offspring - Gone Away"
-        },
-        {
             "title": "Kristy, Are You Doing Okay?",
             "channelName": "The Offspring - Topic",
             "channelId": "UCQVUXQu8RpxhihAMla6ke5A",
@@ -2008,14 +1608,6 @@
             "id": "SFXcdZ-_NDg",
             "publishedAt": "2024-12-25T14:05:38Z",
             "songHash": "Therion - Seawinds"
-        },
-        {
-            "title": "Fallen Angel",
-            "channelName": "Three Days Grace - Topic",
-            "channelId": "UCfgRkxIufLnYKicOY8aJQ2g",
-            "id": "lLu1sXwAjCI",
-            "publishedAt": "2024-12-08T20:58:05Z",
-            "songHash": "Three Days Grace - Fallen Angel"
         },
         {
             "title": "Give Me a Reason",
@@ -2034,30 +1626,6 @@
             "songHash": "Three Days Grace - Last To Know"
         },
         {
-            "title": "Take Me Under",
-            "channelName": "Three Days Grace - Topic",
-            "channelId": "UCfgRkxIufLnYKicOY8aJQ2g",
-            "id": "cGjmXTYQwLA",
-            "publishedAt": "2024-12-08T20:59:08Z",
-            "songHash": "Three Days Grace - Take Me Under"
-        },
-        {
-            "title": "Tell Me Why",
-            "channelName": "Three Days Grace - Topic",
-            "channelId": "UCfgRkxIufLnYKicOY8aJQ2g",
-            "id": "ZpQqsD8Ysvc",
-            "publishedAt": "2024-12-08T20:59:20Z",
-            "songHash": "Three Days Grace - Tell Me Why"
-        },
-        {
-            "title": "Unbreakable Heart",
-            "channelName": "Three Days Grace - Topic",
-            "channelId": "UCfgRkxIufLnYKicOY8aJQ2g",
-            "id": "6t6zlyz7OEg",
-            "publishedAt": "2024-12-08T21:00:25Z",
-            "songHash": "Three Days Grace - Unbreakable Heart"
-        },
-        {
             "title": "Pilot in the Sky of Dreams",
             "channelName": "Threshold - Topic",
             "channelId": "UCHxQxgxi5k1gxBH_Z7IYHbQ",
@@ -2074,44 +1642,12 @@
             "songHash": "Thunderstone - Another Time"
         },
         {
-            "title": "Days of Our Lives",
-            "channelName": "Thunderstone - Topic",
-            "channelId": "UCTLGA2eNyzNakiUaFEsBeRw",
-            "id": "2Pkv34zBECQ",
-            "publishedAt": "2024-12-08T21:01:28Z",
-            "songHash": "Thunderstone - Days Of Our Lives"
-        },
-        {
-            "title": "Down with Me",
-            "channelName": "Thunderstone - Topic",
-            "channelId": "UCTLGA2eNyzNakiUaFEsBeRw",
-            "id": "p8mdPzpEaEs",
-            "publishedAt": "2024-12-08T21:01:58Z",
-            "songHash": "Thunderstone - Down With Me"
-        },
-        {
-            "title": "Fire and Ice",
-            "channelName": "Thunderstone - Topic",
-            "channelId": "UCTLGA2eNyzNakiUaFEsBeRw",
-            "id": "1uz7_62uBWk",
-            "publishedAt": "2024-12-08T21:02:26Z",
-            "songHash": "Thunderstone - Fire And Ice"
-        },
-        {
             "title": "Heart of Steel",
             "channelName": "Thunderstone - Topic",
             "channelId": "UCTLGA2eNyzNakiUaFEsBeRw",
             "id": "ynGWW3Ie_Yc",
             "publishedAt": "2024-12-08T21:03:40Z",
             "songHash": "Thunderstone - Heart Of Steel"
-        },
-        {
-            "title": "Land of Innocence",
-            "channelName": "Thunderstone - Topic",
-            "channelId": "UCTLGA2eNyzNakiUaFEsBeRw",
-            "id": "VIjnsDiO-vU",
-            "publishedAt": "2024-12-08T21:04:21Z",
-            "songHash": "Thunderstone - Land Of Innocence"
         },
         {
             "title": "Sea of Sorrow",
@@ -2130,36 +1666,12 @@
             "songHash": "Thunderstone - Spread My Wings"
         },
         {
-            "title": "Through the Pain",
-            "channelName": "Thunderstone - Topic",
-            "channelId": "UCTLGA2eNyzNakiUaFEsBeRw",
-            "id": "kFTZxskhpqI",
-            "publishedAt": "2024-12-08T21:06:27Z",
-            "songHash": "Thunderstone - Through The Pain"
-        },
-        {
-            "title": "Weak",
-            "channelName": "Thunderstone - Topic",
-            "channelId": "UCTLGA2eNyzNakiUaFEsBeRw",
-            "id": "fnMUAxOwiPU",
-            "publishedAt": "2024-12-08T21:07:55Z",
-            "songHash": "Thunderstone - Weak"
-        },
-        {
-            "title": "World's Cry",
-            "channelName": "Thunderstone - Topic",
-            "channelId": "UCTLGA2eNyzNakiUaFEsBeRw",
-            "id": "ZxRxo1rounA",
-            "publishedAt": "2024-12-08T21:08:55Z",
-            "songHash": "Thunderstone - Worlds Cry"
-        },
-        {
             "title": "Let's Ride Into The Sunset Together",
-            "channelName": "Tony Vice, Tony Vice, Jerry Burnham - Topic",
+            "channelName": "Tony Vice - Topic",
             "channelId": "UCPbIlJBxRsnlLuSUwHPlTBg",
             "id": "vPZ9DLBNQLY",
             "publishedAt": "2024-12-08T21:08:43Z",
-            "songHash": "Tony Vice Tony Vice Jerry Burnham - Lets Ride Into The Sunset Together"
+            "songHash": "Tony Vice - Lets Ride Into The Sunset Together"
         },
         {
             "title": "Hey, Soul Sister",
@@ -2168,14 +1680,6 @@
             "id": "_2qJy5r-WAY",
             "publishedAt": "2024-12-08T21:09:13Z",
             "songHash": "Train - Hey Soul Sister"
-        },
-        {
-            "title": "Take Back the Night (Radio Edit)",
-            "channelName": "TryHardNinja - Topic",
-            "channelId": "UCGTUcddfPpFCG6IoiiT2Z_A",
-            "id": "TywwoLo4a-4",
-            "publishedAt": "2025-08-13T14:18:01Z",
-            "songHash": "Tryhardninja - Take Back The Night"
         },
         {
             "title": "With Or Without You",
@@ -2210,22 +1714,6 @@
             "songHash": "Within Temptation - And We Run"
         },
         {
-            "title": "Angels",
-            "channelName": "Within Temptation - Topic",
-            "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
-            "id": "Yv1Tjc4rDnI",
-            "publishedAt": "2024-12-08T21:11:34Z",
-            "songHash": "Within Temptation - Angels"
-        },
-        {
-            "title": "Faster",
-            "channelName": "Within Temptation - Topic",
-            "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
-            "id": "h-Ak041nWos",
-            "publishedAt": "2024-12-08T21:11:44Z",
-            "songHash": "Within Temptation - Faster"
-        },
-        {
             "title": "Fire and Ice",
             "channelName": "Within Temptation - Topic",
             "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
@@ -2242,28 +1730,12 @@
             "songHash": "Within Temptation - Forgiven"
         },
         {
-            "title": "Frozen",
-            "channelName": "Within Temptation - Topic",
-            "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
-            "id": "PWpfTKY6FXw",
-            "publishedAt": "2024-12-08T21:12:09Z",
-            "songHash": "Within Temptation - Frozen"
-        },
-        {
             "title": "I Don't Wanna",
             "channelName": "Within Temptation - Topic",
             "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
             "id": "tj99ZcmGlxw",
             "publishedAt": "2024-12-08T21:12:13Z",
             "songHash": "Within Temptation - I Dont Wanna"
-        },
-        {
-            "title": "Iron",
-            "channelName": "Within Temptation - Topic",
-            "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
-            "id": "Il0yuLe8FBM",
-            "publishedAt": "2024-12-08T21:12:38Z",
-            "songHash": "Within Temptation - Iron"
         },
         {
             "title": "Lost",
@@ -2274,68 +1746,12 @@
             "songHash": "Within Temptation - Lost"
         },
         {
-            "title": "Paradise (What About Us?) (feat. Tarja)",
-            "channelName": "Within Temptation - Topic",
-            "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
-            "id": "NYHmm_DWAVI",
-            "publishedAt": "2024-12-08T21:13:10Z",
-            "songHash": "Within Temptation - Paradise"
-        },
-        {
-            "title": "See Who I Am",
-            "channelName": "Within Temptation - Topic",
-            "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
-            "id": "VMhhAzD5rvo",
-            "publishedAt": "2024-12-08T21:13:25Z",
-            "songHash": "Within Temptation - See Who I Am"
-        },
-        {
-            "title": "Shot in the Dark",
-            "channelName": "Within Temptation - Topic",
-            "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
-            "id": "PFEJhTUbIes",
-            "publishedAt": "2024-12-08T21:13:57Z",
-            "songHash": "Within Temptation - Shot In The Dark"
-        },
-        {
-            "title": "Sinéad",
-            "channelName": "Within Temptation - Topic",
-            "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
-            "id": "ASfU6mg6XV8",
-            "publishedAt": "2024-12-08T21:14:08Z",
-            "songHash": "Within Temptation - Sinead"
-        },
-        {
-            "title": "Stairway to the Skies",
-            "channelName": "Within Temptation - Topic",
-            "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
-            "id": "kLBoPCK1FrA",
-            "publishedAt": "2024-12-08T21:14:13Z",
-            "songHash": "Within Temptation - Stairway To The Skies"
-        },
-        {
             "title": "Utopia (feat. Chris Jones)",
             "channelName": "Within Temptation - Topic",
             "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
             "id": "ynSu1aN8e-U",
             "publishedAt": "2024-12-20T08:46:53Z",
             "songHash": "Within Temptation - Utopia"
-        },
-        {
-            "title": "What Have You Done (feat. Keith Caputo)",
-            "channelName": "Within Temptation - Topic",
-            "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
-            "id": "tnuQ83lNK0E",
-            "publishedAt": "2024-12-08T21:14:47Z",
-            "songHash": "Within Temptation - What Have You Done"
-        },
-        {
-            "title": "Where is the Edge",
-            "channelName": "Within Temptation - Topic",
-            "channelId": "UCeWkbf3RIeKRs8THlxPlUUA",
-            "id": "jfCTI_SzhKg",
-            "publishedAt": "2024-12-08T21:15:00Z",
-            "songHash": "Within Temptation - Where Is The Edge"
         },
         {
             "title": "Eversleeping",
@@ -2354,36 +1770,12 @@
             "songHash": "Xandria - Forevermore"
         },
         {
-            "title": "In Remembrance",
-            "channelName": "Xandria - Topic",
-            "channelId": "UCIhbtL1WkYSBCPpV8taCIXA",
-            "id": "PGtVoGiR0RI",
-            "publishedAt": "2024-12-19T11:12:19Z",
-            "songHash": "Xandria - In Remembrance"
-        },
-        {
             "title": "Universal",
             "channelName": "Xandria - Topic",
             "channelId": "UCIhbtL1WkYSBCPpV8taCIXA",
             "id": "h3N-PRq1F0M",
             "publishedAt": "2024-12-08T21:15:22Z",
             "songHash": "Xandria - Universal"
-        },
-        {
-            "title": "Voyage of the Fallen",
-            "channelName": "Xandria - Topic",
-            "channelId": "UCIhbtL1WkYSBCPpV8taCIXA",
-            "id": "YkntepJUpoE",
-            "publishedAt": "2024-12-26T11:15:07Z",
-            "songHash": "Xandria - Voyage Of The Fallen"
-        },
-        {
-            "title": "Again",
-            "channelName": "YUI - Topic",
-            "channelId": "UCUbDhozXHgq2Hr1bEasYuHg",
-            "id": "0NJCpJZ19n8",
-            "publishedAt": "2024-12-08T21:15:26Z",
-            "songHash": "Yui - Again"
         }
     ]
 }
