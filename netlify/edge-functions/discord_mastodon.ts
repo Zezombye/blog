@@ -1,33 +1,29 @@
 import type { Config } from "@netlify/edge-functions";
 
-// Test of the Mastodon-style embed that fixupx.com gets from Discord, to see whether it can show more than one video.
-// /discord-mastodon/1 and /discord-mastodon/2 serve the tags of a fixupx.com page, with the first video or both videos of
-// https://x.com/aj_dev_smith/status/2136537000954175521 (one from the post, one from the post it quotes).
-// Discord reads the activity+json link, then fetches the post from /api/v1/statuses/{id}, as from a Mastodon server.
-// The link's own URL redirects there too, in case Discord fetches it.
+// Test of the Mastodon-style embed that fixupx.com gets from Discord.
+// /discord-mastodon/{id} serves the tags of a fixupx.com page for https://x.com/aj_dev_smith/status/2136537000954175521, with an
+// activity+json link to /users/aj_dev_smith/statuses/{id}. Discord reads it, then fetches the post from /api/v1/statuses/...,
+// as from a Mastodon server. The link's own URL redirects there too, in case Discord fetches it.
+// {id} is everything after /discord-mastodon/, slashes and query string included, to test what Discord passes on: the post's text
+// starts with the path that Discord requested, and every request is logged, which shows it even when Discord shows no embed.
 
 const ORIGIN = "https://zez.dev";
 const TWEET_URL = "https://x.com/aj_dev_smith/status/2136537000954175521";
 const AVATAR_URL = "https://pbs.twimg.com/profile_images/1657484206518280192/fpHqBs1a_200x200.jpg";
 
-// What fixupx.com sends, except for the second video, which it leaves out because the post has media of its own.
-// Like fixupx.com, the videos go through api.fxtwitter.com's redirect to video.twimg.com, and sizes over 1920 are halved.
-const VIDEOS = [
-    {
-        id: "2136536234587774976",
-        url: "https://video.twimg.com/amplify_video/2136536234587774976/vid/avc1/2076x1804/Gv1rT-waNs0JmMOM.mp4?tag=29",
-        previewUrl: "https://pbs.twimg.com/amplify_video_thumb/2136536234587774976/img/sJTry4hQi5F4l6g8.jpg",
-        width: 1038,
-        height: 902,
-    },
-    {
-        id: "2135284356901945344",
-        url: "https://video.twimg.com/amplify_video/2135284356901945344/vid/avc1/1920x1080/YUebh0WRVi5w_cTo.mp4?tag=29",
-        previewUrl: "https://pbs.twimg.com/amplify_video_thumb/2135284356901945344/img/CjieaPidz1loonRm.jpg",
-        width: 1920,
-        height: 1080,
-    },
-];
+// Like fixupx.com, the video goes through api.fxtwitter.com's redirect to video.twimg.com, and sizes over 1920 are halved.
+// Discord showed only this one when the post also had the quoted post's video.
+const VIDEO = {
+    id: "2136536234587774976",
+    url: "https://video.twimg.com/amplify_video/2136536234587774976/vid/avc1/2076x1804/Gv1rT-waNs0JmMOM.mp4?tag=29",
+    previewUrl: "https://pbs.twimg.com/amplify_video_thumb/2136536234587774976/img/sJTry4hQi5F4l6g8.jpg",
+    width: 1038,
+    height: 902,
+};
+
+const PAGE_PREFIX = "/discord-mastodon/";
+const ACTIVITY_PREFIX = "/users/aj_dev_smith/statuses/";
+const API_PREFIX = "/api/v1/statuses/";
 
 // fixupx.com puts U+FE00 after line breaks, to keep empty lines
 const CONTENT = "oh cool I'm going to use this to learn all star<br><br>"
@@ -41,32 +37,34 @@ export default async (request: Request) => {
     if (url.hostname !== "zez.dev") {
         return;
     }
+    console.log(`Mastodon test: ${request.method} ${request.url} (${request.headers.get("user-agent")})`);
 
-    const match = url.pathname.match(/^\/(discord-mastodon|users\/aj_dev_smith\/statuses|api\/v1\/statuses)\/(\d+)$/);
-    const videoCount = match === null ? 0 : Number(match[2]);
-    if (match === null || videoCount < 1 || videoCount > VIDEOS.length) {
-        return new Response(`Not found: use /discord-mastodon/1 to /discord-mastodon/${VIDEOS.length}.\n`, {
+    const prefix = [PAGE_PREFIX, ACTIVITY_PREFIX, API_PREFIX].find(prefix => url.pathname.startsWith(prefix));
+    // Everything after the prefix as it was sent, percent-encoded, query string included
+    const id = prefix === undefined ? "" : request.url.slice(url.origin.length + prefix.length);
+    if (id === "") {
+        return new Response(`Not found: use ${PAGE_PREFIX}{id}, where {id} can be anything.\n`, {
             status: 404,
             headers: { "content-type": "text/plain; charset=utf-8" },
         });
     }
-    if (match[1] === "discord-mastodon") {
-        return new Response(page(videoCount), {
+    if (prefix === PAGE_PREFIX) {
+        return new Response(page(id), {
             headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
         });
     }
-    if (match[1] === "users/aj_dev_smith/statuses") {
-        return Response.redirect(`${ORIGIN}/api/v1/statuses/${videoCount}`, 302);
+    if (prefix === ACTIVITY_PREFIX) {
+        return Response.redirect(`${ORIGIN}${API_PREFIX}${id}`, 302);
     }
-    return Response.json(status(videoCount), { headers: { "cache-control": "no-store" } });
+    return Response.json(status(id), { headers: { "cache-control": "no-store" } });
 };
 
 export const config: Config = {
     path: ["/discord-mastodon/*", "/users/aj_dev_smith/statuses/*", "/api/v1/statuses/*"],
 };
 
-function page(videoCount: number): string {
-    const label = `${videoCount} video${videoCount === 1 ? "" : "s"}`;
+function page(id: string): string {
+    const label = `id of ${id.length} characters`;
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -86,17 +84,18 @@ Quoting david (@colooooors)
 
 I made a photorealistic pianist that plays any MIDI file in your browser."/>
 <meta property="og:site_name" content="zez.dev Mastodon test: ${label}"/>
-<link rel="alternate" type="application/activity+json" href="${ORIGIN}/users/aj_dev_smith/statuses/${videoCount}"/>
+<link rel="alternate" type="application/activity+json" href="${escapeHtml(ORIGIN + ACTIVITY_PREFIX + id)}"/>
 </head>
 <body>
-<p>Mastodon embed test with ${label}. Discord gets the post from <a href="/api/v1/statuses/${videoCount}">/api/v1/statuses/${videoCount}</a>.</p>
+<p>Mastodon embed test, ${label}. Discord should get the post from <a href="${escapeHtml(API_PREFIX + id)}">${escapeHtml(API_PREFIX + id)}</a>.</p>
 </body>
 </html>
 `;
 }
 
-// Mastodon v1 status, with the same fields as fixupx.com's
-function status(videoCount: number) {
+// Mastodon v1 status, with the same fields as fixupx.com's. The text starts with the path that was requested, cut in the middle if long.
+function status(id: string) {
+    const shownId = id.length > 300 ? `${id.slice(0, 150)}…${id.slice(-150)}` : id;
     return {
         id: "2136537000954175521",
         url: TWEET_URL,
@@ -107,28 +106,28 @@ function status(videoCount: number) {
         in_reply_to_id: null,
         in_reply_to_account_id: null,
         language: "en",
-        content: CONTENT,
+        content: `Requested ${escapeHtml(API_PREFIX + shownId)} (id of ${id.length} characters)<br><br>${CONTENT}`,
         spoiler_text: "",
         visibility: "public",
         application: { website: null },
-        media_attachments: VIDEOS.slice(0, videoCount).map(video => ({
-            id: video.id,
+        media_attachments: [{
+            id: VIDEO.id,
             type: "video",
-            url: `https://api.fxtwitter.com/2/go?url=${encodeURIComponent(video.url)}`,
-            preview_url: video.previewUrl,
+            url: `https://api.fxtwitter.com/2/go?url=${encodeURIComponent(VIDEO.url)}`,
+            preview_url: VIDEO.previewUrl,
             remote_url: null,
             preview_remote_url: null,
             text_url: null,
             description: null,
             meta: {
                 original: {
-                    width: video.width,
-                    height: video.height,
-                    size: `${video.width}x${video.height}`,
-                    aspect: video.width / video.height,
+                    width: VIDEO.width,
+                    height: VIDEO.height,
+                    size: `${VIDEO.width}x${VIDEO.height}`,
+                    aspect: VIDEO.width / VIDEO.height,
                 },
             },
-        })),
+        }],
         account: {
             id: "1107412723183349761",
             display_name: "A.J.",
@@ -161,4 +160,13 @@ function status(videoCount: number) {
         card: null,
         poll: null,
     };
+}
+
+function escapeHtml(text: string): string {
+    return text
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
 }
