@@ -359,7 +359,11 @@ export default async (request: Request) => {
                 `<p>Discord should fetch the status from <a href="${escapeHtml(`${API_PREFIX}${data}`)}">${escapeHtml(API_PREFIX)}…</a>, the API URL of the activity link.</p>`,
                 warningsHtml(warnings),
             ].join("\n");
-            const statusHtml = `<h2>Mastodon status, as the API serves it</h2>\n<p>With the fields that the URL doesn't carry filled in.</p>\n<pre>${escapeHtml(JSON.stringify(status, null, 4))}</pre>`;
+            let statusHtml = `<h2>Mastodon status, as the API serves it</h2>\n<p>With the fields that the URL doesn't carry filled in.</p>\n<pre>${escapeHtml(JSON.stringify(status, null, 4))}</pre>`;
+            if (typeof status.in_reply_to_account_id === "string" && isObject(input.in_reply_to_account)) {
+                const account = expandAccount({ ...decodeAccountId(status.in_reply_to_account_id), id: status.in_reply_to_account_id });
+                statusHtml += `\n<h2>Account of in_reply_to_account_id, as the API serves it</h2>\n<pre>${escapeHtml(JSON.stringify(account, null, 4))}</pre>`;
+            }
             return mastodonPageResponse(headers, page, activityUrl, intro, statusHtml);
         }
 
@@ -454,9 +458,9 @@ function decodeBase64url(data: string): Uint8Array<ArrayBuffer> {
 }
 
 // See BASE62_ALPHABET. Decoding 2,000 characters takes 3 ms.
-function decodeBase62(data: string): Uint8Array<ArrayBuffer> {
+function decodeBase62(data: string, what = "the compressed data"): Uint8Array<ArrayBuffer> {
     if (!/^[0-9A-Za-z]+$/.test(data)) {
-        throw new EmbedError("the compressed data isn't valid base62: it has characters other than letters and digits.");
+        throw new EmbedError(`${what} isn't valid base62: it has characters other than letters and digits.`);
     }
     let number = 0n;
     for (const char of data) {
@@ -464,9 +468,20 @@ function decodeBase62(data: string): Uint8Array<ArrayBuffer> {
     }
     const hex = number.toString(16);
     if (hex.length % 2 !== 1 || hex[0] !== "1") {
-        throw new EmbedError("the compressed data isn't valid base62: its bytes don't start with 0x01.");
+        throw new EmbedError(`${what} isn't valid base62: its bytes don't start with 0x01.`);
     }
     return Uint8Array.from(hex.slice(1).match(/../g) ?? [], pair => parseInt(pair, 16));
+}
+
+// Like base62() in the script of the /discord page
+function encodeBase62(bytes: Uint8Array): string {
+    let number = BigInt("0x01" + Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join(""));
+    let text = "";
+    while (number > 0n) {
+        text = BASE62_ALPHABET[Number(number % 62n)] + text;
+        number /= 62n;
+    }
+    return text;
 }
 
 // Reverses the compression of the /discord page, once decoded from base64url or base62: deflate, then the dictionary
@@ -543,10 +558,19 @@ async function mastodonResponse(request: Request, url: URL): Promise<Response> {
         return Response.redirect(`${url.origin}${API_PREFIX}${request.url.slice(url.origin.length + ACTIVITY_PREFIX.length)}`, 302);
     }
     const headers = { "cache-control": "no-store" };
-    // To see whether Discord fetches the account of in_reply_to_account_id, and what it shows of it
+    // The account of in_reply_to_account_id, which Discord shows as "↩ {display_name}"
     if (/^\/api\/v1\/accounts\/[^/]+$/.test(url.pathname)) {
         const id = url.pathname.slice(ACCOUNTS_PREFIX.length);
-        return Response.json(expandAccount({ id, display_name: `Account ${id.slice(0, 40)}`, username: "replied", avatar: "https://zez.dev/favicon_270.png" }), { headers });
+        let account: Record<string, unknown>;
+        try {
+            account = decodeAccountId(id);
+        } catch (e) {
+            if (!(e instanceof EmbedError)) {
+                throw e;
+            }
+            account = { display_name: `Invalid account id: ${e.message}`, username: "error", avatar: "https://zez.dev/favicon_270.png" };
+        }
+        return Response.json(expandAccount({ ...account, id }), { headers });
     }
     if (!url.pathname.startsWith(API_PREFIX)) {
         return Response.json({ error: "Record not found" }, { status: 404, headers });
@@ -573,8 +597,8 @@ const STATUS_DEFAULTS = {
     uri: "https://zez.dev/discord",
     edited_at: null,
     reblog: null,
-    // Discord shows no embed when it isn't null
     in_reply_to_id: null,
+    // Discord then fetches /api/v1/accounts/{in_reply_to_account_id}, and shows no embed if it can't. See in_reply_to_account.
     in_reply_to_account_id: null,
     language: "en",
     content: "",
@@ -598,7 +622,8 @@ const ACCOUNT_DEFAULTS = {
     discoverable: true,
     indexable: false,
     group: false,
-    avatar: "",
+    // Discord shows no embed when it is empty
+    avatar: "https://zez.dev/favicon.png",
     header: "",
     header_static: "",
     followers_count: 0,
@@ -612,7 +637,15 @@ const ACCOUNT_DEFAULTS = {
 };
 
 // The status with every field, from what the URL carries (see STATUS_DEFAULTS). created_at defaults to the time of the request.
-function expandStatus(input: Record<string, unknown>, what = "The Mastodon status"): Record<string, unknown> {
+// in_reply_to_account isn't part of a Mastodon status: it becomes in_reply_to_account_id.
+function expandStatus(parsed: Record<string, unknown>, what = "The Mastodon status"): Record<string, unknown> {
+    const { in_reply_to_account: replied, ...input } = parsed;
+    if (replied !== undefined) {
+        if (input.in_reply_to_account_id !== undefined) {
+            throw new EmbedError(`${what} can't have both in_reply_to_account and in_reply_to_account_id.`);
+        }
+        input.in_reply_to_account_id = accountId(expectObject(replied, `${what}'s in_reply_to_account`));
+    }
     const media = input.media_attachments ?? [];
     if (!Array.isArray(media)) {
         throw new EmbedError(`${what}'s media_attachments must be an array.`);
@@ -645,6 +678,25 @@ function expandStatus(input: Record<string, unknown>, what = "The Mastodon statu
         };
     }
     return status;
+}
+
+// The id of an account that the accounts API serves: the base62 of its JSON, not compressed, which would make expandStatus asynchronous
+function accountId(account: Record<string, unknown>): string {
+    return encodeBase62(new TextEncoder().encode(JSON.stringify(account)));
+}
+
+function decodeAccountId(id: string): Record<string, unknown> {
+    const bytes = decodeBase62(id, "the account id");
+    let account: unknown;
+    try {
+        account = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    } catch (e) {
+        if (!(e instanceof TypeError || e instanceof SyntaxError)) {
+            throw e;
+        }
+        throw new EmbedError(`the account id isn't the base62 of JSON: ${e.message}`);
+    }
+    return expectObject(account, "The account of the id");
 }
 
 function expandAccount(account: Record<string, unknown>): Record<string, unknown> {
@@ -704,18 +756,14 @@ function splitPageOptions(parsed: Record<string, unknown>): { input: Record<stri
 // What made Discord show no embed in testing
 function mastodonWarnings(status: Record<string, unknown>): string[] {
     const warnings: string[] = [];
-    const account = status.account as Record<string, unknown>;
-    const empty = ["display_name", "username", "avatar"].filter(key => account[key] === "");
-    if (empty.length > 0) {
-        warnings.push(`The account's ${empty.join(", ")} ${empty.length === 1 ? "is" : "are"} empty: Discord showed no embed for a status with only content.`);
+    if ((status.account as Record<string, unknown>).avatar === "") {
+        warnings.push("The account's avatar is empty: Discord then shows no embed.");
     }
     for (const [index, media] of (status.media_attachments as Record<string, unknown>[]).entries()) {
-        if (media.type === "video" && !media.preview_url) {
-            warnings.push(`media_attachments[${index}] is a video without preview_url: Discord then shows no embed.`);
+        if (media.type === "video" && (!media.preview_url || media.preview_url === media.url)) {
+            const preview = media.preview_url === media.url ? "the video's own URL" : media.preview_url === "" ? "empty" : "missing";
+            warnings.push(`media_attachments[${index}] is a video whose preview_url is ${preview}: Discord then shows no embed.`);
         }
-    }
-    if (status.in_reply_to_account_id !== null) {
-        warnings.push(`in_reply_to_account_id isn't null: Discord showed no embed when this server didn't answer ${ACCOUNTS_PREFIX}{id}.`);
     }
     return warnings;
 }
@@ -795,9 +843,12 @@ the length of what the page put after <code>${ACTIVITY_PREFIX}</code>. If Discor
 <p>Tested with a status for each field, with the field's name as its value.</p>
 <ul>
 <li>Author: <code>account.display_name</code> and "(@<code>account.username</code>@{host})", cut at about 70 characters, linking to <code>account.url</code>,
-with <code>account.avatar</code> as a round icon (not <code>avatar_static</code>).</li>
+with <code>account.avatar</code> as a round icon (not <code>avatar_static</code>). With an empty <code>display_name</code>, only "@{username}@{host}";
+with an empty <code>username</code>, "(@@{host})".</li>
+<li>Reply: with <code>in_reply_to_account_id</code>, Discord fetches <code>${ACCOUNTS_PREFIX}{in_reply_to_account_id}</code> and shows "↩ {display_name}" of that account
+above the text, as a link (to <code>https://zez.dev/discord</code>, both the account's <code>url</code> and the <code>url</code> of the error status that <code>${API_PREFIX}{in_reply_to_id}</code> served).</li>
 <li>Title: <code>spoiler_text</code>, linking to the pasted URL. <code>sensitive</code> doesn't blur the media.</li>
-<li>Text: <code>content</code>, as HTML: <code>br</code>, <code>b</code>, <code>i</code>, <code>a</code>, <code>blockquote</code>, <code>code</code> and <code>pre</code> work,
+<li>Text: <code>content</code>, cut at about 965 characters (followed by "…", in the middle of a word), as HTML: <code>br</code>, <code>b</code>, <code>i</code>, <code>a</code>, <code>blockquote</code>, <code>code</code> and <code>pre</code> work,
 and so do the links of mentions and hashtags, without <code>mentions</code> and <code>tags</code>. fixupx.com puts U+FE00 after line breaks, to keep empty lines.
 After it, the <code>description</code> of the first image.</li>
 <li>Poll: the <code>title</code> of each of <code>poll.options</code>, as a list, without the counts.</li>
@@ -808,20 +859,22 @@ Not its media.</li>
 after a video, an image doesn't show either, but becomes the video's cover.</li>
 <li>Footer: the page's <code>og:site_name</code> (or the <code>provider_name</code> of its oEmbed, which fixupx.com has), with the page's <code>apple-touch-icon</code>
 as its icon (not its <code>rel="icon"</code>), and <code>created_at</code> as the time.</li>
-<li>Color bar: #6363ff, Mastodon's purple, even without <code>theme-color</code>. Gray when Discord shows the Open Graph tags instead.</li>
+<li>Color bar: the page's <code>theme-color</code>, else #6363ff, Mastodon's purple. Gray when Discord shows the Open Graph tags instead.</li>
 <li>Discord custom emoji (<code>&lt;:name:id&gt;</code>) only show in the title and in the quoted status's author and title: not in the text, the author, the poll,
 the image descriptions nor the footer. Mastodon custom emoji (<code>:shortcode:</code> with <code>emojis</code>) don't show.</li>
 <li>Ignored: <code>url</code>, the counts, <code>edited_at</code>, <code>language</code>, <code>text</code>, <code>application</code>, <code>card</code>, <code>mentions</code>,
 <code>tags</code>, <code>emojis</code>, and the account's <code>note</code>, <code>bot</code>, <code>locked</code>, <code>roles</code>, <code>fields</code>, counts and header.</li>
 <li>No embed at all: when fields are missing (even with <code>id</code>, <code>created_at</code>, <code>content</code>, <code>media_attachments</code> and an account
-with 6 fields), when the account's <code>display_name</code>, <code>username</code> and <code>avatar</code> are empty, when a video has no <code>preview_url</code>,
-and when <code>in_reply_to_account_id</code> isn't null (<code>in_reply_to_id</code> alone is fine). The page warns of these.</li>
+with 6 fields), when the account's <code>avatar</code> is empty, when a video's <code>preview_url</code> is null, empty or the video's own URL,
+and when <code>${ACCOUNTS_PREFIX}{in_reply_to_account_id}</code> doesn't answer with an account. The page warns of the first three.</li>
 </ul>
 <h3>What the URL carries</h3>
 <p>Only what Discord shows: the server fills in every other field of a Mastodon status, which Discord needs, and keeps the fields of the URL as they are.</p>
 <ul>
 <li><code>content</code>, <code>spoiler_text</code>, and <code>created_at</code> (the time of the request if missing).</li>
-<li><code>account</code>: <code>display_name</code>, <code>username</code>, <code>url</code> and <code>avatar</code>.</li>
+<li><code>account</code>: <code>display_name</code>, <code>username</code>, <code>url</code> and <code>avatar</code> (default the favicon).</li>
+<li><code>in_reply_to_account</code>, which isn't part of a Mastodon status: an account like <code>account</code>, which the server turns into <code>in_reply_to_account_id</code>,
+the base62 of its JSON. <code>${ACCOUNTS_PREFIX}{id}</code> then serves the account. With <code>in_reply_to_id</code> or not.</li>
 <li><code>media_attachments</code>: <code>url</code>, <code>type</code> (<code>image</code> or <code>video</code>; if missing, video when the URL ends in .mp4, .webm or .mov),
 <code>preview_url</code> for the cover of videos, <code>description</code>, and <code>meta.original</code> with <code>width</code> and <code>height</code>.</li>
 <li><code>poll.options</code>, each with its <code>title</code>.</li>
@@ -831,10 +884,10 @@ and when <code>in_reply_to_account_id</code> isn't null (<code>in_reply_to_id</c
 </ul>
 <h3>Not verified yet</h3>
 <ul>
-<li>Which of the account's empty <code>display_name</code>, <code>username</code> and <code>avatar</code> prevents the embed.</li>
-<li>Whether a video's <code>preview_url</code> can be empty or the video's own URL.</li>
-<li>Whether Discord fetches <code>${ACCOUNTS_PREFIX}{in_reply_to_account_id}</code>, which this server now answers with an account named after the id, and shows it.</li>
-<li>Whether <code>theme-color</code> changes the color bar.</li>
+<li>Where the reply's link goes, the account's <code>url</code> or the replied status's, whether Discord fetches <code>${API_PREFIX}{in_reply_to_id}</code>,
+and whether the reply shows without <code>in_reply_to_id</code>.</li>
+<li>Whether an avatar or a video cover that doesn't load still makes an embed.</li>
+<li>Where exactly Discord cuts the text, and whether in characters or in bytes.</li>
 </ul>
 <p>If Discord shows "Mastodon status not fetched", it used the page's Open Graph tags: it didn't fetch the status, or couldn't use it.
 If the id in the API URL isn't a valid status, the API returns a status that describes the error.
