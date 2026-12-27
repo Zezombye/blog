@@ -4,15 +4,14 @@ import type { Config } from "@netlify/edge-functions";
 // - JSON, starting with "{": served as a component embed (https://docs.discord.com/developers/link-previews/component-embeds),
 //   along with Open Graph fallback tags taken from its content, which Discord shows when it can't use the component embed.
 // - HTML, starting with "<": <meta .../> tags, served as is in the <head>.
-// - "$" followed by a Mastodon status, compressed: served as a Mastodon embed (see MASTODON_DOCUMENTATION). The page's activity+json
-//   link is /users/a/statuses/1?{compressed status}, but Discord drops the query string and fetches /api/v1/statuses/1, so the status
-//   doesn't arrive yet.
+// - "$" followed by a Mastodon status, compressed and encoded in base62: served as a Mastodon embed (see MASTODON_DOCUMENTATION).
+//   The page's activity+json link is /users/a/statuses/{base62}, from which Discord fetches /api/v1/statuses/{base62}.
 // - Anything else: the JSON or HTML, compressed (see DICTIONARY) and encoded in base64url.
 // If the embed is invalid, the page has Open Graph tags describing the error, so that Discord shows it too. The page of a Mastodon
-// embed has such tags too, which Discord shows if it didn't fetch the status. If the status in the API URL is invalid, the API
-// returns a status describing the error.
+// embed has such tags too, which Discord shows if it didn't fetch the status. If the id in the API URL isn't a valid status, the API
+// returns a status describing the error, with the id and query string that it received.
 // https://zez.dev/discord is a page that makes these URLs, compressed when the readable URL would be too long.
-// https://zez.dev/discord-mastodon/{anything} tests which activity links Discord accepts: the API answers it with what Discord requested.
+// https://zez.dev/discord-mastodon/{anything} tests which activity links Discord accepts: their API URL shows what Discord requested.
 // Every user agent gets the same page, and its body shows what was put in the <head>, so it can be debugged from a browser.
 // In the URL, "#" must be written %23 (the browser doesn't send what follows it) and "\" must be written %5C (browsers turn it into "/").
 
@@ -29,9 +28,12 @@ const ACTIVITY_PREFIX = "/users/a/statuses/";
 const API_PREFIX = "/api/v1/statuses/";
 const MASTODON_MARKER = "$";
 const MASTODON_TEST_PREFIX = "/discord-mastodon/";
+// Discord ignores an activity link whose id has any ASCII character but letters and digits (verified), so the compressed status is
+// written in base62: the bytes, after a 0x01 byte that keeps their leading zeros, as one big number. It is 0.8% longer than base64url.
+const BASE62_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
 // Compressed embeds: in the embed text, each dictionary entry is replaced by one byte, then the bytes are compressed with deflate
-// (raw, without zlib or gzip header) and encoded in base64url without padding. The dictionary helps most with what deflate can't
+// (raw, without zlib or gzip header) and encoded in base64url without padding (base62 for Mastodon statuses). The dictionary helps most with what deflate can't
 // shorten: the first occurrence of each string.
 // Printable ASCII stays as is, and the 160 other bytes but 0x00 (0x01-0x1F, 0x7F and 0x80-0xFF) stand for the entries. UTF-8 uses
 // 0x80-0xFF for every character that isn't ASCII, so these characters, and the control characters, are written as the 0x00 escape
@@ -93,6 +95,7 @@ const URL_MAKER_SCRIPT = `
 const DICTIONARY = ${JSON.stringify(DICTIONARY).replaceAll("<", "\\u003c")};
 const TOKEN_BYTES = ${JSON.stringify(TOKEN_BYTES)};
 const ESCAPE_BYTE = ${ESCAPE_BYTE};
+const BASE62_ALPHABET = "${BASE62_ALPHABET}";
 const input = document.getElementById("embed");
 const mastodon = document.getElementById("mastodon");
 const error = document.getElementById("error");
@@ -103,7 +106,7 @@ const copy = document.getElementById("copy");
 // http rather than https, one character shorter
 const urlPrefix = "http://" + location.host + "/d/";
 // What the server puts before the compressed status in the activity link of a Mastodon embed
-const activityPrefix = "https://" + location.host + "${ACTIVITY_PREFIX}1?";
+const activityPrefix = "https://" + location.host + "${ACTIVITY_PREFIX}";
 let url = "";
 let latestUpdate = 0;
 
@@ -138,8 +141,22 @@ function tokenize(text) {
 
 async function compress(text) {
     const stream = new Blob([tokenize(text)]).stream().pipeThrough(new CompressionStream("deflate-raw"));
-    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+function base64url(bytes) {
     return btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join("")).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+}
+
+// The bytes, after a 0x01 byte that keeps their leading zeros, as one big number
+function base62(bytes) {
+    let number = BigInt("0x01" + Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join(""));
+    const digits = [];
+    while (number > 0n) {
+        digits.push(BASE62_ALPHABET[Number(number % 62n)]);
+        number /= 62n;
+    }
+    return digits.reverse().join("");
 }
 
 // Like encodeURIComponent, but keeps as is what works as is in a path: the characters that JSON is mostly made of, "+=", and
@@ -177,7 +194,7 @@ function describeLengths(url, requested) {
     return url.length + " characters to copy (" + ${MAX_MESSAGE_LENGTH} + " max without Nitro), " + requested + " once percent-encoded (" + ${MAX_URL_LENGTH} + " max)";
 }
 
-// A Mastodon status is always compressed: base64url is never percent-encoded, and has no "/", which makes Discord ignore the activity link
+// A Mastodon status is always compressed, in base62: Discord takes nothing but letters and digits in the id of the activity link
 async function makeMastodonUrl(text) {
     let status;
     try {
@@ -191,10 +208,9 @@ async function makeMastodonUrl(text) {
     if (!status.startsWith("{")) {
         return { error: "The Mastodon status must be a JSON object: {...}." };
     }
-    const data = await compress(status);
+    const data = base62(await compress(status));
     const url = urlPrefix + "${MASTODON_MARKER}" + data;
     const requested = requestedLength(url);
-    // base64url is never percent-encoded
     const activityLength = activityPrefix.length + data.length;
     const lengths = describeLengths(url, requested) + ", activity link " + activityLength + " characters (" + ${MAX_URL_LENGTH} + " max)";
     if (requested > ${MAX_URL_LENGTH} || activityLength > ${MAX_URL_LENGTH}) {
@@ -240,7 +256,7 @@ async function makeUrl(text) {
     let requested = requestedLength(url);
     if (requested > ${MAX_URL_LENGTH} || url.length > ${MAX_MESSAGE_LENGTH}) {
         const readable = describeLengths(url, requested);
-        url = urlPrefix + await compress(embed);
+        url = urlPrefix + base64url(await compress(embed));
         requested = requestedLength(url);
         if (requested > ${MAX_URL_LENGTH}) {
             return { error: "Too long, even compressed: the URL would be " + readable + ", or " + describeLengths(url, requested) + " compressed." };
@@ -328,15 +344,15 @@ export default async (request: Request) => {
 
         if (embed.startsWith(MASTODON_MARKER)) {
             const data = embed.slice(MASTODON_MARKER.length);
-            const status = parseMastodonStatus(await decompressNamed(data, `The Mastodon status after "${MASTODON_MARKER}"`));
+            const status = parseMastodonStatus(await decompressNamed(data, decodeBase62, `The Mastodon status after "${MASTODON_MARKER}"`));
             received = JSON.stringify(status);
-            const activityUrl = `https://${url.host}${ACTIVITY_PREFIX}1?${data}`;
+            const activityUrl = `https://${url.host}${ACTIVITY_PREFIX}${data}`;
             if (activityUrl.length > MAX_URL_LENGTH) {
                 warnings.push(`The activity link is ${activityUrl.length} characters long, over ${MAX_URL_LENGTH}, the longest that worked in testing.`);
             }
             const intro = [
                 `<h1>Discord embed: Mastodon status</h1>`,
-                `<p>Discord should fetch the status from <a href="${escapeHtml(`${API_PREFIX}1?${data}`)}">${escapeHtml(API_PREFIX)}1?…</a>, the API URL of the activity link.</p>`,
+                `<p>Discord should fetch the status from <a href="${escapeHtml(`${API_PREFIX}${data}`)}">${escapeHtml(API_PREFIX)}…</a>, the API URL of the activity link.</p>`,
                 warningsHtml(warnings),
             ].join("\n");
             return mastodonPageResponse(headers, "Discord embed tester", activityUrl, intro, `<h2>Mastodon status</h2>\n<pre>${escapeHtml(JSON.stringify(status, null, 4))}</pre>`);
@@ -345,7 +361,7 @@ export default async (request: Request) => {
         let source = "";
         if (!embed.startsWith("{") && !embed.startsWith("<")) {
             try {
-                embed = await decompress(embed);
+                embed = await decompress(decodeBase64url(embed));
             } catch (e) {
                 if (!(e instanceof EmbedError)) {
                     throw e;
@@ -423,13 +439,32 @@ function decodePercentEscapes(text: string): string {
     }
 }
 
-// Reverses the compression of the /discord page: base64url, then deflate, then the dictionary
-async function decompress(data: string): Promise<string> {
+function decodeBase64url(data: string): Uint8Array<ArrayBuffer> {
     // atob would also take "+", "/" and "=", and throws on a length 1 more than a multiple of 4
     if (!/^[A-Za-z0-9_-]+$/.test(data) || data.length % 4 === 1) {
         throw new EmbedError("the compressed data isn't valid base64url.");
     }
-    const compressed = Uint8Array.from(atob(data.replaceAll("-", "+").replaceAll("_", "/")), char => char.charCodeAt(0));
+    return Uint8Array.from(atob(data.replaceAll("-", "+").replaceAll("_", "/")), char => char.charCodeAt(0));
+}
+
+// See BASE62_ALPHABET. Decoding 2,000 characters takes 3 ms.
+function decodeBase62(data: string): Uint8Array<ArrayBuffer> {
+    if (!/^[0-9A-Za-z]+$/.test(data)) {
+        throw new EmbedError("the compressed data isn't valid base62: it has characters other than letters and digits.");
+    }
+    let number = 0n;
+    for (const char of data) {
+        number = number * 62n + BigInt(BASE62_ALPHABET.indexOf(char));
+    }
+    const hex = number.toString(16);
+    if (hex.length % 2 !== 1 || hex[0] !== "1") {
+        throw new EmbedError("the compressed data isn't valid base62: its bytes don't start with 0x01.");
+    }
+    return Uint8Array.from(hex.slice(1).match(/../g) ?? [], pair => parseInt(pair, 16));
+}
+
+// Reverses the compression of the /discord page, once decoded from base64url or base62: deflate, then the dictionary
+async function decompress(compressed: Uint8Array<ArrayBuffer>): Promise<string> {
     let tokens: Uint8Array;
     try {
         tokens = new Uint8Array(await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
@@ -466,9 +501,9 @@ async function decompress(data: string): Promise<string> {
 }
 
 // Decompresses, saying what was being decompressed if it fails
-async function decompressNamed(data: string, what: string): Promise<string> {
+async function decompressNamed(data: string, decode: (data: string) => Uint8Array<ArrayBuffer>, what: string): Promise<string> {
     try {
-        return await decompress(data);
+        return await decompress(decode(data));
     } catch (e) {
         if (!(e instanceof EmbedError)) {
             throw e;
@@ -502,18 +537,13 @@ async function mastodonResponse(request: Request, url: URL): Promise<Response> {
         return Response.redirect(`${url.origin}${API_PREFIX}${request.url.slice(url.origin.length + ACTIVITY_PREFIX.length)}`, 302);
     }
     const headers = { "cache-control": "no-store" };
-    // Only /d/$ pages make API URLs of this shape: any other comes from a /discord-mastodon/ test, or from a /d/$ page whose activity link lost its query string
-    if (url.pathname !== `${API_PREFIX}1` || url.search === "") {
-        return Response.json(mastodonRequestStatus(url), { headers });
-    }
     try {
-        const data = decodePercentEscapes(url.search.slice(1));
-        return Response.json(parseMastodonStatus(await decompressNamed(data, `The status after "?"`)), { headers });
+        return Response.json(parseMastodonStatus(await decompressNamed(url.pathname.slice(API_PREFIX.length), decodeBase62, "The id")), { headers });
     } catch (e) {
         if (!(e instanceof EmbedError)) {
             throw e;
         }
-        return Response.json(mastodonErrorStatus(e.message, request.url), { headers });
+        return Response.json(mastodonErrorStatus(e.message, url), { headers });
     }
 }
 
@@ -597,25 +627,20 @@ function testerStatus(acct: string, content: string) {
     };
 }
 
-function mastodonErrorStatus(message: string, requestUrl: string) {
-    return testerStatus("error", `<b>Invalid Mastodon status</b><br><br>${escapeHtml(message)}<br><br>Requested URL: ${escapeHtml(requestUrl)}`);
-}
-
-// What Discord requested, percent-encoded as the URL parser of the edge function gives it, cut in the middle when long
-function mastodonRequestStatus(url: URL) {
+// Followed by what Discord requested, which shows what it passed on from the activity link of a /discord-mastodon/ test: percent-encoded
+// as the URL parser of the edge function gives it, cut in the middle when long
+function mastodonErrorStatus(message: string, url: URL) {
     const shown = (text: string) => escapeHtml(text.length > 300 ? `${text.slice(0, 150)}…${text.slice(-150)}` : text);
     const id = url.pathname.slice(API_PREFIX.length);
     const query = url.search.slice(1);
-    const lines = [
-        `<b>Request received</b>`,
+    return testerStatus("error", [
+        `<b>Invalid Mastodon status</b>`,
+        "",
+        escapeHtml(message),
         "",
         `Id after ${escapeHtml(API_PREFIX)}: ${id.length} characters: <code>${shown(id)}</code>`,
         query === "" ? "No query string" : `Query string: ${query.length} characters: <code>${shown(query)}</code>`,
-    ];
-    if (id === "1" && query === "") {
-        lines.push("", `If this comes from a /d/${MASTODON_MARKER}… page, Discord dropped the compressed status that its activity link has after "?".`);
-    }
-    return testerStatus("test", lines.join("<br>"));
+    ].join("<br>"));
 }
 
 const MASTODON_DOCUMENTATION = `<h2 id="mastodon-embeds">Mastodon embeds</h2>
@@ -623,16 +648,17 @@ const MASTODON_DOCUMENTATION = `<h2 id="mastodon-embeds">Mastodon embeds</h2>
 Discord fetches the status from the Mastodon API of that host, <code>https://{host}${API_PREFIX}{id}</code>, and makes the embed from its JSON
 instead of the page's Open Graph tags. This is how fixupx.com makes its embeds.</p>
 <ul>
-<li>Discord only checks the shape of the link: <code>{id}</code> can't contain "/" (Discord then shows the Open Graph tags), but letters and digits work.
-Discord drops the query string: from <code>${ACTIVITY_PREFIX}1?abc</code>, it fetches <code>${API_PREFIX}1</code>.</li>
+<li>Discord only checks the shape of the link: <code>{id}</code> can only have letters and digits. With any other ASCII character, Discord shows the Open Graph tags.</li>
+<li>Discord drops the query string: from <code>${ACTIVITY_PREFIX}1?abc</code>, it fetches <code>${API_PREFIX}1</code>.</li>
 <li>Links of 2,000 characters work (tested with a 2,000-digit id).</li>
-<li>With the Mastodon box checked, this page makes <code>/d/${MASTODON_MARKER}…</code> URLs, whose activity link is <code>${ACTIVITY_PREFIX}1?{compressed status}</code>.
-As Discord drops the query string, the status doesn't arrive yet: the embed shows what the API received instead.</li>
+<li>With the Mastodon box checked, this page makes <code>/d/${MASTODON_MARKER}{compressed status}</code> URLs, whose activity link is <code>${ACTIVITY_PREFIX}{compressed status}</code>.
+The status is compressed like other embeds, then written in base62 (letters and digits): the bytes, after a 0x01 byte that keeps their leading zeros, as one big number.
+This is 0.8% longer than base64url: 1,265 characters instead of 1,255 for the example.</li>
 </ul>
 <h3>Testing activity links</h3>
 <p><code>https://zez.dev${MASTODON_TEST_PREFIX}{anything}</code> is a page whose activity link is <code>https://zez.dev${ACTIVITY_PREFIX}{anything}</code>,
 with everything after <code>${MASTODON_TEST_PREFIX}</code> as the browser sent it, percent-encoded or not, query string included.
-The API answers every URL but <code>${API_PREFIX}1?{compressed status}</code> with a status that shows what Discord requested: the id after
+When the id isn't a compressed status, the API answers with a status that says why, followed by what Discord requested: the id after
 <code>${API_PREFIX}</code> and the query string, with their lengths. The footer shows the page's <code>og:site_name</code>, "Mastodon test: id of N characters",
 the length of what the page put after <code>${ACTIVITY_PREFIX}</code>. If Discord shows "Mastodon status not fetched", it didn't accept the activity link.</p>
 <h3>What Discord shows</h3>
@@ -648,12 +674,11 @@ Discord showed the error status of this tester, whose acct is "error", as "Disco
 <h3>Not verified yet</h3>
 <ul>
 <li>Which fields are required: the example has every field that fixupx.com sends.</li>
-<li>Which characters <code>{id}</code> can have besides letters and digits.</li>
 <li>Whether the footer icon comes from <code>account.avatar</code> or from the page's <code>apple-touch-icon</code>, and the color bar without <code>theme-color</code>:
 the pages of this tester have neither.</li>
 </ul>
 <p>If Discord shows "Mastodon status not fetched", it used the page's Open Graph tags: it didn't fetch the status, or couldn't use it.
-If the status in the API URL is invalid, the API returns a status that describes the error.
+If the id in the API URL isn't a valid status, the API returns a status that describes the error.
 Every request to the activity link and the API is logged in the Netlify function logs, which shows whether Discord fetched the activity link itself.</p>
 <h3>Example</h3>
 <p><button id="use-mastodon-example" type="button">Use this example</button></p>
