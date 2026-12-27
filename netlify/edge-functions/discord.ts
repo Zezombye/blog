@@ -296,11 +296,13 @@ async function update() {
 input.addEventListener("input", update);
 mastodon.addEventListener("change", update);
 copy.addEventListener("click", () => navigator.clipboard.writeText(url).then(() => { copy.textContent = "Copied"; }));
-document.getElementById("use-mastodon-example").addEventListener("click", () => {
-    input.value = document.getElementById("mastodon-example").textContent;
-    mastodon.checked = true;
-    update();
-});
+for (const name of ["mastodon-example", "mastodon-fields-example"]) {
+    document.getElementById("use-" + name).addEventListener("click", () => {
+        input.value = document.getElementById(name).textContent;
+        mastodon.checked = true;
+        update();
+    });
+}
 update();
 `;
 
@@ -537,8 +539,13 @@ async function mastodonResponse(request: Request, url: URL): Promise<Response> {
         return Response.redirect(`${url.origin}${API_PREFIX}${request.url.slice(url.origin.length + ACTIVITY_PREFIX.length)}`, 302);
     }
     const headers = { "cache-control": "no-store" };
+    const id = url.pathname.slice(API_PREFIX.length);
+    const named = NAMED_STATUSES.get(id);
+    if (named !== undefined) {
+        return Response.json(named, { headers });
+    }
     try {
-        return Response.json(parseMastodonStatus(await decompressNamed(url.pathname.slice(API_PREFIX.length), decodeBase62, "The id")), { headers });
+        return Response.json(parseMastodonStatus(await decompressNamed(id, decodeBase62, "The id")), { headers });
     } catch (e) {
         if (!(e instanceof EmbedError)) {
             throw e;
@@ -611,6 +618,166 @@ const MASTODON_EXAMPLE = {
     poll: null,
 };
 
+// Every field of a Mastodon status, each with its own value, to see which ones Discord uses: each text is the name of its field followed
+// by a Discord custom emoji (one of FxEmbed's, with a one-letter name), and each image is a different picture of zez.dev. The account's
+// avatars are the favicon turned by 180° and 270°, and the page's icon and apple-touch-icon are the favicon turned by 0° and 90° (see
+// mastodonPageResponse). The text also has Mastodon custom emoji: :s: from the status's emojis and :m: from the account's.
+// The links point to this tester, with the name of their field after "#". reblog stays null: Mastodon apps would show the reblogged status instead.
+const DISCORD_EMOJI = "<:d:1554338262116737044>";
+const PUBLIC_FILES = "https://zez.dev";
+const MASTODON_FIELDS_EXAMPLE = {
+    id: "100000000000000001",
+    url: "https://zez.dev/discord#url",
+    uri: "https://zez.dev/discord#uri",
+    created_at: "2026-01-01T01:01:01.000Z",
+    edited_at: "2026-02-02T02:02:02.000Z",
+    reblog: null,
+    in_reply_to_id: "100000000000000002",
+    in_reply_to_account_id: "100000000000000003",
+    language: "fr",
+    content: `<p>content, escaped ${escapeHtml(DISCORD_EMOJI)} raw ${DISCORD_EMOJI} Mastodon :s: :m: `
+        + `<a href="https://zez.dev/discord#content-mention" class="u-url mention">@<span>mention</span></a> `
+        + `<a href="https://zez.dev/discord#content-tag" class="mention hashtag" rel="tag">#<span>tag</span></a></p><p>content, paragraph 2</p>`,
+    text: `text ${DISCORD_EMOJI}`,
+    spoiler_text: `spoiler_text ${DISCORD_EMOJI}`,
+    sensitive: true,
+    visibility: "public",
+    replies_count: 11,
+    reblogs_count: 22,
+    favourites_count: 33,
+    quotes_count: 44,
+    application: { name: `application.name ${DISCORD_EMOJI}`, website: "https://zez.dev/discord#application.website" },
+    media_attachments: [{
+        id: "100000000000000004",
+        type: "image",
+        url: `${PUBLIC_FILES}/bestmove-hero.png`,
+        preview_url: `${PUBLIC_FILES}/workshopshenanigans-hero.png`,
+        remote_url: `${PUBLIC_FILES}/overpy-hero.jpg`,
+        preview_remote_url: `${PUBLIC_FILES}/wallpaper.jpg`,
+        text_url: "https://zez.dev/discord#media_attachments.0.text_url",
+        description: `media_attachments.0.description ${DISCORD_EMOJI}`,
+        blurhash: "LEHV6nWB2yk8pyo0adR*.7kCMdnj",
+        meta: {
+            original: { width: 848, height: 477, size: "848x477", aspect: 848 / 477 },
+            small: { width: 400, height: 225, size: "400x225", aspect: 400 / 225 },
+            focus: { x: -0.5, y: 0.5 },
+        },
+    }, {
+        id: "100000000000000005",
+        type: "video",
+        url: "https://api.fxtwitter.com/2/go?url=https%3A%2F%2Fvideo.twimg.com%2Famplify_video%2F2136536234587774976%2Fvid%2Favc1%2F2076x1804%2FGv1rT-waNs0JmMOM.mp4%3Ftag%3D29",
+        preview_url: `${PUBLIC_FILES}/purpose-hero.jpeg`,
+        remote_url: "https://video.twimg.com/amplify_video/2136536234587774976/vid/avc1/2076x1804/Gv1rT-waNs0JmMOM.mp4?tag=29",
+        preview_remote_url: `${PUBLIC_FILES}/favicon_135.png`,
+        text_url: "https://zez.dev/discord#media_attachments.1.text_url",
+        description: `media_attachments.1.description ${DISCORD_EMOJI}`,
+        blurhash: "L6PZfSi_.AyE_3t7t7R**0o#DgR4",
+        meta: {
+            original: { width: 1038, height: 902, size: "1038x902", aspect: 1038 / 902, frame_rate: "30/1", duration: 12.5, bitrate: 2000000 },
+            small: { width: 400, height: 348, size: "400x348", aspect: 400 / 348 },
+        },
+    }],
+    account: {
+        id: "100000000000000006",
+        username: `account.username ${DISCORD_EMOJI}`,
+        acct: `account.acct ${DISCORD_EMOJI}`,
+        display_name: `account.display_name ${DISCORD_EMOJI} :m:`,
+        note: `<p>account.note ${escapeHtml(DISCORD_EMOJI)}</p>`,
+        url: "https://zez.dev/discord#account.url",
+        uri: "https://zez.dev/discord#account.uri",
+        created_at: "2026-03-03T03:03:03.000Z",
+        last_status_at: "2026-04-04",
+        locked: true,
+        bot: true,
+        discoverable: true,
+        indexable: true,
+        group: false,
+        avatar: `${PUBLIC_FILES}/favicon_180.png`,
+        avatar_static: `${PUBLIC_FILES}/favicon_270.png`,
+        header: `${PUBLIC_FILES}/relationships-hero.jpg`,
+        header_static: `${PUBLIC_FILES}/chessboard_blue.jpg`,
+        followers_count: 1001,
+        following_count: 1002,
+        statuses_count: 1003,
+        hide_collections: false,
+        noindex: false,
+        emojis: [{ shortcode: "m", url: `${PUBLIC_FILES}/youtube.png`, static_url: `${PUBLIC_FILES}/pfp_64x64.png`, visible_in_picker: true }],
+        roles: [{ id: "1", name: `account.roles.0.name ${DISCORD_EMOJI}`, color: "#ff0000" }],
+        fields: [{ name: `account.fields.0.name ${DISCORD_EMOJI}`, value: `account.fields.0.value ${DISCORD_EMOJI}`, verified_at: "2026-05-05T05:05:05.000Z" }],
+    },
+    mentions: [{ id: "100000000000000007", username: `mentions.0.username ${DISCORD_EMOJI}`, acct: `mentions.0.acct ${DISCORD_EMOJI}`, url: "https://zez.dev/discord#mentions.0.url" }],
+    tags: [{ name: `tags.0.name ${DISCORD_EMOJI}`, url: "https://zez.dev/discord#tags.0.url" }],
+    emojis: [{ shortcode: "s", url: `${PUBLIC_FILES}/exit-2.png`, static_url: `${PUBLIC_FILES}/favicon_45.png`, visible_in_picker: true }],
+    card: {
+        url: "https://zez.dev/discord#card.url",
+        title: `card.title ${DISCORD_EMOJI}`,
+        description: `card.description ${DISCORD_EMOJI}`,
+        type: "link",
+        author_name: `card.author_name ${DISCORD_EMOJI}`,
+        author_url: "https://zez.dev/discord#card.author_url",
+        provider_name: `card.provider_name ${DISCORD_EMOJI}`,
+        provider_url: "https://zez.dev/discord#card.provider_url",
+        html: "",
+        width: 200,
+        height: 200,
+        image: `${PUBLIC_FILES}/pfp_200x200.png`,
+        embed_url: "",
+        blurhash: null,
+    },
+    poll: {
+        id: "100000000000000008",
+        expires_at: "2027-06-06T06:06:06.000Z",
+        expired: false,
+        multiple: true,
+        votes_count: 55,
+        voters_count: 66,
+        options: [{ title: `poll.options.0.title ${DISCORD_EMOJI}`, votes_count: 7 }, { title: `poll.options.1.title ${DISCORD_EMOJI}`, votes_count: 8 }],
+        emojis: [],
+        voted: false,
+        own_votes: [],
+    },
+    // Quote posts, since Mastodon 4.4
+    quote: {
+        state: "accepted",
+        quoted_status: {
+            id: "100000000000000009",
+            url: "https://zez.dev/discord#quote.quoted_status.url",
+            uri: "https://zez.dev/discord#quote.quoted_status.uri",
+            created_at: "2026-07-07T07:07:07.000Z",
+            content: `<p>quote.quoted_status.content ${escapeHtml(DISCORD_EMOJI)}</p>`,
+            spoiler_text: `quote.quoted_status.spoiler_text ${DISCORD_EMOJI}`,
+            sensitive: false,
+            visibility: "public",
+            language: "en",
+            media_attachments: [{
+                id: "100000000000000010",
+                type: "image",
+                url: `${PUBLIC_FILES}/exe-2.png`,
+                preview_url: `${PUBLIC_FILES}/favicon_22.5.png`,
+                description: `quote.quoted_status.media_attachments.0.description ${DISCORD_EMOJI}`,
+                meta: { original: { width: 1000, height: 1000, size: "1000x1000", aspect: 1 } },
+            }],
+            account: {
+                id: "100000000000000011",
+                username: `quote.quoted_status.account.username ${DISCORD_EMOJI}`,
+                acct: `quote.quoted_status.account.acct ${DISCORD_EMOJI}`,
+                display_name: `quote.quoted_status.account.display_name ${DISCORD_EMOJI}`,
+                url: "https://zez.dev/discord#quote.quoted_status.account.url",
+                avatar: `${PUBLIC_FILES}/favicon_225.png`,
+                avatar_static: `${PUBLIC_FILES}/favicon_315.png`,
+            },
+            mentions: [],
+            tags: [],
+            emojis: [],
+            card: null,
+            poll: null,
+        },
+    },
+};
+
+// Statuses that the API also serves by name, without the length limit of URLs: https://zez.dev/discord-mastodon/{name} shows them
+const NAMED_STATUSES = new Map<string, Record<string, unknown>>([["example", MASTODON_EXAMPLE], ["fields", MASTODON_FIELDS_EXAMPLE]]);
+
 // A status from this tester, with the same fields as the example, which Discord is known to accept
 function testerStatus(acct: string, content: string) {
     const testerUrl = "https://zez.dev/discord";
@@ -659,7 +826,7 @@ This is 0.8% longer than base64url: 1,265 characters instead of 1,255 for the ex
 <p><code>https://zez.dev${MASTODON_TEST_PREFIX}{anything}</code> is a page whose activity link is <code>https://zez.dev${ACTIVITY_PREFIX}{anything}</code>,
 with everything after <code>${MASTODON_TEST_PREFIX}</code> as the browser sent it, percent-encoded or not, query string included.
 When the id isn't a compressed status, the API answers with a status that says why, followed by what Discord requested: the id after
-<code>${API_PREFIX}</code> and the query string, with their lengths. The footer shows the page's <code>og:site_name</code>, "Mastodon test: id of N characters",
+<code>${API_PREFIX}</code> and the query string, with their lengths. The ids <code>example</code> and <code>fields</code> serve the examples below. The footer shows the page's <code>og:site_name</code>, "Mastodon test: id of N characters",
 the length of what the page put after <code>${ACTIVITY_PREFIX}</code>. If Discord shows "Mastodon status not fetched", it didn't accept the activity link.</p>
 <h3>What Discord shows</h3>
 <ul>
@@ -674,15 +841,25 @@ Discord showed the error status of this tester, whose acct is "error", as "Disco
 <h3>Not verified yet</h3>
 <ul>
 <li>Which fields are required: the example has every field that fixupx.com sends.</li>
-<li>Whether the footer icon comes from <code>account.avatar</code> or from the page's <code>apple-touch-icon</code>, and the color bar without <code>theme-color</code>:
-the pages of this tester have neither.</li>
+<li>Where the footer icon comes from: the pages of this tester have the favicon as their icon and, turned by 90°, as their <code>apple-touch-icon</code>
+(the first test had the avatar as <code>apple-touch-icon</code> and a footer icon, and the error status of this tester showed none when the page had neither).</li>
+<li>The color bar without <code>theme-color</code>, which the pages of this tester don't have.</li>
 </ul>
 <p>If Discord shows "Mastodon status not fetched", it used the page's Open Graph tags: it didn't fetch the status, or couldn't use it.
 If the id in the API URL isn't a valid status, the API returns a status that describes the error.
 Every request to the activity link and the API is logged in the Netlify function logs, which shows whether Discord fetched the activity link itself.</p>
 <h3>Example</h3>
 <p><button id="use-mastodon-example" type="button">Use this example</button></p>
-<pre id="mastodon-example">${escapeHtml(JSON.stringify(MASTODON_EXAMPLE, null, 4))}</pre>`;
+<pre id="mastodon-example">${escapeHtml(JSON.stringify(MASTODON_EXAMPLE, null, 4))}</pre>
+<h3 id="mastodon-fields">Every field</h3>
+<p>Every field of a Mastodon status, each with its own value, to see which ones Discord uses. Each text is the name of its field, followed by a Discord custom emoji.
+Each image is a different picture: the account's <code>avatar</code> and <code>avatar_static</code> are the favicon turned by 180° and 270°,
+and the page has the favicon as its icon and, turned by 90°, as its <code>apple-touch-icon</code>. The links point to this page, with the name of their field after "#".</p>
+<p>It is too long for a URL, even compressed: to see it in Discord, send <a href="https://zez.dev${MASTODON_TEST_PREFIX}fields">https://zez.dev${MASTODON_TEST_PREFIX}fields</a>,
+whose API URL serves it by name (as <a href="https://zez.dev${MASTODON_TEST_PREFIX}example">${MASTODON_TEST_PREFIX}example</a> serves the example above).
+To make a URL of it, remove fields until it fits.</p>
+<p><button id="use-mastodon-fields-example" type="button">Use this example</button></p>
+<pre id="mastodon-fields-example">${escapeHtml(JSON.stringify(MASTODON_FIELDS_EXAMPLE, null, 4))}</pre>`;
 
 // The embed is reflected into the page: in a browser, nothing but the page's own script may run, and nothing may be loaded
 // except images. Discord ignores this header.
@@ -801,10 +978,13 @@ function pageResponse(headers: Record<string, string>, mode: string, headTags: s
 }
 
 // Its Open Graph tags describe an error, which Discord shows instead of the Mastodon embed if it didn't fetch the status, or couldn't
-// use it. The Mastodon embed shows og:site_name in its footer.
+// use it. The Mastodon embed shows og:site_name in its footer, here with a Discord custom emoji to see if it shows there too. The icon
+// and the apple-touch-icon are the favicon turned by 0° and 90°, to see which one is the footer's icon.
 function mastodonPageResponse(headers: Record<string, string>, siteName: string, activityUrl: string, intro: string, after: string): Response {
     const headTags = [
-        metaTag("og:site_name", siteName),
+        `<link rel="icon" href="${PUBLIC_FILES}/favicon.png">`,
+        `<link rel="apple-touch-icon" href="${PUBLIC_FILES}/favicon_90.png">`,
+        metaTag("og:site_name", `${siteName} ${DISCORD_EMOJI}`),
         metaTag("og:title", "Mastodon status not fetched"),
         metaTag("og:description", "Discord shows this page's own tags instead of the Mastodon embed: it didn't fetch the status from the activity link, or couldn't use it."),
         `<link rel="alternate" type="application/activity+json" href="${escapeHtml(activityUrl)}">`,
@@ -818,10 +998,12 @@ function mastodonPageResponse(headers: Record<string, string>, siteName: string,
 async function mastodonTestPageResponse(request: Request, url: URL): Promise<Response> {
     const id = request.url.slice(url.origin.length + MASTODON_TEST_PREFIX.length);
     const activityUrl = `https://${url.host}${ACTIVITY_PREFIX}${id}`;
+    const answer = NAMED_STATUSES.has(id)
+        ? `The API answers with the status named ${escapeHtml(id)}`
+        : "The API answers with a status that shows what Discord requested from it";
     const intro = [
         `<h1>Mastodon embed test</h1>`,
-        `<p>The activity link ends with an id of ${id.length} characters. The API answers with a status that shows what Discord requested from it
-(see <a href="https://zez.dev/discord#mastodon-embeds">Mastodon embeds</a>).</p>`,
+        `<p>The activity link ends with an id of ${id.length} characters. ${answer} (see <a href="https://zez.dev/discord#mastodon-embeds">Mastodon embeds</a>).</p>`,
     ].join("\n");
     return mastodonPageResponse(await responseHeaders(HASH_CHECK_SCRIPT), `Mastodon test: id of ${id.length} characters`, activityUrl, intro, "");
 }
