@@ -597,6 +597,7 @@ const STATUS_DEFAULTS = {
     uri: "https://zez.dev/discord",
     edited_at: null,
     reblog: null,
+    // Not needed for the "↩" line of in_reply_to_account_id
     in_reply_to_id: null,
     // Discord then fetches /api/v1/accounts/{in_reply_to_account_id}, and shows no embed if it can't. See in_reply_to_account.
     in_reply_to_account_id: null,
@@ -622,7 +623,7 @@ const ACCOUNT_DEFAULTS = {
     discoverable: true,
     indexable: false,
     group: false,
-    // Discord shows no embed when it is empty
+    // Discord shows no embed when it isn't a URL, and a broken image when it doesn't load
     avatar: "https://zez.dev/favicon.png",
     header: "",
     header_static: "",
@@ -756,16 +757,20 @@ function splitPageOptions(parsed: Record<string, unknown>): { input: Record<stri
 // What made Discord show no embed in testing
 function mastodonWarnings(status: Record<string, unknown>): string[] {
     const warnings: string[] = [];
-    if ((status.account as Record<string, unknown>).avatar === "") {
-        warnings.push("The account's avatar is empty: Discord then shows no embed.");
+    if (!isHttpUrl((status.account as Record<string, unknown>).avatar)) {
+        warnings.push("The account's avatar isn't an http(s) URL: Discord then shows no embed.");
     }
     for (const [index, media] of (status.media_attachments as Record<string, unknown>[]).entries()) {
-        if (media.type === "video" && (!media.preview_url || media.preview_url === media.url)) {
-            const preview = media.preview_url === media.url ? "the video's own URL" : media.preview_url === "" ? "empty" : "missing";
-            warnings.push(`media_attachments[${index}] is a video whose preview_url is ${preview}: Discord then shows no embed.`);
+        if (media.type === "video" && (!isHttpUrl(media.preview_url) || media.preview_url === media.url)) {
+            const preview = media.preview_url === media.url ? "the video's own URL" : "not an http(s) URL";
+            warnings.push(`media_attachments[${index}] is a video whose preview_url is ${preview}: Discord then shows no embed. It must be an image that loads.`);
         }
     }
     return warnings;
+}
+
+function isHttpUrl(value: unknown): boolean {
+    return typeof value === "string" && URL.canParse(value) && /^https?:$/.test(new URL(value).protocol);
 }
 
 function expectObject(value: unknown, what: string): Record<string, unknown> {
@@ -846,16 +851,20 @@ the length of what the page put after <code>${ACTIVITY_PREFIX}</code>. If Discor
 with <code>account.avatar</code> as a round icon (not <code>avatar_static</code>). With an empty <code>display_name</code>, only "@{username}@{host}";
 with an empty <code>username</code>, "(@@{host})".</li>
 <li>Reply: with <code>in_reply_to_account_id</code>, Discord fetches <code>${ACCOUNTS_PREFIX}{in_reply_to_account_id}</code> and shows "↩ {display_name}" of that account
-above the text, as a link (to <code>https://zez.dev/discord</code>, both the account's <code>url</code> and the <code>url</code> of the error status that <code>${API_PREFIX}{in_reply_to_id}</code> served).</li>
+above the text, in small text with a gray ↩ (or "↩ @{username}@{host}" with an empty <code>display_name</code>), linking to the account's <code>url</code>, without its avatar.
+<code>in_reply_to_id</code> isn't needed. fixupx.com doesn't use this: it starts <code>content</code> with
+<code>&lt;sub&gt;↩ &lt;a href="{profile URL}"&gt;{name} (@{handle})&lt;/a&gt;&lt;/sub&gt;&lt;br&gt;</code>, which looks the same, but with a ↩ in the color of the text.</li>
 <li>Title: <code>spoiler_text</code>, linking to the pasted URL. <code>sensitive</code> doesn't blur the media.</li>
-<li>Text: <code>content</code>, cut at about 965 characters (followed by "…", in the middle of a word), as HTML: <code>br</code>, <code>b</code>, <code>i</code>, <code>a</code>, <code>blockquote</code>, <code>code</code> and <code>pre</code> work,
+<li>Text: <code>content</code>, cut (followed by "…", in the middle of a word) after 1,000 UTF-8 bytes of its Markdown: letters, digits, spaces and commas count 1,
+"é" and "ß" 2, "あ" 3, and Markdown characters such as "." and "-" count 2, escaped with a backslash, as line breaks seem to. Formatting doesn't count:
+neither the <code>**</code> of bold nor the URLs of links, whose text isn't escaped. Also cut after 20 lines, and after about 200 emoji, without "…" (199 😀 showed). As HTML: <code>br</code>, <code>b</code>, <code>i</code>, <code>a</code>, <code>blockquote</code>, <code>code</code> and <code>pre</code> work,
 and so do the links of mentions and hashtags, without <code>mentions</code> and <code>tags</code>. fixupx.com puts U+FE00 after line breaks, to keep empty lines.
 After it, the <code>description</code> of the first image.</li>
 <li>Poll: the <code>title</code> of each of <code>poll.options</code>, as a list, without the counts.</li>
 <li>Quote (<code>quote.quoted_status</code>, as Mastodon 4.4 has them): its <code>account.display_name</code>, linking to its <code>url</code>, then its <code>spoiler_text</code> and its <code>content</code>.
 Not its media.</li>
-<li>Media: the <code>url</code> of images (not <code>preview_url</code> nor the remote URLs), and the <code>url</code> of videos, with <code>preview_url</code> as their cover.
-<code>meta</code> isn't needed. Several images show in a grid, like a Media Gallery (over 20 show), but only the first video. After an image, a video doesn't show;
+<li>Media: the <code>url</code> of images (not <code>preview_url</code> nor the remote URLs), and the <code>url</code> of videos, with <code>preview_url</code> as their cover:
+an image that must load, shown whole inside the player (like <code>object-fit: contain</code>), which keeps the video's aspect ratio. <code>meta</code> isn't needed. Several images show in a grid, like a Media Gallery (over 20 show), but only the first video. After an image, a video doesn't show;
 after a video, an image doesn't show either, but becomes the video's cover.</li>
 <li>Footer: the page's <code>og:site_name</code> (or the <code>provider_name</code> of its oEmbed, which fixupx.com has), with the page's <code>apple-touch-icon</code>
 as its icon (not its <code>rel="icon"</code>), and <code>created_at</code> as the time.</li>
@@ -865,8 +874,9 @@ the image descriptions nor the footer. Mastodon custom emoji (<code>:shortcode:<
 <li>Ignored: <code>url</code>, the counts, <code>edited_at</code>, <code>language</code>, <code>text</code>, <code>application</code>, <code>card</code>, <code>mentions</code>,
 <code>tags</code>, <code>emojis</code>, and the account's <code>note</code>, <code>bot</code>, <code>locked</code>, <code>roles</code>, <code>fields</code>, counts and header.</li>
 <li>No embed at all: when fields are missing (even with <code>id</code>, <code>created_at</code>, <code>content</code>, <code>media_attachments</code> and an account
-with 6 fields), when the account's <code>avatar</code> is empty, when a video's <code>preview_url</code> is null, empty or the video's own URL,
-and when <code>${ACCOUNTS_PREFIX}{in_reply_to_account_id}</code> doesn't answer with an account. The page warns of the first three.</li>
+with 6 fields), when the account's <code>avatar</code> isn't a URL (empty or "none"; a URL that gives 404 shows a broken image instead), when a video's
+<code>preview_url</code> isn't an image that loads (null, empty, a 404, or the video's own URL), and when <code>${ACCOUNTS_PREFIX}{in_reply_to_account_id}</code>
+doesn't answer with an account. The page warns of avatars and covers that aren't http(s) URLs, and of covers that are the video itself.</li>
 </ul>
 <h3>What the URL carries</h3>
 <p>Only what Discord shows: the server fills in every other field of a Mastodon status, which Discord needs, and keeps the fields of the URL as they are.</p>
@@ -874,7 +884,7 @@ and when <code>${ACCOUNTS_PREFIX}{in_reply_to_account_id}</code> doesn't answer 
 <li><code>content</code>, <code>spoiler_text</code>, and <code>created_at</code> (the time of the request if missing).</li>
 <li><code>account</code>: <code>display_name</code>, <code>username</code>, <code>url</code> and <code>avatar</code> (default the favicon).</li>
 <li><code>in_reply_to_account</code>, which isn't part of a Mastodon status: an account like <code>account</code>, which the server turns into <code>in_reply_to_account_id</code>,
-the base62 of its JSON. <code>${ACCOUNTS_PREFIX}{id}</code> then serves the account. With <code>in_reply_to_id</code> or not.</li>
+the base62 of its JSON. <code>${ACCOUNTS_PREFIX}{id}</code> then serves the account. Its <code>url</code> can be the replied post's, which the "↩" line then links to.</li>
 <li><code>media_attachments</code>: <code>url</code>, <code>type</code> (<code>image</code> or <code>video</code>; if missing, video when the URL ends in .mp4, .webm or .mov),
 <code>preview_url</code> for the cover of videos, <code>description</code>, and <code>meta.original</code> with <code>width</code> and <code>height</code>.</li>
 <li><code>poll.options</code>, each with its <code>title</code>.</li>
@@ -884,10 +894,8 @@ the base62 of its JSON. <code>${ACCOUNTS_PREFIX}{id}</code> then serves the acco
 </ul>
 <h3>Not verified yet</h3>
 <ul>
-<li>Where the reply's link goes, the account's <code>url</code> or the replied status's, whether Discord fetches <code>${API_PREFIX}{in_reply_to_id}</code>,
-and whether the reply shows without <code>in_reply_to_id</code>.</li>
-<li>Whether an avatar or a video cover that doesn't load still makes an embed.</li>
-<li>Where exactly Discord cuts the text, and whether in characters or in bytes.</li>
+<li>Which other punctuation counts 2, whether the limits of the text also apply to the quoted status's, and whether the "↩" line counts in the 20 lines.</li>
+<li>Whether the player takes its aspect ratio from <code>meta</code> or from the video.</li>
 </ul>
 <p>If Discord shows "Mastodon status not fetched", it used the page's Open Graph tags: it didn't fetch the status, or couldn't use it.
 If the id in the API URL isn't a valid status, the API returns a status that describes the error.
