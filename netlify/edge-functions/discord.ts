@@ -26,6 +26,7 @@ const VIDEO_EXTENSION = /\.(mp4|webm|mov)$/i;
 // Mastodon embeds: Discord takes the activity link's host and last path segment, without the query string, and fetches the status from the API
 const ACTIVITY_PREFIX = "/users/a/statuses/";
 const API_PREFIX = "/api/v1/statuses/";
+const ACCOUNTS_PREFIX = "/api/v1/accounts/";
 const MASTODON_MARKER = "$";
 const MASTODON_TEST_PREFIX = "/discord-mastodon/";
 // Discord ignores an activity link whose id has any ASCII character but letters and digits (verified), so the compressed status is
@@ -314,7 +315,7 @@ export default async (request: Request) => {
     if (url.hostname !== "zez.dev") {
         return;
     }
-    if (url.pathname.startsWith(ACTIVITY_PREFIX) || url.pathname.startsWith(API_PREFIX)) {
+    if (url.pathname.startsWith("/users/") || url.pathname.startsWith("/api/")) {
         return mastodonResponse(request, url);
     }
     if (url.pathname.startsWith(MASTODON_TEST_PREFIX)) {
@@ -344,12 +345,11 @@ export default async (request: Request) => {
 
         if (embed.startsWith(MASTODON_MARKER)) {
             const data = embed.slice(MASTODON_MARKER.length);
-            const input = parseMastodonStatus(await decompressNamed(data, decodeBase62, `The Mastodon status after "${MASTODON_MARKER}"`));
-            received = JSON.stringify(input);
+            const parsed = parseMastodonStatus(await decompressNamed(data, decodeBase62, `The Mastodon status after "${MASTODON_MARKER}"`));
+            received = JSON.stringify(parsed);
+            const { input, page } = splitPageOptions(parsed);
             const status = expandStatus(input);
-            if (status.in_reply_to_id !== null) {
-                warnings.push("in_reply_to_id isn't null: Discord then shows no Mastodon embed.");
-            }
+            warnings.push(...mastodonWarnings(status));
             const activityUrl = `https://${url.host}${ACTIVITY_PREFIX}${data}`;
             if (activityUrl.length > MAX_URL_LENGTH) {
                 warnings.push(`The activity link is ${activityUrl.length} characters long, over ${MAX_URL_LENGTH}, the longest that worked in testing.`);
@@ -360,7 +360,7 @@ export default async (request: Request) => {
                 warningsHtml(warnings),
             ].join("\n");
             const statusHtml = `<h2>Mastodon status, as the API serves it</h2>\n<p>With the fields that the URL doesn't carry filled in.</p>\n<pre>${escapeHtml(JSON.stringify(status, null, 4))}</pre>`;
-            return mastodonPageResponse(headers, "Discord embed tester", activityUrl, intro, statusHtml);
+            return mastodonPageResponse(headers, page, activityUrl, intro, statusHtml);
         }
 
         let source = "";
@@ -429,7 +429,8 @@ export default async (request: Request) => {
 };
 
 export const config: Config = {
-    path: ["/discord", "/d/*", "/discord-mastodon/*", "/users/a/statuses/*", "/api/v1/statuses/*"],
+    // All of /users/ and /api/, to log what else Discord requests for Mastodon embeds
+    path: ["/discord", "/d/*", "/discord-mastodon/*", "/users/*", "/api/*"],
 };
 
 // Browsers send a "%" that isn't followed by two hex digits as is, so only valid escapes are decoded.
@@ -533,8 +534,8 @@ function parseMastodonStatus(text: string): Record<string, unknown> {
     return status;
 }
 
-// The activity link and the API URL of Mastodon embeds. Every request is logged, which shows in the Netlify logs what Discord
-// requested even when it shows no Mastodon embed.
+// The activity link and the API URLs of Mastodon embeds, and every other path under /users/ and /api/. Every request is logged, which
+// shows in the Netlify logs what Discord requested, even when it shows no Mastodon embed.
 async function mastodonResponse(request: Request, url: URL): Promise<Response> {
     console.log(`Mastodon embed: ${request.method} ${request.url} (${request.headers.get("user-agent")})`);
     if (url.pathname.startsWith(ACTIVITY_PREFIX)) {
@@ -542,10 +543,18 @@ async function mastodonResponse(request: Request, url: URL): Promise<Response> {
         return Response.redirect(`${url.origin}${API_PREFIX}${request.url.slice(url.origin.length + ACTIVITY_PREFIX.length)}`, 302);
     }
     const headers = { "cache-control": "no-store" };
+    // To see whether Discord fetches the account of in_reply_to_account_id, and what it shows of it
+    if (/^\/api\/v1\/accounts\/[^/]+$/.test(url.pathname)) {
+        const id = url.pathname.slice(ACCOUNTS_PREFIX.length);
+        return Response.json(expandAccount({ id, display_name: `Account ${id.slice(0, 40)}`, username: "replied", avatar: "https://zez.dev/favicon_270.png" }), { headers });
+    }
+    if (!url.pathname.startsWith(API_PREFIX)) {
+        return Response.json({ error: "Record not found" }, { status: 404, headers });
+    }
     const id = url.pathname.slice(API_PREFIX.length);
     try {
         const named = NAMED_STATUSES.get(id);
-        const input = named ?? parseMastodonStatus(await decompressNamed(id, decodeBase62, "The id"));
+        const input = named ?? splitPageOptions(parseMastodonStatus(await decompressNamed(id, decodeBase62, "The id"))).input;
         return Response.json(expandStatus(input), { headers });
     } catch (e) {
         if (!(e instanceof EmbedError)) {
@@ -673,6 +682,44 @@ function expandMedia(media: Record<string, unknown>, index: number, what: string
     };
 }
 
+type PageOptions = { site_name: string, icon: string, theme_color: string | null };
+const PAGE_DEFAULTS: PageOptions = { site_name: "Discord embed tester", icon: "https://zez.dev/favicon.png", theme_color: null };
+
+// "page" isn't part of the status: it sets the tags of the /d/$ page, which Discord reads before fetching the status
+function splitPageOptions(parsed: Record<string, unknown>): { input: Record<string, unknown>, page: PageOptions } {
+    const { page: options, ...input } = parsed;
+    const page = { ...PAGE_DEFAULTS };
+    for (const [key, value] of Object.entries(expectObject(options ?? {}, "The page options"))) {
+        if (!Object.hasOwn(PAGE_DEFAULTS, key)) {
+            throw new EmbedError(`The page options can only have ${Object.keys(PAGE_DEFAULTS).join(", ")}, not ${key}.`);
+        }
+        if (typeof value !== "string") {
+            throw new EmbedError(`The page option ${key} must be a string.`);
+        }
+        page[key as keyof PageOptions] = value;
+    }
+    return { input, page };
+}
+
+// What made Discord show no embed in testing
+function mastodonWarnings(status: Record<string, unknown>): string[] {
+    const warnings: string[] = [];
+    const account = status.account as Record<string, unknown>;
+    const empty = ["display_name", "username", "avatar"].filter(key => account[key] === "");
+    if (empty.length > 0) {
+        warnings.push(`The account's ${empty.join(", ")} ${empty.length === 1 ? "is" : "are"} empty: Discord showed no embed for a status with only content.`);
+    }
+    for (const [index, media] of (status.media_attachments as Record<string, unknown>[]).entries()) {
+        if (media.type === "video" && !media.preview_url) {
+            warnings.push(`media_attachments[${index}] is a video without preview_url: Discord then shows no embed.`);
+        }
+    }
+    if (status.in_reply_to_account_id !== null) {
+        warnings.push(`in_reply_to_account_id isn't null: Discord showed no embed when this server didn't answer ${ACCOUNTS_PREFIX}{id}.`);
+    }
+    return warnings;
+}
+
 function expectObject(value: unknown, what: string): Record<string, unknown> {
     if (!isObject(value)) {
         throw new EmbedError(`${what} must be a JSON object: {...}.`);
@@ -748,24 +795,27 @@ the length of what the page put after <code>${ACTIVITY_PREFIX}</code>. If Discor
 <p>Tested with a status for each field, with the field's name as its value.</p>
 <ul>
 <li>Author: <code>account.display_name</code> and "(@<code>account.username</code>@{host})", cut at about 70 characters, linking to <code>account.url</code>,
-with <code>account.avatar</code> as a round icon.</li>
+with <code>account.avatar</code> as a round icon (not <code>avatar_static</code>).</li>
 <li>Title: <code>spoiler_text</code>, linking to the pasted URL. <code>sensitive</code> doesn't blur the media.</li>
 <li>Text: <code>content</code>, as HTML: <code>br</code>, <code>b</code>, <code>i</code>, <code>a</code>, <code>blockquote</code>, <code>code</code> and <code>pre</code> work,
 and so do the links of mentions and hashtags, without <code>mentions</code> and <code>tags</code>. fixupx.com puts U+FE00 after line breaks, to keep empty lines.
 After it, the <code>description</code> of the first image.</li>
 <li>Poll: the <code>title</code> of each of <code>poll.options</code>, as a list, without the counts.</li>
-<li>Quote (<code>quote.quoted_status</code>, as Mastodon 4.4 has them): its <code>account.display_name</code>, linking to its <code>url</code>, then its <code>spoiler_text</code> and its <code>content</code>.</li>
+<li>Quote (<code>quote.quoted_status</code>, as Mastodon 4.4 has them): its <code>account.display_name</code>, linking to its <code>url</code>, then its <code>spoiler_text</code> and its <code>content</code>.
+Not its media.</li>
 <li>Media: the <code>url</code> of images (not <code>preview_url</code> nor the remote URLs), and the <code>url</code> of videos, with <code>preview_url</code> as their cover.
-Over 20 images show, but only the first video, and no video after an image.</li>
+<code>meta</code> isn't needed. Several images show in a grid, like a Media Gallery (over 20 show), but only the first video. After an image, a video doesn't show;
+after a video, an image doesn't show either, but becomes the video's cover.</li>
 <li>Footer: the page's <code>og:site_name</code> (or the <code>provider_name</code> of its oEmbed, which fixupx.com has), with the page's <code>apple-touch-icon</code>
 as its icon (not its <code>rel="icon"</code>), and <code>created_at</code> as the time.</li>
-<li>Color bar: the page's <code>theme-color</code>.</li>
+<li>Color bar: #6363ff, Mastodon's purple, even without <code>theme-color</code>. Gray when Discord shows the Open Graph tags instead.</li>
 <li>Discord custom emoji (<code>&lt;:name:id&gt;</code>) only show in the title and in the quoted status's author and title: not in the text, the author, the poll,
 the image descriptions nor the footer. Mastodon custom emoji (<code>:shortcode:</code> with <code>emojis</code>) don't show.</li>
 <li>Ignored: <code>url</code>, the counts, <code>edited_at</code>, <code>language</code>, <code>text</code>, <code>application</code>, <code>card</code>, <code>mentions</code>,
 <code>tags</code>, <code>emojis</code>, and the account's <code>note</code>, <code>bot</code>, <code>locked</code>, <code>roles</code>, <code>fields</code>, counts and header.</li>
-<li>No embed at all: when <code>in_reply_to_id</code> isn't null, and when fields are missing (even with <code>id</code>, <code>created_at</code>, <code>content</code>,
-<code>media_attachments</code> and an account with 6 fields).</li>
+<li>No embed at all: when fields are missing (even with <code>id</code>, <code>created_at</code>, <code>content</code>, <code>media_attachments</code> and an account
+with 6 fields), when the account's <code>display_name</code>, <code>username</code> and <code>avatar</code> are empty, when a video has no <code>preview_url</code>,
+and when <code>in_reply_to_account_id</code> isn't null (<code>in_reply_to_id</code> alone is fine). The page warns of these.</li>
 </ul>
 <h3>What the URL carries</h3>
 <p>Only what Discord shows: the server fills in every other field of a Mastodon status, which Discord needs, and keeps the fields of the URL as they are.</p>
@@ -776,13 +826,15 @@ the image descriptions nor the footer. Mastodon custom emoji (<code>:shortcode:<
 <code>preview_url</code> for the cover of videos, <code>description</code>, and <code>meta.original</code> with <code>width</code> and <code>height</code>.</li>
 <li><code>poll.options</code>, each with its <code>title</code>.</li>
 <li><code>quote.quoted_status</code>, with the same fields as the status.</li>
+<li><code>page</code>, which isn't part of the status: the tags of the <code>/d/${MASTODON_MARKER}</code> page, which Discord reads before fetching the status.
+<code>site_name</code> (default "Discord embed tester") and <code>icon</code> (default the favicon) for the footer, and <code>theme_color</code> (none by default).</li>
 </ul>
 <h3>Not verified yet</h3>
 <ul>
-<li>Whether the author's icon is <code>account.avatar</code> or <code>account.avatar_static</code>.</li>
-<li>Whether media need <code>meta.original</code>, and videos <code>preview_url</code>, and whether the quoted status's media show.</li>
-<li>The color bar without <code>theme-color</code>, which the pages of this tester don't have.</li>
-<li>Why <code>in_reply_to_id</code> prevents the embed: whether Discord fetches the status that it replies to.</li>
+<li>Which of the account's empty <code>display_name</code>, <code>username</code> and <code>avatar</code> prevents the embed.</li>
+<li>Whether a video's <code>preview_url</code> can be empty or the video's own URL.</li>
+<li>Whether Discord fetches <code>${ACCOUNTS_PREFIX}{in_reply_to_account_id}</code>, which this server now answers with an account named after the id, and shows it.</li>
+<li>Whether <code>theme-color</code> changes the color bar.</li>
 </ul>
 <p>If Discord shows "Mastodon status not fetched", it used the page's Open Graph tags: it didn't fetch the status, or couldn't use it.
 If the id in the API URL isn't a valid status, the API returns a status that describes the error.
@@ -909,10 +961,11 @@ function pageResponse(headers: Record<string, string>, mode: string, headTags: s
 
 // Its Open Graph tags describe an error, which Discord shows instead of the Mastodon embed if it didn't fetch the status, or couldn't
 // use it. The Mastodon embed shows og:site_name in its footer, with the apple-touch-icon as its icon.
-function mastodonPageResponse(headers: Record<string, string>, siteName: string, activityUrl: string, intro: string, after: string): Response {
+function mastodonPageResponse(headers: Record<string, string>, page: PageOptions, activityUrl: string, intro: string, after: string): Response {
     const headTags = [
-        `<link rel="apple-touch-icon" href="https://zez.dev/favicon.png">`,
-        metaTag("og:site_name", siteName),
+        `<link rel="apple-touch-icon" href="${escapeHtml(page.icon)}">`,
+        metaTag("og:site_name", page.site_name),
+        ...(page.theme_color === null ? [] : [metaTag("theme-color", page.theme_color)]),
         metaTag("og:title", "Mastodon status not fetched"),
         metaTag("og:description", "Discord shows this page's own tags instead of the Mastodon embed: it didn't fetch the status from the activity link, or couldn't use it."),
         `<link rel="alternate" type="application/activity+json" href="${escapeHtml(activityUrl)}">`,
@@ -933,7 +986,8 @@ async function mastodonTestPageResponse(request: Request, url: URL): Promise<Res
         `<h1>Mastodon embed test</h1>`,
         `<p>The activity link ends with an id of ${id.length} characters. ${answer} (see <a href="https://zez.dev/discord#mastodon-embeds">Mastodon embeds</a>).</p>`,
     ].join("\n");
-    return mastodonPageResponse(await responseHeaders(HASH_CHECK_SCRIPT), `Mastodon test: id of ${id.length} characters`, activityUrl, intro, "");
+    const page = { ...PAGE_DEFAULTS, site_name: `Mastodon test: id of ${id.length} characters` };
+    return mastodonPageResponse(await responseHeaders(HASH_CHECK_SCRIPT), page, activityUrl, intro, "");
 }
 
 function warningsHtml(warnings: string[]): string {
