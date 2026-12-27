@@ -5,12 +5,14 @@ import type { Config } from "@netlify/edge-functions";
 //   along with Open Graph fallback tags taken from its content, which Discord shows when it can't use the component embed.
 // - HTML, starting with "<": <meta .../> tags, served as is in the <head>.
 // - "$" followed by a Mastodon status, compressed: served as a Mastodon embed (see MASTODON_DOCUMENTATION). The page's activity+json
-//   link is /users/a/statuses/1?{compressed status}, from which Discord fetches /api/v1/statuses/1?{compressed status}.
+//   link is /users/a/statuses/1?{compressed status}, but Discord drops the query string and fetches /api/v1/statuses/1, so the status
+//   doesn't arrive yet.
 // - Anything else: the JSON or HTML, compressed (see DICTIONARY) and encoded in base64url.
 // If the embed is invalid, the page has Open Graph tags describing the error, so that Discord shows it too. The page of a Mastodon
 // embed has such tags too, which Discord shows if it didn't fetch the status. If the status in the API URL is invalid, the API
 // returns a status describing the error.
 // https://zez.dev/discord is a page that makes these URLs, compressed when the readable URL would be too long.
+// https://zez.dev/discord-mastodon/{anything} tests which activity links Discord accepts: the API answers it with what Discord requested.
 // Every user agent gets the same page, and its body shows what was put in the <head>, so it can be debugged from a browser.
 // In the URL, "#" must be written %23 (the browser doesn't send what follows it) and "\" must be written %5C (browsers turn it into "/").
 
@@ -22,10 +24,11 @@ const MAX_URL_LENGTH = 2047;
 // Message length limit without Nitro, which counts the characters of the pasted URL
 const MAX_MESSAGE_LENGTH = 2000;
 const VIDEO_EXTENSION = /\.(mp4|webm|mov)$/i;
-// Mastodon embeds: Discord takes the activity link's host and last path segment, query string included, and fetches the status from the API
+// Mastodon embeds: Discord takes the activity link's host and last path segment, without the query string, and fetches the status from the API
 const ACTIVITY_PREFIX = "/users/a/statuses/";
 const API_PREFIX = "/api/v1/statuses/";
 const MASTODON_MARKER = "$";
+const MASTODON_TEST_PREFIX = "/discord-mastodon/";
 
 // Compressed embeds: in the embed text, each dictionary entry is replaced by one byte, then the bytes are compressed with deflate
 // (raw, without zlib or gzip header) and encoded in base64url without padding. The dictionary helps most with what deflate can't
@@ -298,6 +301,9 @@ export default async (request: Request) => {
     if (url.pathname.startsWith(ACTIVITY_PREFIX) || url.pathname.startsWith(API_PREFIX)) {
         return mastodonResponse(request, url);
     }
+    if (url.pathname.startsWith(MASTODON_TEST_PREFIX)) {
+        return mastodonTestPageResponse(request, url);
+    }
     if (!url.pathname.startsWith("/d/")) {
         return urlMakerResponse(await responseHeaders(URL_MAKER_SCRIPT));
     }
@@ -328,7 +334,12 @@ export default async (request: Request) => {
             if (activityUrl.length > MAX_URL_LENGTH) {
                 warnings.push(`The activity link is ${activityUrl.length} characters long, over ${MAX_URL_LENGTH}, the longest that worked in testing.`);
             }
-            return mastodonPageResponse(headers, activityUrl, `${API_PREFIX}1?${data}`, status, warnings);
+            const intro = [
+                `<h1>Discord embed: Mastodon status</h1>`,
+                `<p>Discord should fetch the status from <a href="${escapeHtml(`${API_PREFIX}1?${data}`)}">${escapeHtml(API_PREFIX)}1?…</a>, the API URL of the activity link.</p>`,
+                warningsHtml(warnings),
+            ].join("\n");
+            return mastodonPageResponse(headers, "Discord embed tester", activityUrl, intro, `<h2>Mastodon status</h2>\n<pre>${escapeHtml(JSON.stringify(status, null, 4))}</pre>`);
         }
 
         let source = "";
@@ -397,7 +408,7 @@ export default async (request: Request) => {
 };
 
 export const config: Config = {
-    path: ["/discord", "/d/*", "/users/a/statuses/*", "/api/v1/statuses/*"],
+    path: ["/discord", "/d/*", "/discord-mastodon/*", "/users/a/statuses/*", "/api/v1/statuses/*"],
 };
 
 // Browsers send a "%" that isn't followed by two hex digits as is, so only valid escapes are decoded.
@@ -491,11 +502,12 @@ async function mastodonResponse(request: Request, url: URL): Promise<Response> {
         return Response.redirect(`${url.origin}${API_PREFIX}${request.url.slice(url.origin.length + ACTIVITY_PREFIX.length)}`, 302);
     }
     const headers = { "cache-control": "no-store" };
+    // Only /d/$ pages make API URLs of this shape: any other comes from a /discord-mastodon/ test, or from a /d/$ page whose activity link lost its query string
+    if (url.pathname !== `${API_PREFIX}1` || url.search === "") {
+        return Response.json(mastodonRequestStatus(url), { headers });
+    }
     try {
         const data = decodePercentEscapes(url.search.slice(1));
-        if (data === "") {
-            throw new EmbedError(`There is no compressed status after "?" in the URL, which should come from the activity link of a /d/${MASTODON_MARKER}... page.`);
-        }
         return Response.json(parseMastodonStatus(await decompressNamed(data, `The status after "?"`)), { headers });
     } catch (e) {
         if (!(e instanceof EmbedError)) {
@@ -569,8 +581,8 @@ const MASTODON_EXAMPLE = {
     poll: null,
 };
 
-// Same fields as the example, which Discord is known to accept
-function mastodonErrorStatus(message: string, requestUrl: string) {
+// A status from this tester, with the same fields as the example, which Discord is known to accept
+function testerStatus(acct: string, content: string) {
     const testerUrl = "https://zez.dev/discord";
     const avatar = "https://zez.dev/favicon.png";
     return {
@@ -579,10 +591,31 @@ function mastodonErrorStatus(message: string, requestUrl: string) {
         url: testerUrl,
         uri: testerUrl,
         created_at: new Date().toISOString(),
-        content: `<b>Invalid Mastodon status</b><br><br>${escapeHtml(message)}<br><br>Requested URL: ${escapeHtml(requestUrl)}`,
+        content,
         media_attachments: [],
-        account: { ...MASTODON_EXAMPLE.account, id: "1", display_name: "Discord embed tester", username: "error", acct: "error", url: testerUrl, uri: testerUrl, avatar, avatar_static: avatar },
+        account: { ...MASTODON_EXAMPLE.account, id: "1", display_name: "Discord embed tester", username: acct, acct, url: testerUrl, uri: testerUrl, avatar, avatar_static: avatar },
     };
+}
+
+function mastodonErrorStatus(message: string, requestUrl: string) {
+    return testerStatus("error", `<b>Invalid Mastodon status</b><br><br>${escapeHtml(message)}<br><br>Requested URL: ${escapeHtml(requestUrl)}`);
+}
+
+// What Discord requested, percent-encoded as the URL parser of the edge function gives it, cut in the middle when long
+function mastodonRequestStatus(url: URL) {
+    const shown = (text: string) => escapeHtml(text.length > 300 ? `${text.slice(0, 150)}…${text.slice(-150)}` : text);
+    const id = url.pathname.slice(API_PREFIX.length);
+    const query = url.search.slice(1);
+    const lines = [
+        `<b>Request received</b>`,
+        "",
+        `Id after ${escapeHtml(API_PREFIX)}: ${id.length} characters: <code>${shown(id)}</code>`,
+        query === "" ? "No query string" : `Query string: ${query.length} characters: <code>${shown(query)}</code>`,
+    ];
+    if (id === "1" && query === "") {
+        lines.push("", `If this comes from a /d/${MASTODON_MARKER}… page, Discord dropped the compressed status that its activity link has after "?".`);
+    }
+    return testerStatus("test", lines.join("<br>"));
 }
 
 const MASTODON_DOCUMENTATION = `<h2 id="mastodon-embeds">Mastodon embeds</h2>
@@ -590,13 +623,22 @@ const MASTODON_DOCUMENTATION = `<h2 id="mastodon-embeds">Mastodon embeds</h2>
 Discord fetches the status from the Mastodon API of that host, <code>https://{host}${API_PREFIX}{id}</code>, and makes the embed from its JSON
 instead of the page's Open Graph tags. This is how fixupx.com makes its embeds.</p>
 <ul>
-<li>Discord only checks the shape of the link: <code>{id}</code> can't contain "/" (Discord then shows the Open Graph tags), but anything else works, and a query string after it is passed on to the API URL.
-With the Mastodon box checked, this page makes <code>/d/${MASTODON_MARKER}…</code> URLs, whose activity link is <code>${ACTIVITY_PREFIX}1?{compressed status}</code>.</li>
+<li>Discord only checks the shape of the link: <code>{id}</code> can't contain "/" (Discord then shows the Open Graph tags), but letters and digits work.
+Discord drops the query string: from <code>${ACTIVITY_PREFIX}1?abc</code>, it fetches <code>${API_PREFIX}1</code>.</li>
 <li>Links of 2,000 characters work (tested with a 2,000-digit id).</li>
+<li>With the Mastodon box checked, this page makes <code>/d/${MASTODON_MARKER}…</code> URLs, whose activity link is <code>${ACTIVITY_PREFIX}1?{compressed status}</code>.
+As Discord drops the query string, the status doesn't arrive yet: the embed shows what the API received instead.</li>
 </ul>
+<h3>Testing activity links</h3>
+<p><code>https://zez.dev${MASTODON_TEST_PREFIX}{anything}</code> is a page whose activity link is <code>https://zez.dev${ACTIVITY_PREFIX}{anything}</code>,
+with everything after <code>${MASTODON_TEST_PREFIX}</code> as the browser sent it, percent-encoded or not, query string included.
+The API answers every URL but <code>${API_PREFIX}1?{compressed status}</code> with a status that shows what Discord requested: the id after
+<code>${API_PREFIX}</code> and the query string, with their lengths. The footer shows the page's <code>og:site_name</code>, "Mastodon test: id of N characters",
+the length of what the page put after <code>${ACTIVITY_PREFIX}</code>. If Discord shows "Mastodon status not fetched", it didn't accept the activity link.</p>
 <h3>What Discord shows</h3>
 <ul>
-<li>Author: <code>account.avatar</code>, round, and <code>account.display_name</code> and <code>account.acct</code>, as "Name (@acct)".</li>
+<li>Author: <code>account.avatar</code>, round, and <code>account.display_name</code> and <code>account.acct</code>, as "Name (@acct)", not the page's <code>og:title</code>.
+Discord showed the error status of this tester, whose acct is "error", as "Discord embed tester (@error@zez.dev)".</li>
 <li>Text: <code>content</code>, as HTML: <code>br</code>, <code>b</code>, <code>i</code>, <code>a</code>, <code>blockquote</code>, <code>code</code> and <code>pre</code> work. fixupx.com puts U+FE00 after line breaks, to keep empty lines.</li>
 <li>Media: <code>media_attachments</code>. Over 20 images show, but only the first video.</li>
 <li>Footer: the page's <code>og:site_name</code> (or the <code>provider_name</code> of its oEmbed, which fixupx.com has), and <code>created_at</code> as the time.</li>
@@ -606,12 +648,13 @@ With the Mastodon box checked, this page makes <code>/d/${MASTODON_MARKER}…</c
 <h3>Not verified yet</h3>
 <ul>
 <li>Which fields are required: the example has every field that fixupx.com sends.</li>
-<li>Whether the author line comes from the account or from the page's <code>og:title</code>, and the footer icon from <code>account.avatar</code> or from the page's <code>apple-touch-icon</code>:
-the first test had the same values in both. The pages of this tester have neither <code>apple-touch-icon</code> nor <code>theme-color</code>, and their <code>og:title</code> is "Mastodon status not fetched".</li>
+<li>Which characters <code>{id}</code> can have besides letters and digits.</li>
+<li>Whether the footer icon comes from <code>account.avatar</code> or from the page's <code>apple-touch-icon</code>, and the color bar without <code>theme-color</code>:
+the pages of this tester have neither.</li>
 </ul>
 <p>If Discord shows "Mastodon status not fetched", it used the page's Open Graph tags: it didn't fetch the status, or couldn't use it.
 If the status in the API URL is invalid, the API returns a status that describes the error.
-Every request to the activity link and the API is logged in the Netlify function logs.</p>
+Every request to the activity link and the API is logged in the Netlify function logs, which shows whether Discord fetched the activity link itself.</p>
 <h3>Example</h3>
 <p><button id="use-mastodon-example" type="button">Use this example</button></p>
 <pre id="mastodon-example">${escapeHtml(JSON.stringify(MASTODON_EXAMPLE, null, 4))}</pre>`;
@@ -733,22 +776,29 @@ function pageResponse(headers: Record<string, string>, mode: string, headTags: s
 }
 
 // Its Open Graph tags describe an error, which Discord shows instead of the Mastodon embed if it didn't fetch the status, or couldn't
-// use it. og:site_name stays neutral, as the Mastodon embed shows it in its footer.
-function mastodonPageResponse(headers: Record<string, string>, activityUrl: string, apiPath: string, status: Record<string, unknown>, warnings: string[]): Response {
+// use it. The Mastodon embed shows og:site_name in its footer.
+function mastodonPageResponse(headers: Record<string, string>, siteName: string, activityUrl: string, intro: string, after: string): Response {
     const headTags = [
-        metaTag("og:site_name", "Discord embed tester"),
+        metaTag("og:site_name", siteName),
         metaTag("og:title", "Mastodon status not fetched"),
         metaTag("og:description", "Discord shows this page's own tags instead of the Mastodon embed: it didn't fetch the status from the activity link, or couldn't use it."),
         `<link rel="alternate" type="application/activity+json" href="${escapeHtml(activityUrl)}">`,
     ].join("\n");
-    const body = [
-        `<h1>Discord embed: Mastodon status</h1>`,
-        `<p>Discord should fetch the status from <a href="${escapeHtml(apiPath)}">${escapeHtml(API_PREFIX)}1?…</a>, the API URL of the activity link.</p>`,
-        warningsHtml(warnings),
-        `<h2>Tags in &lt;head&gt;</h2>\n<pre>${escapeHtml(headTags)}</pre>`,
-        `<h2>Mastodon status</h2>\n<pre>${escapeHtml(JSON.stringify(status, null, 4))}</pre>`,
-    ].join("\n");
+    const body = [intro, `<h2>Tags in &lt;head&gt;</h2>\n<pre>${escapeHtml(headTags)}</pre>`, after].join("\n");
     return new Response(htmlDocument(headTags, embedPageBody(body), HASH_CHECK_SCRIPT), { status: 200, headers });
+}
+
+// Everything after /discord-mastodon/ as the browser sent it, query string included, goes in the activity link as is, to test what
+// Discord passes on to the API URL
+async function mastodonTestPageResponse(request: Request, url: URL): Promise<Response> {
+    const id = request.url.slice(url.origin.length + MASTODON_TEST_PREFIX.length);
+    const activityUrl = `https://${url.host}${ACTIVITY_PREFIX}${id}`;
+    const intro = [
+        `<h1>Mastodon embed test</h1>`,
+        `<p>The activity link ends with an id of ${id.length} characters. The API answers with a status that shows what Discord requested from it
+(see <a href="https://zez.dev/discord#mastodon-embeds">Mastodon embeds</a>).</p>`,
+    ].join("\n");
+    return mastodonPageResponse(await responseHeaders(HASH_CHECK_SCRIPT), `Mastodon test: id of ${id.length} characters`, activityUrl, intro, "");
 }
 
 function warningsHtml(warnings: string[]): string {
