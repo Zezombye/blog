@@ -6,7 +6,7 @@
         "display_name": "account.display_name",
         "username": "account.username",
         "url": "https://zez.dev/discord#account.url",
-        "avatar": "https://zez.dev/pfp_200x200.png"
+        "avatar": "https://zez.dev/pfp_200x200.jpg"
     },
     "in_reply_to_account": {
         "display_name": "in_reply_to_account.display_name",

@@ -376,6 +376,26 @@ body, .vp-doc p {
     }
 }
 
+/* A page with "pageClass: wide-page" in its front matter is a tool, which takes the width of the window, instead of a text, whose
+   lines must stay short */
+@media (min-width: 960px) {
+    .wide-page #VPContent > div.VPDoc:not(.has-aside) > div.container {
+        width: 100%;
+        max-width: 1800px;
+    }
+
+    .wide-page .VPDoc:not(.has-sidebar) > div.container > .content,
+    .wide-page .VPDoc > div.container > .content > .content-container {
+        max-width: unset !important;
+    }
+}
+
+/* A page with "pageClass: transparent-bg" in its front matter has nothing behind its content but the wallpaper: what it shows has
+   its own backgrounds. Several classes are given with spaces between them. */
+.transparent-bg #VPContent > div.VPDoc > div.container {
+    background-color: transparent;
+}
+
 @media (min-width: 768px) {
     #VPContent > div.VPDoc > div.container {
         padding-top: 48px;
@@ -873,6 +893,12 @@ button.btn {
 
     &:hover {
         border-color: var(--vp-c-brand-1);
+    }
+
+    &:disabled {
+        border-color: var(--vp-c-divider);
+        opacity: 0.5;
+        cursor: default;
     }
 }
 

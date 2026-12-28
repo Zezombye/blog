@@ -27,7 +27,7 @@
                 "accessory": {
                     "type": 11,
                     "media": {
-                        "url": "https://zez.dev/pfp_200x200.png"
+                        "url": "https://zez.dev/pfp_200x200.jpg"
                     },
                     "description": "Thumbnail description",
                     "spoiler": false,
