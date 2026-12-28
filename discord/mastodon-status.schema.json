@@ -1,0 +1,166 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Mastodon status of a Discord embed",
+    "description": "The Mastodon status that a http://zez.dev/d/$ URL carries: what Discord shows of it, as articles/discord.md says. The edge function fills in the other fields and keeps the fields that it doesn't know.",
+    "allOf": [
+        { "$ref": "#/definitions/status" }
+    ],
+    "properties": {
+        "page": {
+            "description": "Not part of a Mastodon status: the tags of the page, which Discord reads before fetching the status",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "site_name": {
+                    "description": "og:site_name, shown in the footer. \"Discord embed tester\" by default.",
+                    "type": "string"
+                },
+                "icon": {
+                    "description": "apple-touch-icon, the icon of the footer. The favicon by default.",
+                    "type": "string"
+                },
+                "theme_color": {
+                    "description": "theme-color, the color of the bar on the left. Without it, Discord uses #6363ff, Mastodon's purple.",
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "defaultSnippets": [
+        { "label": "Mastodon status", "body": { "content": "$1", "account": { "display_name": "$2", "username": "$3", "url": "$4", "avatar": "$5" } } }
+    ],
+    "definitions": {
+        "status": {
+            "type": "object",
+            "allOf": [
+                {
+                    "not": {
+                        "required": ["in_reply_to_account", "in_reply_to_account_id"]
+                    },
+                    "errorMessage": "A status can't have both in_reply_to_account and in_reply_to_account_id."
+                }
+            ],
+            "properties": {
+                "content": {
+                    "description": "The text, as HTML: br, b, i, a, blockquote, code and pre work. Cut after 1,000 UTF-8 bytes of its Markdown, and after 20 lines.",
+                    "type": "string"
+                },
+                "spoiler_text": {
+                    "description": "The title, which links to the pasted URL",
+                    "type": "string"
+                },
+                "created_at": {
+                    "description": "The time in the footer. The time of the request by default.",
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "account": {
+                    "description": "The author",
+                    "$ref": "#/definitions/account"
+                },
+                "in_reply_to_account": {
+                    "description": "Not part of a Mastodon status: the account shown as \"↩ {display_name}\" above the text, which links to its url. The edge function turns it into in_reply_to_account_id.",
+                    "$ref": "#/definitions/account"
+                },
+                "in_reply_to_account_id": {
+                    "description": "Discord fetches /api/v1/accounts/{in_reply_to_account_id}, and shows no embed if it gets no account. in_reply_to_account makes an id that works.",
+                    "type": ["string", "null"]
+                },
+                "media_attachments": {
+                    "description": "Several images show in a grid, but only the first video. After an image, a video doesn't show; after a video, an image becomes its cover.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/media"
+                    }
+                },
+                "poll": {
+                    "description": "Shown as the list of the titles of its options, without the counts",
+                    "type": ["object", "null"],
+                    "required": ["options"],
+                    "properties": {
+                        "options": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "title": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "quote": {
+                    "description": "Quote post, as Mastodon 4.4 has them",
+                    "type": ["object", "null"],
+                    "properties": {
+                        "quoted_status": {
+                            "description": "Shown as its account.display_name, which links to its url, then its spoiler_text and its content. Not its media.",
+                            "$ref": "#/definitions/status"
+                        }
+                    }
+                }
+            }
+        },
+        "account": {
+            "type": "object",
+            "properties": {
+                "display_name": {
+                    "description": "Shown before \"(@{username}@{host})\"",
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
+                },
+                "url": {
+                    "description": "What the name links to",
+                    "type": "string"
+                },
+                "avatar": {
+                    "description": "Round icon, which must be an http or https URL: Discord shows no embed otherwise. The favicon by default.",
+                    "type": "string",
+                    "pattern": "^https?://",
+                    "patternErrorMessage": "Discord shows no embed when the avatar isn't an http or https URL."
+                }
+            }
+        },
+        "media": {
+            "type": "object",
+            "required": ["url"],
+            "properties": {
+                "url": {
+                    "type": "string"
+                },
+                "type": {
+                    "description": "If missing, video when the URL ends in .mp4, .webm or .mov, and image otherwise",
+                    "enum": ["image", "video", "gifv", "audio", "unknown"]
+                },
+                "preview_url": {
+                    "description": "Cover of a video: an image that must load, and not the video itself, or Discord shows no embed",
+                    "type": ["string", "null"]
+                },
+                "description": {
+                    "description": "Shown after the text, for the first image",
+                    "type": ["string", "null"]
+                },
+                "meta": {
+                    "type": "object",
+                    "properties": {
+                        "original": {
+                            "type": "object",
+                            "properties": {
+                                "width": {
+                                    "type": "number"
+                                },
+                                "height": {
+                                    "type": "number"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

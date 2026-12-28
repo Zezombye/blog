@@ -6,6 +6,7 @@ import highlightLanguage from './highlight-language.json';
 import { typographicReplacerPlugin } from './markdown-it-typographic-replacer.js';
 import { markdownItFancyListPlugin } from './markdown-it-fancy-lists.ts';
 import { fixPunctuationWrapPlugin } from './markdown-it-fix-punctuation-wrap.js';
+import { lazyMonacoCssPlugin } from './vite-lazy-monaco-css.js';
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -168,5 +169,8 @@ export default defineConfig({
     },
     sitemap: {
         hostname: "https://zez.dev",
-    }
+    },
+    vite: {
+        plugins: [lazyMonacoCssPlugin],
+    },
 })

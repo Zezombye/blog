@@ -1,0 +1,89 @@
+{
+    "created_at": "2026-01-01T00:00:00.000Z",
+    "spoiler_text": "spoiler_text <:symOwO:1284500061979672649>",
+    "content": "<sub>sub</sub><br>content : <b>b</b>, <i>i</i>, <a href=\"https://zez.dev/discord#a\">a</a>, <code>code</code><br>after br<blockquote>blockquote</blockquote><pre>pre</pre><b><a href=\"https://zez.dev/discord#a\">💬</a> 1&ensp;<a href=\"https://zez.dev/discord#a\"><:happycat:1524836888626593792></a> 2&ensp;<a href=\"https://zez.dev/discord#a\">💜</a> 3&ensp;👀 4</b>",
+    "account": {
+        "display_name": "account.display_name",
+        "username": "account.username",
+        "url": "https://zez.dev/discord#account.url",
+        "avatar": "https://zez.dev/pfp_200x200.png"
+    },
+    "in_reply_to_account": {
+        "display_name": "in_reply_to_account.display_name",
+        "username": "in_reply_to_account.username",
+        "url": "https://zez.dev/discord#in_reply_to_account.url"
+    },
+    "media_attachments": [
+        {
+            "type": "image",
+            "url": "https://zez.dev/relationships-hero.jpg",
+            "description": "media_attachments[0].description",
+            "meta": {
+                "original": {
+                    "width": 800,
+                    "height": 448
+                }
+            }
+        },
+        {
+            "type": "image",
+            "url": "https://zez.dev/purpose-hero.jpeg",
+            "description": "media_attachments[1].description",
+            "meta": {
+                "original": {
+                    "width": 1328,
+                    "height": 747
+                }
+            }
+        },
+        {
+            "type": "image",
+            "url": "https://zez.dev/overpy-hero.jpg",
+            "description": "media_attachments[2].description",
+            "meta": {
+                "original": {
+                    "width": 1733,
+                    "height": 965
+                }
+            }
+        },
+        {
+            "type": "image",
+            "url": "https://zez.dev/workshopshenanigans-hero.png",
+            "description": "media_attachments[3].description",
+            "meta": {
+                "original": {
+                    "width": 944,
+                    "height": 531
+                }
+            }
+        }
+    ],
+    "poll": {
+        "options": [
+            {
+                "title": "poll.options[0].title"
+            },
+            {
+                "title": "poll.options[1].title 👎"
+            }
+        ]
+    },
+    "quote": {
+        "quoted_status": {
+            "url": "https://zez.dev/discord#quote.quoted_status.url",
+            "spoiler_text": "quote.quoted_status.spoiler_text <:happycat:1524836888626593792>",
+            "content": "quote.quoted_status.content",
+            "account": {
+                "display_name": "quote.quoted_status.account.display_name <:happycat:1524836888626593792>",
+                "username": "quote.quoted_status.account.username",
+                "url": "https://zez.dev/discord#quote.quoted_status.account.url"
+            }
+        }
+    },
+    "page": {
+        "site_name": "page.site_name 🧪",
+        "icon": "https://zez.dev/favicon.png",
+        "theme_color": "#57f287"
+    }
+}

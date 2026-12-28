@@ -4,7 +4,7 @@
             <AllArticles/>
         </template>
         <template #doc-bottom>
-            <AllArticles/>
+            <AllArticles v-if="frontmatter.otherArticles !== false"/>
         </template>
         <template #aside-outline-before>
             <AsideTitle/>
@@ -14,7 +14,10 @@
 
 <script setup>
 import DefaultTheme from 'vitepress/theme-without-fonts'
+import { useData } from 'vitepress';
 import AllArticles from './AllArticles.vue';
 import AsideTitle from './AsideTitle.vue';
 const Layout = DefaultTheme.Layout;
+// Pages can set "otherArticles: false", as they can set "aside: false"
+const { frontmatter } = useData();
 </script>

@@ -1,0 +1,272 @@
+{
+    "component": {
+        "type": 17,
+        "accent_color": 5763719,
+        "spoiler": false,
+        "components": [
+            {
+                "type": 10,
+                "content": "# Text <:symOwO:1284500061979672649>\n**bold** *italic* __underline__ ~~strike~~ ||spoiler|| `code` [link](https://zez.dev/discord)\n## H2\n### H3\n-# Subtext\n> Quote\n- List\n1. Numbered list\n```\nCode block\n```\n<:happycat:1524836888626593792> <t:1767225600:f> <t:1767225600:R>"
+            },
+            {
+                "type": 9,
+                "components": [
+                    {
+                        "type": 10,
+                        "content": "Section with a Thumbnail"
+                    },
+                    {
+                        "type": 10,
+                        "content": "Text Display 2"
+                    },
+                    {
+                        "type": 10,
+                        "content": "Text Display 3"
+                    }
+                ],
+                "accessory": {
+                    "type": 11,
+                    "media": {
+                        "url": "https://zez.dev/pfp_200x200.png"
+                    },
+                    "description": "Thumbnail description",
+                    "spoiler": false,
+                    "size": 0
+                }
+            },
+            {
+                "type": 9,
+                "components": [
+                    {
+                        "type": 10,
+                        "content": "Section with a Button"
+                    }
+                ],
+                "accessory": {
+                    "type": 2,
+                    "style": 5,
+                    "label": "Button",
+                    "url": "https://zez.dev"
+                }
+            },
+            {
+                "type": 9,
+                "components": [
+                    {
+                        "type": 10,
+                        "content": "Section with an Overflow Menu"
+                    }
+                ],
+                "accessory": {
+                    "type": 25,
+                    "groups": [
+                        {
+                            "components": [
+                                {
+                                    "type": 26,
+                                    "style": 3,
+                                    "label": "Menu Action Item",
+                                    "url": "https://zez.dev"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "type": 14,
+                "divider": true,
+                "spacing": 1
+            },
+            {
+                "type": 12,
+                "items": [
+                    {
+                        "media": {
+                            "url": "https://zez.dev/relationships-hero.jpg"
+                        },
+                        "description": "Media Gallery item description",
+                        "spoiler": false
+                    },
+                    {
+                        "media": {
+                            "url": "https://zez.dev/purpose-hero.jpeg"
+                        },
+                        "description": "Item with spoiler",
+                        "spoiler": true
+                    },
+                    {
+                        "media": {
+                            "url": "https://zez.dev/overpy-hero.jpg"
+                        }
+                    },
+                    {
+                        "media": {
+                            "url": "https://zez.dev/bestmove-hero.png"
+                        }
+                    },
+                    {
+                        "media": {
+                            "url": "https://zez.dev/chessboard_blue.jpg"
+                        }
+                    },
+                    {
+                        "media": {
+                            "url": "https://zez.dev/wallpaper.jpg"
+                        }
+                    },
+                    {
+                        "media": {
+                            "url": "https://zez.dev/exit-2.png"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": 14,
+                "divider": false,
+                "spacing": 2
+            },
+            {
+                "type": 1,
+                "components": [
+                    {
+                        "type": 2,
+                        "style": 5,
+                        "label": "Label",
+                        "url": "https://zez.dev"
+                    },
+                    {
+                        "type": 2,
+                        "style": 5,
+                        "emoji": {
+                            "name": "👍"
+                        },
+                        "url": "https://zez.dev"
+                    },
+                    {
+                        "type": 2,
+                        "style": 5,
+                        "label": "Label and emoji",
+                        "emoji": {
+                            "name": "👍"
+                        },
+                        "url": "https://zez.dev"
+                    },
+                    {
+                        "type": 2,
+                        "style": 5,
+                        "label": "Disabled",
+                        "disabled": true,
+                        "url": "https://zez.dev"
+                    },
+                    {
+                        "type": 25,
+                        "groups": [
+                            {
+                                "label": "Group label",
+                                "components": [
+                                    {
+                                        "type": 26,
+                                        "style": 3,
+                                        "label": "Label",
+                                        "description": "Description",
+                                        "emoji": {
+                                            "name": "👍"
+                                        },
+                                        "url": "https://zez.dev"
+                                    },
+                                    {
+                                        "type": 26,
+                                        "style": 3,
+                                        "label": "Disabled",
+                                        "disabled": true,
+                                        "url": "https://zez.dev"
+                                    }
+                                ]
+                            },
+                            {
+                                "components": [
+                                    {
+                                        "type": 26,
+                                        "style": 3,
+                                        "label": "Group without label",
+                                        "url": "https://zez.dev"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": 24,
+                "items": [
+                    {
+                        "label": "Collapsible expanded",
+                        "description": "Description",
+                        "expanded": true,
+                        "components": [
+                            {
+                                "type": 10,
+                                "content": "Text Display"
+                            },
+                            {
+                                "type": 9,
+                                "components": [
+                                    {
+                                        "type": 10,
+                                        "content": "Section with a small Thumbnail"
+                                    }
+                                ],
+                                "accessory": {
+                                    "type": 11,
+                                    "media": {
+                                        "url": "https://zez.dev/favicon.png"
+                                    },
+                                    "size": 4
+                                }
+                            },
+                            {
+                                "type": 12,
+                                "items": [
+                                    {
+                                        "media": {
+                                            "url": "https://zez.dev/exit-2.png"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "type": 14,
+                                "divider": true,
+                                "spacing": 1
+                            },
+                            {
+                                "type": 1,
+                                "components": [
+                                    {
+                                        "type": 2,
+                                        "style": 5,
+                                        "label": "Button",
+                                        "url": "https://zez.dev/discord"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "label": "Collapsible",
+                        "expanded": false,
+                        "components": [
+                            {
+                                "type": 10,
+                                "content": "Text"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}
