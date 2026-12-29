@@ -595,7 +595,7 @@ async function zipFiles(kind) {
 <style scoped>
 .base64 {
     /* Of the editors and of the views that take their place: what is left of the window once the rest of the tool is there */
-    --pane-height: clamp(220px, calc(100vh - 420px), 1000px);
+    --pane-height: clamp(220px, calc(100vh - 600px), 1000px);
     margin: var(--vp-paragraph-gap) 0;
     font-size: 13px;
     line-height: 1.5;

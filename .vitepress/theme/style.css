@@ -396,6 +396,31 @@ body, .vp-doc p {
     background-color: transparent;
 }
 
+/* Its header is the one of the home page: over the wallpaper too, without the line under it. A menu that is open on a small
+   screen keeps its background. */
+.transparent-bg .VPNavBar:not(.screen-open) {
+    background-color: transparent !important;
+    .divider, .divider-line {
+        background-color: transparent !important;
+    }
+}
+
+/* As on the home page, such a header stays at the top of the page instead of following the scroll: what scrolls would be seen
+   through it. It is then over the page, which leaves it its place. */
+@media (min-width: 960px) {
+    .transparent-bg .VPNav:not(:has(> .VPNavBar.home)) {
+        position: absolute !important;
+    }
+    .transparent-bg #VPContent:not(.is-home) {
+        padding-top: var(--vp-nav-height) !important;
+    }
+}
+
+/* A page with "pageClass: no-footer" in its front matter has no footer under its content */
+.no-footer footer.VPDocFooter {
+    display: none;
+}
+
 @media (min-width: 768px) {
     #VPContent > div.VPDoc > div.container {
         padding-top: 48px;
@@ -956,7 +981,7 @@ h1, h2, h3, h4 {
 }
 /* https://stackoverflow.com/a/55360370/4851350 */
 #app::before {
-    background-image: url("/wallpaper.jpg");
+    background-image: url("/wallpaper.svg");
     background-size: cover;
     background-position: center;
     display: block;
